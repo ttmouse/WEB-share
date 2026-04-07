@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>应急治理 AI 化全景图</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #111832;
+      --panel2: #172247;
+      --text: #eef3ff;
+      --muted: #aab6d8;
+      --line: rgba(255,255,255,.08);
+      --blue: #7aa2ff;
+      --green: #66d9c2;
+      --red: #ff8d8d;
+      --yellow: #ffd479;
+      --purple: #b18cff;
+      --shadow: 0 18px 46px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #0a0f1f, #0d1430);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-top: 22px;
+    }
+    .hero {
+      margin-top: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(122,162,255,.18), transparent 68%);
+    }
+    h1 {
+      font-size: 44px;
+      margin: 0 0 12px;
+      line-height: 1.08;
+    }
+    h2 {
+      font-size: 28px;
+      margin: 0 0 16px;
+    }
+    .quote {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.45;
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(122,162,255,.08);
+    }
+    .warn {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(255,141,141,.10);
+      border: 1px solid rgba(255,141,141,.18);
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.45;
+    }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .grid8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .card {
+      background: linear-gradient(180deg, var(--panel), var(--panel2));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .blue { background: rgba(122,162,255,.14); color: #d9e6ff; }
+    .green { background: rgba(102,217,194,.14); color: #d1fff7; }
+    .red { background: rgba(255,141,141,.14); color: #ffdcdc; }
+    .yellow { background: rgba(255,212,121,.14); color: #ffefc7; }
+    .purple { background: rgba(177,140,255,.14); color: #eadfff; }
+    .title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 10px 0 8px;
+    }
+    .desc {
+      color: var(--muted);
+      line-height: 1.72;
+    }
+    .table {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 220px 1fr 1fr;
+    }
+    .row > div {
+      padding: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .row:first-child > div { border-top: none; }
+    .k {
+      background: rgba(255,255,255,.03);
+      font-weight: 800;
+    }
+    .head > div {
+      font-weight: 800;
+      background: rgba(255,255,255,.02);
+    }
+    .stack { display: grid; gap: 14px; }
+    .layer {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: linear-gradient(180deg, var(--panel), var(--panel2));
+    }
+    .layer-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      background: rgba(122,162,255,.14);
+      margin-right: 10px;
+    }
+    .layer-head {
+      display: flex;
+      align-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .big {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+    .banner {
+      padding: 20px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, rgba(177,140,255,.16), rgba(122,162,255,.10));
+      border: 1px solid rgba(177,140,255,.18);
+    }
+    .path {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .path .step {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      background: linear-gradient(180deg, var(--panel), var(--panel2));
+      text-align: center;
+      font-weight: 800;
+    }
+    @media (max-width: 1180px) {
+      .grid4, .grid8 { grid-template-columns: repeat(2, 1fr); }
+      .path { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 980px) {
+      .grid2, .grid3, .grid4, .grid8, .row { grid-template-columns: 1fr; }
+      h1 { font-size: 36px; }
+      .quote, .warn { font-size: 22px; }
+      .path { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="panel hero">
+      <div class="warn">应急治理 AI 化 ≠ 做一个知识库或问答系统</div>
+    </section>
+
+    <section class="panel">
+      <div class="quote">
+        应急治理 AI 化 = 治理底座 × 主链路智能化 × 专家技能资产 × 多角色协同 × 隐患动作网络 × 政府可控边界 × 治理经验飞轮 × G / B 双端价值
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>主链路</h2>
+      <div class="path">
+        <div class="step">企业上线</div>
+        <div class="step">风险识别</div>
+        <div class="step">检查计划</div>
+        <div class="step">检查执行</div>
+        <div class="step">隐患整改</div>
+        <div class="step">验收复核</div>
+        <div class="step">台账沉淀</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>八大维度全景图</h2>
+      <div class="grid8">
+        <div class="card"><span class="pill blue">1</span><div class="title">治理底座</div><div class="desc">一企一档、风险点库、隐患标准库、检查标准、整改标准、法规条款、历史台账。</div></div>
+        <div class="card"><span class="pill green">2</span><div class="title">主链路智能化</div><div class="desc">企业上线、风险识别、检查计划、检查执行、整改、复核、风险下降、台账沉淀。</div></div>
+        <div class="card"><span class="pill red">3</span><div class="title">专家技能资产</div><div class="desc">风险识别、检查项生成、隐患定级、整改建议、复核验收、服务记录生成。</div></div>
+        <div class="card"><span class="pill yellow">4</span><div class="title">多角色协同</div><div class="desc">街道、应消站、专家、企业安全负责人、企业执行人员、平台运营协同闭环。</div></div>
+        <div class="card"><span class="pill purple">5</span><div class="title">隐患动作网络</div><div class="desc">派单、待办、整改通知、专家复核、超时升级、街道督办、台账更新、风险调整。</div></div>
+        <div class="card"><span class="pill blue">6</span><div class="title">政府可控边界</div><div class="desc">权限边界、整改留痕、检查审计、AI 建议人工确认、区域规则、敏感数据脱敏。</div></div>
+        <div class="card"><span class="pill green">7</span><div class="title">治理经验飞轮</div><div class="desc">隐患模式、整改周期、专家效率、治理策略、街道模型持续沉淀与复用。</div></div>
+        <div class="card"><span class="pill red">8</span><div class="title">G / B 双端价值</div><div class="desc">G 端看治理结果与覆盖效率，B 端看安全管理增值服务与专家服务延伸。</div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>一致切面映射（格式 / 内容 / 效果 / 使用）</h2>
+      <div class="table">
+        <div class="row head">
+          <div class="k">切入维度</div><div>AI 化内容</div><div>对应应急管理</div>
+        </div>
+        <div class="row">
+          <div class="k">格式</div><div>知识、流程、技能、协同、执行、治理、反馈、价值</div><div>档案库、检查流程、专家技能、派单机制、督办网络、审计边界、月报、街道版本</div>
+        </div>
+        <div class="row">
+          <div class="k">内容</div><div>规则资产、状态资产、动作资产、学习资产</div><div>企业档案、隐患记录、整改证据、服务记录、风险轨迹、治理策略</div>
+        </div>
+        <div class="row">
+          <div class="k">效果</div><div>提升判断正确性、执行闭环率、组织复用效率</div><div>提升检查效率、整改率、复核效率、街道治理可见性</div>
+        </div>
+        <div class="row">
+          <div class="k">使用</div><div>多角色协同、跨流程流转、跨场景复制</div><div>街道监管、专家服务、企业整改、应消站协同、月度治理汇总</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>专家能力如何被 AI 化</h2>
+      <div class="grid3">
+        <div class="card"><span class="pill blue">识别</span><div class="title">风险点识别</div><div class="desc">从企业档案、现场记录、视频巡检中识别风险点。</div></div>
+        <div class="card"><span class="pill green">判断</span><div class="title">隐患定级</div><div class="desc">判断重大、较大、一般、低风险，形成隐患等级。</div></div>
+        <div class="card"><span class="pill red">动作</span><div class="title">整改与复核</div><div class="desc">生成整改建议，触发复核任务，沉淀服务记录与台账。</div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>多角色协同</h2>
+      <div class="grid4">
+        <div class="card"><span class="pill blue">街道</span><div class="title">监管与督办</div></div>
+        <div class="card"><span class="pill green">应消站</span><div class="title">属地执行与支撑</div></div>
+        <div class="card"><span class="pill red">专家</span><div class="title">判断、复核、兜底</div></div>
+        <div class="card"><span class="pill yellow">企业</span><div class="title">整改、反馈、配合</div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>政府可控边界</h2>
+      <div class="stack">
+        <div class="layer"><div class="layer-head"><span class="layer-num">1</span>权限边界</div><div class="desc">谁能看、谁能改、谁能派单、谁能确认。</div></div>
+        <div class="layer"><div class="layer-head"><span class="layer-num">2</span>证据留痕</div><div class="desc">检查记录、整改证明、复核意见、升级路径全部留痕。</div></div>
+        <div class="layer"><div class="layer-head"><span class="layer-num">3</span>人工兜底</div><div class="desc">AI 提示不直接替代专家判断，关键节点保留人工确认。</div></div>
+        <div class="layer"><div class="layer-head"><span class="layer-num">4</span>区域策略</div><div class="desc">不同街道、不同治理要求可配置差异化规则。</div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>治理经验飞轮</h2>
+      <div class="banner">
+        <div class="big">隐患模式 → 整改路径 → 复核效率 → 治理经验 → 街道复制</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>G / B 双端价值</h2>
+      <div class="grid2">
+        <div class="card">
+          <span class="pill blue">G 端</span>
+          <div class="title">治理结果</div>
+          <div class="desc">覆盖企业数、检查完成率、隐患整改率、复核效率、高风险企业下降率。</div>
+        </div>
+        <div class="card">
+          <span class="pill green">B 端</span>
+          <div class="title">增值服务</div>
+          <div class="desc">企业安全管理 SaaS、专家服务、台账托管、培训服务、演练服务、风险评估服务。</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企业档案 Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background:#e9eef6; color:#0f172a; }
+    body { display:flex; align-items:flex-start; justify-content:center; padding:24px; }
+    .phone {
+      width:390px; height:844px; border-radius:42px; border:10px solid #000; background:#f4f7fb;
+      box-shadow:0 18px 50px rgba(0,0,0,.18); overflow:hidden; position:relative;
+    }
+    .statusbar { height:28px; padding:12px 24px 0; display:flex; align-items:center; justify-content:space-between; font-size:11px; font-weight:600; }
+    .status-dot { width:12px; height:12px; border-radius:999px; border:1px solid #1e293b; }
+    .island { position:absolute; top:14px; left:50%; transform:translateX(-50%); width:128px; height:32px; background:#000; border-radius:999px; z-index:10; }
+    .viewport {
+      height:100%; padding:40px 14px 96px; overflow-y:auto; scrollbar-width:none; -ms-overflow-style:none;
+    }
+    .viewport::-webkit-scrollbar { display:none; width:0; height:0; }
+    .title { font-size:24px; font-weight:700; letter-spacing:-0.02em; }
+    .subtle { font-size:12px; color:#64748b; }
+    .card {
+      background:#fff; border:1px solid #f1f5f9; border-radius:18px; padding:12px;
+      box-shadow:0 10px 22px rgba(26,43,73,.06); margin-bottom:12px;
+    }
+    .section-title { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .section-title h3 { margin:0; font-size:17px; font-weight:700; }
+    .link-btn { border:none; background:none; color:#2d7dff; font-size:12px; font-weight:600; padding:0; cursor:pointer; }
+    .toolbar { display:flex; gap:8px; }
+    .search {
+      flex:1; height:40px; display:flex; align-items:center; gap:10px; border-radius:14px;
+      background:#f7faff; border:1px solid #e2e8f0; padding:0 12px; color:#94a3b8;
+      min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer;
+    }
+    .search input { border:none; background:transparent; outline:none; width:100%; font-size:14px; color:#0f172a; }
+    .primary-btn {
+      height:40px; border:none; border-radius:14px; background:#2d7dff; color:#fff; font-size:13px; font-weight:700;
+      padding:0 12px; display:flex; align-items:center; justify-content:center; gap:6px; cursor:pointer;
+    }
+    .full-btn {
+      width:100%; height:46px; border:none; border-radius:14px; background:#2d7dff; color:#fff; font-size:14px; font-weight:700;
+      display:flex; align-items:center; justify-content:center; gap:6px; cursor:pointer;
+    }
+    .light-action { margin-top:8px; color:#94a3b8; font-size:11px; padding:0 4px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; }
+    .tile {
+      background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:12px; text-align:left; cursor:pointer;
+    }
+    .tile-top { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+    .icon-box, .mini-icon {
+      display:flex; align-items:center; justify-content:center; background:#f5f8ff; color:#2d7dff;
+    }
+    .icon-svg { width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; display:block; }
+    .icon-svg.sm { width:16px; height:16px; }
+    .icon-svg.nav { width:20px; height:20px; }
+
+    .icon-box { width:32px; height:32px; border-radius:10px; font-size:16px; }
+    .mini-icon { width:32px; height:32px; border-radius:10px; font-size:15px; flex-shrink:0; }
+    .count-pill, .tag, .source-pill, .rel-pill, .chip {
+      border-radius:999px; padding:2px 8px; font-size:10px; font-weight:600; display:inline-flex; align-items:center;
+    }
+    .count-pill, .tag-blue, .source-pill { background:#eef4ff; color:#2d7dff; }
+    .tag-orange { background:#fff4e8; color:#f08c2e; }
+    .tag-green { background:#ecfdf3; color:#16a34a; }
+    .rel-pill, .chip { background:#f8fafc; color:#64748b; }
+    .tile h4 { margin:8px 0 0; font-size:14px; line-height:20px; }
+    .tile p { margin:4px 0 0; font-size:11px; color:#64748b; line-height:16px; }
+    .list { display:flex; flex-direction:column; gap:8px; }
+    .list-item {
+      width:100%; background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:10px 12px;
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px; text-align:left; cursor:pointer;
+    }
+    .list-main { display:flex; align-items:flex-start; gap:12px; min-width:0; flex:1; }
+    .list-content { min-width:0; flex:1; }
+    .list-head { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .list-title { font-size:13px; font-weight:700; line-height:20px; }
+    .list-meta { margin-top:2px; font-size:11px; color:#64748b; line-height:16px; }
+    .pill-row { margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; }
+    .chev { color:#94a3b8; font-size:16px; padding-top:8px; flex-shrink:0; }
+    .back-row { display:flex; align-items:center; gap:8px; margin:8px 0 12px; }
+    .back-btn {
+      width:32px; height:32px; border-radius:999px; border:1px solid #e2e8f0; background:#fff; color:#475569; cursor:pointer;
+    }
+    .page-title { font-size:22px; font-weight:700; line-height:26px; }
+    .searchbar-input {
+      flex:1; height:40px; display:flex; align-items:center; gap:10px; border-radius:14px; background:#fff;
+      border:1px solid #e2e8f0; padding:0 12px;
+    }
+    .searchbar-input input { border:none; background:transparent; outline:none; width:100%; font-size:14px; }
+    .group-title { margin:0 0 8px; font-size:12px; color:#64748b; font-weight:700; }
+    .step-row { display:flex; align-items:center; gap:8px; }
+    .step { flex:1; display:flex; align-items:center; gap:8px; }
+    .step-badge {
+      width:24px; height:24px; border-radius:999px; display:flex; align-items:center; justify-content:center;
+      font-size:11px; font-weight:700; background:#eef2f7; color:#64748b;
+    }
+    .step-badge.active { background:#2d7dff; color:#fff; }
+    .step-label { font-size:11px; color:#94a3b8; }
+    .step-label.active { color:#0f172a; font-weight:600; }
+    .scan-box {
+      height:200px; border-radius:16px; border:1px dashed #cbd5e1; background:#fafcff;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 24px;
+    }
+    .scan-circle { width:48px; height:48px; border-radius:999px; background:#eef4ff; color:#2d7dff; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; }
+    .hint-box { margin-bottom:8px; border-radius:12px; background:#f5f8ff; color:#2d7dff; font-size:11px; font-weight:600; padding:8px 12px; }
+    .data-box { border:1px solid #e2e8f0; border-radius:14px; background:#fafcff; padding:12px; }
+    .kv { display:grid; grid-template-columns:74px 1fr; gap:8px; font-size:12px; margin-bottom:8px; }
+    .kv:last-child { margin-bottom:0; }
+    .k { color:#94a3b8; }
+    .license {
+      border:1px solid #dfd6b4; border-radius:16px; background:#f7f1dc; padding:16px; position:relative; overflow:hidden;
+    }
+    .stamp {
+      position:absolute; right:16px; top:16px; width:56px; height:56px; border-radius:999px; border:2px solid #d9534f;
+      color:#d9534f; font-size:10px; display:flex; align-items:center; justify-content:center; transform:rotate(-18deg); opacity:.8;
+    }
+    .license h4 { margin:0; text-align:center; font-size:16px; color:#5b4d2d; }
+    .license .sub { text-align:center; margin-top:4px; font-size:11px; color:#7a6b47; }
+    .license-grid { margin-top:16px; display:flex; flex-direction:column; gap:8px; font-size:11px; color:#5b4d2d; }
+    .license-row { display:grid; grid-template-columns:68px 1fr; gap:8px; }
+    .license-row .k { color:#8a7d5c; }
+    .divider { height:1px; background:#d9cfaa; margin-top:16px; }
+    .footer-note { margin-top:12px; font-size:10px; color:#8a7d5c; }
+    .overview { border:1px solid #e2e8f0; border-radius:14px; background:#fafcff; padding:12px; }
+    .overview-title { font-size:14px; font-weight:700; }
+    .overview-meta { margin-top:8px; font-size:11px; color:#64748b; }
+    .bottom-nav {
+      position:absolute; left:0; right:0; bottom:0; background:rgba(255,255,255,.96); backdrop-filter:blur(10px);
+      border-top:1px solid #e2e8f0; padding:8px 8px 20px;
+    }
+    .bottom-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; }
+    .nav-item { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:6px 0; color:#94a3b8; }
+    .nav-item.active { color:#2d7dff; }
+    .nav-icon {
+      width:36px; height:36px; border-radius:999px; display:flex; align-items:center; justify-content:center; font-size:18px;
+    }
+    .nav-item.active .nav-icon { background:#eaf2ff; }
+    .nav-label { font-size:11px; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="statusbar">
+      <span>16:01</span>
+      <div class="status-dot"></div>
+      <span>44%</span>
+    </div>
+    <div class="island"></div>
+    <div id="viewport" class="viewport"></div>
+    <div class="bottom-nav">
+      <div class="bottom-grid" id="bottomNav"></div>
+    </div>
+  </div>
+
+  <script>
+    const categories = [
+      {
+        id: "base",
+        title: "基础资料",
+        count: "18 项",
+        desc: "执照、抬头、地址、联系人",
+        icon: "identification",
+        items: [
+          { id: "license", name: "营业执照（最新版）", meta: "PDF · 2026-04-01 更新", shareable: true },
+          { id: "invoice", name: "公司开票抬头", meta: "已确认 · 税号/开户地址" },
+          { id: "contact", name: "企业联系人", meta: "4 人 · 法人/财务/对接人" },
+          { id: "pack", name: "默认对外资料包", meta: "执照 + 抬头 + 银行信息" },
+        ],
+      },
+      {
+        id: "customer",
+        title: "客户档案",
+        count: "31 个",
+        desc: "客户主体、联系人、合作状态",
+        icon: "building",
+        items: [
+          { id: "cu1", name: "杭州木川科技", meta: "由客户合同自动创建 · 1 份合同 / 2 张票据" },
+          { id: "cu2", name: "宁波森禾贸易", meta: "已关联联系人与补充协议" },
+          { id: "cu3", name: "义乌启凡供应链", meta: "已关联报价单与回款记录" },
+          { id: "cu4", name: "杭州云帆电商", meta: "最近新增合作机会" },
+        ],
+      },
+      {
+        id: "employee",
+        title: "员工档案",
+        count: "34 份",
+        desc: "劳动合同、入职文件、绩效材料",
+        icon: "users-group",
+        items: [
+          { id: "e1", name: "张敏劳动合同", meta: "PDF · 2026-03-18 签署" },
+          { id: "e2", name: "陈浩入职资料", meta: "3 份附件 · 身份证/简历/offer" },
+          { id: "e3", name: "2026 Q1 绩效结果", meta: "XLSX · 2026-03-31 更新" },
+          { id: "e4", name: "员工档案模板", meta: "DOCX · 最近常用" },
+        ],
+      },
+      {
+        id: "resume",
+        title: "招聘简历",
+        count: "19 份",
+        desc: "候选人简历、面试记录、offer",
+        icon: "users",
+        items: [
+          { id: "r1", name: "销售岗位简历合集", meta: "本周新增 4 份" },
+          { id: "r2", name: "运营岗位面试记录", meta: "DOCX · 2026-03-30" },
+          { id: "r3", name: "候选人 offer 模板", meta: "DOCX · 最近使用" },
+          { id: "r4", name: "前端开发简历-李想", meta: "PDF · 2026-03-28" },
+        ],
+      },
+      {
+        id: "invoiceDoc",
+        title: "财税票据",
+        count: "42 份",
+        desc: "发票、回单、报税相关票据",
+        icon: "document",
+        items: [
+          { id: "i1", name: "3 月进项发票汇总", meta: "12 张 · 2026-04-01 整理" },
+          { id: "i2", name: "3 月销项发票汇总", meta: "9 张 · 2026-04-01 整理" },
+          { id: "i3", name: "银行回单-招商银行", meta: "PDF · 2026-03-31" },
+          { id: "i4", name: "报税回执", meta: "PDF · 2026-03-15" },
+        ],
+      },
+      {
+        id: "qualification",
+        title: "资质证照",
+        count: "9 份",
+        desc: "许可证、资质证书、备案文件",
+        icon: "shield",
+        items: [
+          { id: "q1", name: "食品经营许可证", meta: "PDF · 2026-02-12 更新" },
+          { id: "q2", name: "软件著作权证书", meta: "PDF · 2025-11-08" },
+          { id: "q3", name: "商标注册证", meta: "PDF · 2025-09-18" },
+          { id: "q4", name: "备案信息", meta: "PDF · 最近常发" },
+        ],
+      },
+      {
+        id: "bank",
+        title: "银行账户",
+        count: "6 项",
+        desc: "开户信息、收款账户、回单",
+        icon: "credit-card",
+        items: [
+          { id: "b1", name: "招商银行基本户", meta: "开户地址/账号/联行号" },
+          { id: "b2", name: "支付宝企业账户", meta: "收款信息已归档" },
+          { id: "b3", name: "工商银行一般户", meta: "PDF · 2026-03-01 更新" },
+          { id: "b4", name: "默认收款信息", meta: "最近发给客户 3 次" },
+        ],
+      },
+      {
+        id: "policy",
+        title: "制度文档",
+        count: "12 份",
+        desc: "政策制度、流程文档、通知模板",
+        icon: "clipboard",
+        items: [
+          { id: "p1", name: "绩效规则 2026 版", meta: "DOCX · 今日上传" },
+          { id: "p2", name: "请假审批流程", meta: "PDF · 2026-03-27 更新" },
+          { id: "p3", name: "员工手册", meta: "PDF · 2026-01-10" },
+          { id: "p4", name: "通知模板合集", meta: "3 个模板 · 最近使用" },
+        ],
+      },
+    ];
+
+    const customerDetails = {
+      cu1: {
+        id: "cu1",
+        name: "杭州木川科技",
+        status: "合作中",
+        source: "由合作伙伴分享合同自动创建",
+        summary: "AI 已沉淀客户主体、1 份合同、2 张票据和 1 位联系人。",
+        contact: "王经理 · 138****6621",
+        updatedAt: "今天 16:08",
+        contracts: ["杭州木川科技合作合同"],
+        invoices: ["3 月进项发票汇总", "3 月销项发票汇总"],
+        contacts: ["王经理（采购）"],
+        timeline: ["合作伙伴分享合同", "AI 创建客户档案", "AI 识别并关联票据"],
+      },
+      cu2: {
+        id: "cu2",
+        name: "宁波森禾贸易",
+        status: "跟进中",
+        source: "由补充协议与联系人资料整理生成",
+        summary: "已沉淀 1 份补充协议和 2 位联系人。",
+        contact: "陈总 · 137****8119",
+        updatedAt: "昨天 14:22",
+        contracts: ["宁波森禾贸易补充协议"],
+        invoices: [],
+        contacts: ["陈总", "财务-刘会计"],
+        timeline: ["群内补充联系人资料", "AI 合并已有客户档案"],
+      },
+      cu3: {
+        id: "cu3",
+        name: "义乌启凡供应链",
+        status: "合作中",
+        source: "由报价单与回款记录整理生成",
+        summary: "已沉淀报价单和 1 条回款记录。",
+        contact: "李经理 · 136****3382",
+        updatedAt: "3 月 30 日",
+        contracts: ["义乌启凡供应链报价单"],
+        invoices: ["回款记录 1 条"],
+        contacts: ["李经理"],
+        timeline: ["AI 识别报价单", "AI 归集回款记录"],
+      },
+      cu4: {
+        id: "cu4",
+        name: "杭州云帆电商",
+        status: "潜在客户",
+        source: "由最近新增合作机会整理生成",
+        summary: "当前沉淀为合作机会，待补充正式资料。",
+        contact: "赵女士 · 135****2901",
+        updatedAt: "3 月 28 日",
+        contracts: [],
+        invoices: [],
+        contacts: ["赵女士"],
+        timeline: ["新增合作机会", "待补充正式资料"],
+      },
+    };
+
+    const recentUpdates = [
+      {
+        title: "已创建客户档案：杭州木川科技",
+        meta: "客户档案 · 刚刚创建",
+        source: "来自合作伙伴分享合同",
+        related: ["关联合同：杭州木川科技合作合同"],
+        icon: "building",
+        tag: "新建客户",
+        targetCustomerId: "cu1",
+      },
+      {
+        title: "营业执照（最新版）",
+        meta: "基础资料 · 今天更新",
+        source: "来自企微群资料",
+        related: ["更新主体信息"],
+        icon: "paperclip",
+        tag: "资料更新",
+      },
+      {
+        title: "3 月进项发票汇总",
+        meta: "财税票据 · 今日整理",
+        source: "来自客户分享票据图片",
+        related: ["关联客户：杭州木川科技"],
+        icon: "document",
+        tag: "已整理",
+        targetCustomerId: "cu1",
+      },
+      {
+        title: "销售岗位简历合集",
+        meta: "招聘简历 · 本周新增 4 份",
+        source: "来自群内文件",
+        related: ["归入招聘简历"],
+        icon: "users",
+        tag: "已整理",
+      },
+      {
+        title: "绩效规则 2026 版",
+        meta: "制度文档 · 今日上传",
+        source: "来自后台整理",
+        related: ["归入制度文档"],
+        icon: "clipboard",
+        tag: "已整理",
+      },
+    ];
+
+    const bottomNav = [
+      { label: "对话", icon: "chat" },
+      { label: "智能体", icon: "sparkles" },
+      { label: "服务", icon: "squares" },
+      { label: "企业档案", icon: "building" },
+      { label: "我的", icon: "user" },
+    ];
+
+    const state = {
+      view: "home",
+      selectedCategoryId: null,
+      selectedCustomerId: null,
+      searchQuery: "木川",
+      addStep: 1,
+      shareAuthorized: false,
+    };
+
+    const viewport = document.getElementById("viewport");
+    const bottomNavEl = document.getElementById("bottomNav");
+
+    function iconSvg(name, extraClass = "") {
+      const cls = `icon-svg ${extraClass}`.trim();
+      const icons = {
+        identification: `<svg viewBox="0 0 24 24" class="${cls}"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v9A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9Z"/><path d="M7 9h4"/><path d="M7 12h2.5"/><circle cx="16.5" cy="10.5" r="1.5"/><path d="M14.5 15c.5-1.2 1.3-2 2-2s1.5.8 2 2"/></svg>`,
+        building: `<svg viewBox="0 0 24 24" class="${cls}"><path d="M3 21h18"/><path d="M5 21V7.5A1.5 1.5 0 0 1 6.5 6H11v15"/><path d="M13 21V4.5A1.5 1.5 0 0 1 14.5 3h3A1.5 1.5 0 0 1 19 4.5V21"/><path d="M7.5 9h1"/><path d="M7.5 12h1"/><path d="M15.5 7h1"/><path d="M15.5 10h1"/><path d="M15.5 13h1"/></svg>`,
+        'users-group': `<svg viewBox="0 0 24 24" class="${cls}"><circle cx="9" cy="9" r="2.5"/><circle cx="16.5" cy="8.5" r="2"/><path d="M4.5 18c.7-2 2.4-3.5 4.5-3.5s3.8 1.5 4.5 3.5"/><path d="M14 17.5c.5-1.5 1.8-2.5 3.5-2.5 1.3 0 2.5.7 3 1.8"/></svg>`,
+        users: `<svg viewBox="0 0 24 24" class="${cls}"><circle cx="9" cy="8.5" r="2.5"/><circle cx="15.5" cy="9.5" r="2.5"/><path d="M4.5 18c.6-2 2.3-3.5 4.5-3.5 1.5 0 2.8.7 3.7 1.8"/><path d="M12.5 18c.5-1.7 2.1-3 4-3 1.4 0 2.8.8 3.5 2"/></svg>`,
+        document: `<svg viewBox="0 0 24 24" class="${cls}"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5V8h4"/><path d="M9 11h6"/><path d="M9 14h6"/><path d="M9 17h4"/></svg>`,
+        shield: `<svg viewBox="0 0 24 24" class="${cls}"><path d="M12 3l7 3v5c0 4.5-2.7 7.6-7 10-4.3-2.4-7-5.5-7-10V6l7-3Z"/><path d="m9.5 12 1.7 1.7 3.3-3.7"/></svg>`,
+        'credit-card': `<svg viewBox="0 0 24 24" class="${cls}"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 9.5h18"/><path d="M7 15.5h3.5"/></svg>`,
+        clipboard: `<svg viewBox="0 0 24 24" class="${cls}"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5.5h6"/><rect x="9" y="3" width="6" height="4" rx="1.5"/><path d="M9 11h6"/><path d="M9 14h6"/></svg>`,
+        paperclip: `<svg viewBox="0 0 24 24" class="${cls}"><path d="M8.5 12.5 13.8 7.2a3 3 0 1 1 4.2 4.2l-7 7a5 5 0 1 1-7.1-7.1l7.2-7.2"/></svg>`,
+        chat: `<svg viewBox="0 0 24 24" class="${cls}"><path d="M6 18.5 3.5 20V6.5A2.5 2.5 0 0 1 6 4h12A2.5 2.5 0 0 1 20.5 6.5v7A2.5 2.5 0 0 1 18 16H8Z"/><path d="M8 8h8"/><path d="M8 11h5"/></svg>`,
+        sparkles: `<svg viewBox="0 0 24 24" class="${cls}"><path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z"/><path d="m19 14 .8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14Z"/><path d="m5 14 .8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8L5 14Z"/></svg>`,
+        squares: `<svg viewBox="0 0 24 24" class="${cls}"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><rect x="14" y="14" width="6" height="6" rx="1.2"/></svg>`,
+        user: `<svg viewBox="0 0 24 24" class="${cls}"><circle cx="12" cy="8" r="3"/><path d="M5.5 19c1-3 3.5-5 6.5-5s5.5 2 6.5 5"/></svg>`,
+        magnify: `<svg viewBox="0 0 24 24" class="${cls}"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></svg>`,
+        qrcode: `<svg viewBox="0 0 24 24" class="${cls}"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M15 14h1.5v1.5H18V14h2v2h-1.5V18H20v2h-2v-1.5h-1.5V20H14v-3h1Z"/></svg>`,
+        arrowleft: `<svg viewBox="0 0 24 24" class="${cls}"><path d="m14.5 6.5-5 5 5 5"/><path d="M9.5 11.5h9"/></svg>`,
+        link: `<svg viewBox="0 0 24 24" class="${cls}"><path d="M10 14 8 16a3 3 0 0 1-4.2-4.2l2.8-2.8A3 3 0 0 1 10.8 9"/><path d="M14 10l2-2a3 3 0 0 1 4.2 4.2l-2.8 2.8A3 3 0 0 1 13.2 15"/><path d="M9.5 14.5 14.5 9.5"/></svg>`,
+        download: `<svg viewBox="0 0 24 24" class="${cls}"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><path d="M4 19.5h16"/></svg>`
+      };
+      return icons[name] || '';
+    }
+
+    function renderBottomNav() {
+      bottomNavEl.innerHTML = bottomNav.map(item => `
+        <div class="nav-item ${item.label === '企业档案' ? 'active' : ''}">
+          <div class="nav-icon">${iconSvg(item.icon, "nav")}</div>
+          <div class="nav-label">${item.label}</div>
+        </div>
+      `).join("");
+    }
+
+    function sectionTitle(title, rightText, rightAction) {
+      return `
+        <div class="section-title">
+          <h3>${title}</h3>
+          ${rightText ? `<button class="link-btn" data-action="${rightAction}">${rightText}</button>` : ""}
+        </div>
+      `;
+    }
+
+    function renderUpdatedList(limit) {
+      const items = typeof limit === "number" ? recentUpdates.slice(0, limit) : recentUpdates;
+      return `<div class="list">${items.map(item => {
+        const tagClass = item.tag === '新建客户' ? 'tag-orange' : item.tag === '资料更新' ? 'tag-green' : 'tag-blue';
+        return `
+          <button class="list-item" ${item.targetCustomerId ? `data-open-customer="${item.targetCustomerId}"` : ""}>
+            <div class="list-main">
+              <div class="mini-icon">${iconSvg(item.icon, "sm")}</div>
+              <div class="list-content">
+                <div class="list-head">
+                  <div class="list-title">${item.title}</div>
+                  <div class="tag ${tagClass}">${item.tag}</div>
+                </div>
+                <div class="list-meta">${item.meta}</div>
+                <div class="pill-row">
+                  <div class="source-pill">${item.source}</div>
+                </div>
+                ${item.related?.length ? `<div class="pill-row">${item.related.map(r => `<div class="rel-pill">${r}</div>`).join("")}</div>` : ""}
+              </div>
+            </div>
+            <div class="chev">›</div>
+          </button>
+        `;
+      }).join("")}</div>`;
+    }
+
+    function renderCategoryGrid() {
+      return `<div class="grid-2">${categories.map(item => `
+        <button class="tile" data-open-category="${item.id}">
+          <div class="tile-top">
+            <div class="icon-box">${iconSvg(item.icon)}</div>
+            <div class="count-pill">${item.count}</div>
+          </div>
+          <h4>${item.title}</h4>
+          <p>${item.desc}</p>
+        </button>
+      `).join("")}</div>`;
+    }
+
+    function renderHome() {
+      return `
+        <div style="display:flex;align-items:center;justify-content:space-between;margin:8px 0 12px;">
+          <div>
+            <div class="title">企业档案</div>
+            <div class="subtle">杭州云起互动科技有限公司</div>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="toolbar">
+            <button class="search" data-action="open-search">${iconSvg("magnify","sm")} <span class="truncate">搜索企业、客户、合同、简历</span></button>
+            <button class="primary-btn" data-action="open-add">${iconSvg("qrcode","sm")} 新增资料</button>
+          </div>
+        </section>
+
+        <section class="card">
+          ${sectionTitle("最近更新", "查看全部", "open-recent")}
+          ${renderUpdatedList(1)}
+        </section>
+
+        <section class="card" style="margin-bottom:32px;">
+          ${sectionTitle("全部档案")}
+          ${renderCategoryGrid()}
+        </section>
+      `;
+    }
+
+    function renderSearch() {
+      const q = state.searchQuery.trim();
+      const results = q ? categories.flatMap(category => category.items
+        .filter(item => item.name.includes(q) || item.meta.includes(q) || category.title.includes(q))
+        .map(item => ({ ...item, categoryId: category.id, categoryTitle: category.title, icon: category.icon }))) : [];
+
+      const grouped = {};
+      results.forEach(item => {
+        if (!grouped[item.categoryTitle]) grouped[item.categoryTitle] = [];
+        grouped[item.categoryTitle].push(item);
+      });
+
+      return `
+        <div class="back-row">
+          <button class="back-btn" data-action="go-home">${iconSvg("arrowleft","sm")}</button>
+          <div class="searchbar-input">
+            ${iconSvg("magnify","sm")}
+            <input id="searchInput" value="${state.searchQuery}" placeholder="搜索客户、合同、资料" />
+          </div>
+        </div>
+
+        <section class="card">
+          ${sectionTitle("搜索结果", `${results.length} 条`)}
+          ${results.length === 0 ? `<div class="subtle" style="padding:32px 0;text-align:center;">没有找到相关内容</div>` : Object.keys(grouped).map(group => `
+            <div style="margin-bottom:12px;">
+              <div class="group-title">${group}</div>
+              <div class="list">${grouped[group].map(item => `
+                <button class="list-item" ${item.shareable ? `data-open-license="1"` : item.categoryId === 'customer' ? `data-open-customer="${item.id}"` : `data-open-category="${item.categoryId}"`}>
+                  <div class="list-main">
+                    <div class="mini-icon">${iconSvg(item.icon, "sm")}</div>
+                    <div class="list-content">
+                      <div class="list-title">${item.name}</div>
+                      <div class="list-meta">${item.meta}</div>
+                    </div>
+                  </div>
+                  <div class="chev">查看</div>
+                </button>
+              `).join("")}</div>
+            </div>
+          `).join("")}
+        </section>
+      `;
+    }
+
+    function renderAddFlow() {
+      const step = state.addStep;
+      return `
+        <div class="back-row">
+          <button class="back-btn" data-action="go-home">${iconSvg("arrowleft","sm")}</button>
+          <div>
+            <div class="page-title">新增资料</div>
+            <div class="subtle">拍摄识别并自动归档</div>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="step-row">
+            ${["拍摄/导入","识别","自动归档"].map((item, i) => `
+              <div class="step">
+                <div class="step-badge ${step >= i + 1 ? 'active' : ''}">${i + 1}</div>
+                <div class="step-label ${step >= i + 1 ? 'active' : ''}">${item}</div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        ${step === 1 ? `
+          <section class="card">
+            ${sectionTitle("拍摄/导入")}
+            <div class="scan-box">
+              <div class="scan-circle">扫描</div>
+              <div style="margin-top:12px;font-size:14px;font-weight:700;">拍摄或导入资料</div>
+              <div style="margin-top:4px;font-size:11px;color:#64748b;line-height:16px;">支持合同、营业执照、票据等自动识别</div>
+            </div>
+            <button class="full-btn" style="margin-top:12px;" data-action="step-2">开始识别</button>
+          </section>
+        ` : ""}
+
+        ${step === 2 ? `
+          <section class="card">
+            ${sectionTitle("识别结果")}
+            <div class="hint-box">本次识别为：营业执照（AI 自动判断）</div>
+            <div class="data-box">
+              <div class="kv"><div class="k">企业名称</div><div>杭州云起互动科技有限公司</div></div>
+              <div class="kv"><div class="k">统一代码</div><div>9133010XXXXXXX21A</div></div>
+              <div class="kv"><div class="k">注册地址</div><div>杭州市滨江区江南大道 88 号</div></div>
+              <div class="kv"><div class="k">法定代表人</div><div>王晨</div></div>
+            </div>
+            <button class="full-btn" style="margin-top:12px;" data-action="step-3">下一步</button>
+          </section>
+        ` : ""}
+
+        ${step === 3 ? `
+          <section class="card">
+            ${sectionTitle("自动归档")}
+            <div class="data-box">
+              <div style="font-size:14px;font-weight:700;">已自动归入：基础资料</div>
+              <div style="margin-top:4px;font-size:11px;color:#64748b;">AI 已完成识别分类，后续也可继续调整归档位置</div>
+            </div>
+            <button class="full-btn" style="margin-top:12px;" data-action="finish-add">完成入档</button>
+          </section>
+        ` : ""}
+      `;
+    }
+
+    function renderLicenseDetail() {
+      return `
+        <div class="back-row">
+          <button class="back-btn" data-action="back-to-category">${iconSvg("arrowleft","sm")}</button>
+          <div>
+            <div class="page-title">营业执照</div>
+            <div class="subtle">基础资料 · 2026-04-01 更新</div>
+          </div>
+        </div>
+
+        <section class="card">
+          ${sectionTitle("资料内容")}
+          ${renderLicenseCard()}
+        </section>
+
+        <section class="card">
+          <button class="full-btn" data-action="open-share">${iconSvg("link","sm")} 生成小程序分享链接</button>
+          <div class="light-action">保存图片</div>
+        </section>
+      `;
+    }
+
+    function renderLicenseCard() {
+      return `
+        <div class="license">
+          <div class="stamp">已归档</div>
+          <h4>营业执照</h4>
+          <div class="sub">企业法人营业执照</div>
+          <div class="license-grid">
+            <div class="license-row"><div class="k">名称</div><div>杭州云起互动科技有限公司</div></div>
+            <div class="license-row"><div class="k">统一社会信用代码</div><div>9133010XXXXXXX21A</div></div>
+            <div class="license-row"><div class="k">法定代表人</div><div>王晨</div></div>
+            <div class="license-row"><div class="k">住所</div><div>杭州市滨江区江南大道 88 号</div></div>
+            <div class="license-row"><div class="k">成立日期</div><div>2019-06-18</div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="footer-note">副本 · 模拟预览</div>
+        </div>
+      `;
+    }
+
+    function renderSharePreview() {
+      return `
+        <div class="back-row">
+          <button class="back-btn" data-action="back-to-license">${iconSvg("arrowleft","sm")}</button>
+          <div>
+            <div class="page-title">企业资料分享</div>
+            <div class="subtle">小程序打开页</div>
+          </div>
+        </div>
+
+        ${!state.shareAuthorized ? `
+          <section class="card">
+            <div style="font-size:16px;font-weight:700;">微信授权后查看资料</div>
+            <div style="margin-top:4px;font-size:12px;color:#64748b;line-height:20px;">授权后可查看营业执照，并保存图片</div>
+            <button class="full-btn" style="margin-top:16px;" data-action="authorize-share">微信授权查看</button>
+          </section>
+        ` : `
+          <section class="card">
+            <div style="font-size:18px;font-weight:700;">杭州云起互动科技有限公司</div>
+            <div class="subtle" style="margin-top:2px;">营业执照</div>
+            <div style="margin-top:12px;">${renderLicenseCard()}</div>
+            <button class="full-btn" style="margin-top:12px;background:#fff;color:#0f172a;border:1px solid #e2e8f0;">${iconSvg("download","sm")} 保存图片</button>
+          </section>
+        `}
+      `;
+    }
+
+    function renderRecentUpdatesPage() {
+      return `
+        <div class="back-row">
+          <button class="back-btn" data-action="go-home">${iconSvg("arrowleft","sm")}</button>
+          <div>
+            <div class="page-title">最近更新</div>
+            <div class="subtle">最近进入企业档案的新内容和新对象</div>
+          </div>
+        </div>
+        <section class="card">
+          ${renderUpdatedList()}
+        </section>
+      `;
+    }
+
+    function renderCustomerDetail() {
+      const customer = customerDetails[state.selectedCustomerId];
+      if (!customer) return renderHome();
+      return `
+        <div class="back-row">
+          <button class="back-btn" data-action="go-home">${iconSvg("arrowleft","sm")}</button>
+          <div>
+            <div class="page-title">${customer.name}</div>
+            <div class="subtle">${customer.status} · ${customer.updatedAt}</div>
+          </div>
+        </div>
+
+        <section class="card">
+          ${sectionTitle("客户概览")}
+          <div class="overview">
+            <div class="overview-title">${customer.summary}</div>
+            <div class="overview-meta">来源：${customer.source}</div>
+            <div class="overview-meta">联系人：${customer.contact}</div>
+          </div>
+        </section>
+
+        <section class="card">
+          ${sectionTitle("关联资料")}
+          <div class="list">
+            ${customer.contracts.map(name => `<div class="list-item"><div class="list-main"><div class="mini-icon">${iconSvg("document","sm")}</div><div class="list-content"><div class="list-title">${name}</div><div class="list-meta">合同</div></div></div></div>`).join("")}
+            ${customer.invoices.map(name => `<div class="list-item"><div class="list-main"><div class="mini-icon">${iconSvg("document","sm")}</div><div class="list-content"><div class="list-title">${name}</div><div class="list-meta">票据 / 回款</div></div></div></div>`).join("")}
+            ${customer.contacts.map(name => `<div class="list-item"><div class="list-main"><div class="mini-icon">${iconSvg("user","sm")}</div><div class="list-content"><div class="list-title">${name}</div><div class="list-meta">联系人</div></div></div></div>`).join("")}
+          </div>
+        </section>
+
+        <section class="card">
+          ${sectionTitle("形成过程")}
+          <div class="list">
+            ${customer.timeline.map(line => `<div class="list-item"><div class="list-title" style="font-size:12px;color:#475569;font-weight:500;">${line}</div></div>`).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCategoryDetail() {
+      const category = categories.find(c => c.id === state.selectedCategoryId);
+      if (!category) return renderHome();
+      const isCustomer = category.id === 'customer';
+      const customerChips = {
+        cu1: ['合同 1 份', '票据 2 张', '联系人 1 位'],
+        cu2: ['补充协议 1 份', '联系人 2 位'],
+        cu3: ['报价单 1 份', '回款记录 1 条'],
+        cu4: ['合作机会 1 条'],
+      };
+
+      return `
+        <div class="back-row">
+          <button class="back-btn" data-action="go-home">${iconSvg("arrowleft","sm")}</button>
+          <div>
+            <div class="page-title">${category.title}</div>
+            <div class="subtle">${category.count} · ${category.desc}</div>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="search">${iconSvg("magnify","sm")} <span>搜索 ${category.title} 里的内容</span></div>
+        </section>
+
+        <section class="card">
+          ${sectionTitle(isCustomer ? '客户列表' : '列表')}
+          <div class="list">
+            ${category.items.map(item => `
+              <button class="list-item" ${item.shareable ? 'data-open-license="1"' : isCustomer ? `data-open-customer="${item.id}"` : ''}>
+                <div class="list-main">
+                  <div class="mini-icon">${category.icon}</div>
+                  <div class="list-content">
+                    <div class="list-head">
+                      <div class="list-title">${item.name}</div>
+                      ${item.shareable ? '<div class="tag tag-blue">支持分享</div>' : ''}
+                    </div>
+                    <div class="list-meta">${item.meta}</div>
+                    ${isCustomer && customerChips[item.id] ? `<div class="pill-row">${customerChips[item.id].map(chip => `<div class="chip">${chip}</div>`).join('')}</div>` : ''}
+                  </div>
+                </div>
+                <div class="chev">›</div>
+              </button>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('[data-action="open-search"]').forEach(el => el.onclick = () => { state.searchQuery = '木川'; state.view = 'search'; render(); });
+      document.querySelectorAll('[data-action="open-add"]').forEach(el => el.onclick = () => { state.addStep = 1; state.view = 'add'; render(); });
+      document.querySelectorAll('[data-action="open-recent"]').forEach(el => el.onclick = () => { state.view = 'recentUpdates'; render(); });
+      document.querySelectorAll('[data-action="go-home"]').forEach(el => el.onclick = () => { state.view = 'home'; render(); });
+      document.querySelectorAll('[data-action="step-2"]').forEach(el => el.onclick = () => { state.addStep = 2; render(); });
+      document.querySelectorAll('[data-action="step-3"]').forEach(el => el.onclick = () => { state.addStep = 3; render(); });
+      document.querySelectorAll('[data-action="finish-add"]').forEach(el => el.onclick = () => { state.selectedCategoryId = 'base'; state.view = 'category'; render(); });
+      document.querySelectorAll('[data-action="open-share"]').forEach(el => el.onclick = () => { state.shareAuthorized = false; state.view = 'sharePreview'; render(); });
+      document.querySelectorAll('[data-action="authorize-share"]').forEach(el => el.onclick = () => { state.shareAuthorized = true; render(); });
+      document.querySelectorAll('[data-action="back-to-license"]').forEach(el => el.onclick = () => { state.view = 'license'; render(); });
+      document.querySelectorAll('[data-action="back-to-category"]').forEach(el => el.onclick = () => { state.view = 'category'; render(); });
+
+      document.querySelectorAll('[data-open-category]').forEach(el => el.onclick = () => { state.selectedCategoryId = el.dataset.openCategory; state.view = 'category'; render(); });
+      document.querySelectorAll('[data-open-license]').forEach(el => el.onclick = () => { state.view = 'license'; render(); });
+      document.querySelectorAll('[data-open-customer]').forEach(el => el.onclick = () => { state.selectedCustomerId = el.dataset.openCustomer; state.view = 'customerDetail'; render(); });
+
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => { state.searchQuery = e.target.value; render(); });
+      }
+    }
+
+    function render() {
+      switch (state.view) {
+        case 'search': viewport.innerHTML = renderSearch(); break;
+        case 'add': viewport.innerHTML = renderAddFlow(); break;
+        case 'license': viewport.innerHTML = renderLicenseDetail(); break;
+        case 'sharePreview': viewport.innerHTML = renderSharePreview(); break;
+        case 'recentUpdates': viewport.innerHTML = renderRecentUpdatesPage(); break;
+        case 'customerDetail': viewport.innerHTML = renderCustomerDetail(); break;
+        case 'category': viewport.innerHTML = renderCategoryDetail(); break;
+        default: viewport.innerHTML = renderHome();
+      }
+      viewport.scrollTop = 0;
+      bindEvents();
+    }
+
+    renderBottomNav();
+    render();
+  </script>
+</body>
+</html>

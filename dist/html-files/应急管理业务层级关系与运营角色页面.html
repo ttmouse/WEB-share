@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>应急管理业务层级关系与运营角色页面</title>
+  <style>
+    :root{
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --line:#e2e8f0;
+      --text:#0f172a;
+      --muted:#64748b;
+      --soft:#f1f5f9;
+      --dark:#0f172a;
+      --darkText:#e2e8f0;
+      --amberBg:#fffbeb;
+      --amberLine:#fde68a;
+      --amberText:#92400e;
+      --shadow:0 8px 24px rgba(15,23,42,.06);
+      --radius:20px;
+      --max:1280px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.65;
+    }
+    .wrap{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:40px 24px 64px;
+    }
+    .tag{
+      display:inline-flex;
+      padding:6px 12px;
+      border:1px solid #cbd5e1;
+      border-radius:999px;
+      background:#fff;
+      color:#475569;
+      font-size:14px;
+      box-shadow:var(--shadow);
+    }
+    h1{
+      font-size:clamp(32px,5vw,56px);
+      line-height:1.15;
+      margin:18px 0 0;
+      letter-spacing:-0.02em;
+    }
+    .lead{
+      max-width:980px;
+      margin-top:18px;
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.9;
+    }
+    section{margin-top:40px}
+    h2{
+      font-size:30px;
+      margin:0 0 18px;
+      line-height:1.25;
+    }
+    .grid{
+      display:grid;
+      gap:16px;
+    }
+    .g-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .g-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .g-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+    .soft-card{
+      background:var(--soft);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:22px;
+    }
+    .panel{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+    .title{
+      font-size:22px;
+      font-weight:700;
+      line-height:1.35;
+    }
+    .subtitle{
+      margin-top:6px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .list{
+      margin-top:16px;
+      display:grid;
+      gap:10px;
+    }
+    .bullet{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      color:#334155;
+      font-size:14px;
+      line-height:1.75;
+    }
+    .dot{
+      width:7px;
+      height:7px;
+      border-radius:999px;
+      background:#94a3b8;
+      margin-top:10px;
+      flex:none;
+    }
+    .item{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px 16px;
+      font-size:14px;
+      line-height:1.8;
+      color:#334155;
+    }
+    .dark{
+      background:var(--dark);
+      color:#fff;
+      border-radius:28px;
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+    .dark .bullet{color:var(--darkText)}
+    .dark .dot{background:#fff}
+    .step{
+      min-height:120px;
+    }
+    .step-no{
+      color:#94a3b8;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.04em;
+    }
+    .quote{
+      background:var(--amberBg);
+      border:1px solid var(--amberLine);
+      color:var(--amberText);
+      border-radius:20px;
+      padding:18px 20px;
+      margin-top:18px;
+      font-size:14px;
+      line-height:1.9;
+    }
+    .final{
+      font-size:18px;
+      line-height:1.95;
+      color:#1e293b;
+    }
+    @media (max-width: 1200px){
+      .g-5{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .g-4{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+    @media (max-width: 900px){
+      .g-5,.g-4,.g-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .wrap{padding:28px 16px 48px}
+      h2{font-size:26px}
+      .panel,.dark{padding:22px}
+    }
+    @media (max-width: 640px){
+      .g-5,.g-4,.g-2{grid-template-columns:1fr}
+      .lead{font-size:16px}
+      .final{font-size:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="tag">应急管理业务梳理页</div>
+    <h1>公司内的层级关系、工作迁移与“运营到底是什么”</h1>
+    <div class="lead">
+      这不是一个单纯的软件交付问题。真正的问题是：原本在线下、靠人脑和经验运转的街道管理逻辑与专家执行逻辑，如何被运营理解、抽象，再驱动系统化表达。这里的运营，不是窄义运营，而是业务运营与场景运营的核心承接者。
+    </div>
+
+    <section>
+      <h2>一、公司内外的关系层级</h2>
+      <div class="grid g-5">
+        <div class="card">
+          <div class="title">老板 / 商务层</div>
+          <div class="subtitle">决定是否进入、拿下项目</div>
+          <div class="list">
+            <div class="bullet"><span class="dot"></span><span>基于政府关系进入局方体系</span></div>
+            <div class="bullet"><span class="dot"></span><span>与应急管理层、街道管理层沟通方向与合作</span></div>
+            <div class="bullet"><span class="dot"></span><span>把项目从“机会”变成“落地任务”</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="title">市场部 / 渠道运营层</div>
+          <div class="subtitle">把上层关系转成可执行协同</div>
+          <div class="list">
+            <div class="bullet"><span class="dot"></span><span>对接各地政府下级工作人员</span></div>
+            <div class="bullet"><span class="dot"></span><span>承接需求、推动协同、维持关系</span></div>
+            <div class="bullet"><span class="dot"></span><span>更像 G 端渠道运营，不是传统获客市场</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="title">街道主任 / 管理人员</div>
+          <div class="subtitle">原本靠人工筛选、分派、跟进</div>
+          <div class="list">
+            <div class="bullet"><span class="dot"></span><span>判断哪些企业要重点关注</span></div>
+            <div class="bullet"><span class="dot"></span><span>把名单分给专家</span></div>
+            <div class="bullet"><span class="dot"></span><span>用管理逻辑推动街道治理</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="title">专家</div>
+          <div class="subtitle">原本靠线下跑企业</div>
+          <div class="list">
+            <div class="bullet"><span class="dot"></span><span>接收名单并执行走访/跟进</span></div>
+            <div class="bullet"><span class="dot"></span><span>现在需要在线判断优先级与催报路径</span></div>
+            <div class="bullet"><span class="dot"></span><span>不现实要求专家自己形成完整运营思路</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="title">系统 / 产品 / 产研</div>
+          <div class="subtitle">把管理逻辑产品化、流程化</div>
+          <div class="list">
+            <div class="bullet"><span class="dot"></span><span>把原来的人工筛选逻辑沉淀成系统规则</span></div>
+            <div class="bullet"><span class="dot"></span><span>把数据转成行动建议</span></div>
+            <div class="bullet"><span class="dot"></span><span>让专家和街道人员按系统指引执行</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>二、真正发生的变化：不是“系统上线”，而是“工作方式迁移”</h2>
+      <div class="grid g-2">
+        <div class="soft-card">
+          <div class="title">原来的线下模式</div>
+          <div class="list">
+            <div class="item">街道主任靠经验筛企业</div>
+            <div class="item">名单分给专家</div>
+            <div class="item">专家自己线下跑</div>
+            <div class="item">过程靠人盯，信息分散</div>
+            <div class="item">管理逻辑在人脑里，不在系统里</div>
+          </div>
+        </div>
+
+        <div class="soft-card">
+          <div class="title">现在的线上模式</div>
+          <div class="list">
+            <div class="item">系统沉淀企业状态和风险数据</div>
+            <div class="item">街道通过系统判断重点对象</div>
+            <div class="item">专家在系统内查看优先级与待办</div>
+            <div class="item">流程变成持续在线跟进</div>
+            <div class="item">真正难点不是“上线系统”，而是“把工作逻辑迁移进系统”</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>三、这里的运营到底是什么</h2>
+      <div class="grid g-5">
+        <div class="card">
+          <div class="title" style="font-size:18px;">1. 政务侧运营</div>
+          <div class="subtitle" style="font-size:14px; line-height:1.9; margin-top:12px;">理解局方与街道的管理目标，把他们原本靠人工完成的筛选、分派、督办逻辑抽出来。</div>
+        </div>
+        <div class="card">
+          <div class="title" style="font-size:18px;">2. 专家侧运营</div>
+          <div class="subtitle" style="font-size:14px; line-height:1.9; margin-top:12px;">理解专家如何接任务、看优先级、催材料、推进闭环，让系统替专家做前置判断。</div>
+        </div>
+        <div class="card">
+          <div class="title" style="font-size:18px;">3. 流程侧运营</div>
+          <div class="subtitle" style="font-size:14px; line-height:1.9; margin-top:12px;">把“什么时候该找谁、做什么、优先顺序是什么”变成稳定流程，而不是靠个人经验。</div>
+        </div>
+        <div class="card">
+          <div class="title" style="font-size:18px;">4. 数据侧运营</div>
+          <div class="subtitle" style="font-size:14px; line-height:1.9; margin-top:12px;">把数据从展示层提升到行动层，数据不是给人看热闹，而是直接指向下一步动作。</div>
+        </div>
+        <div class="card">
+          <div class="title" style="font-size:18px;">5. 需求侧运营</div>
+          <div class="subtitle" style="font-size:14px; line-height:1.9; margin-top:12px;">从真实场景里抽出问题、边界、例外和优先级，然后驱动产研开发。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark">
+      <h2 style="margin-top:0;">四、核心判断</h2>
+      <div class="list">
+        <div class="bullet"><span class="dot"></span><span>这里的运营，不是活动运营，也不是单纯用户运营。</span></div>
+        <div class="bullet"><span class="dot"></span><span>它更接近业务运营 + 流程运营 + 角色运营 + 政务协同运营。</span></div>
+        <div class="bullet"><span class="dot"></span><span>运营要理解老板、局方、街道、专家、企业这几层角色的真实工作方式。</span></div>
+        <div class="bullet"><span class="dot"></span><span>只有先把这些角色的目标、动作、决策逻辑梳理清楚，产研才知道该开发什么。</span></div>
+        <div class="bullet"><span class="dot"></span><span>所以在这个业务里，运营不是产研下游，而是业务方。</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>五、公司内部争议，真正的分歧点在哪里</h2>
+      <div class="grid g-2">
+        <div class="card">
+          <div class="title">窄运营理解</div>
+          <div class="list">
+            <div class="item" style="background:var(--soft);">运营只是配合使用和沟通</div>
+            <div class="item" style="background:var(--soft);">产研按自己的节奏做产品</div>
+            <div class="item" style="background:var(--soft);">运营主要做推动和反馈</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="title">你真正想表达的运营</div>
+          <div class="list">
+            <div class="item" style="background:var(--soft);">运营本身就是业务理解者</div>
+            <div class="item" style="background:var(--soft);">运营需要吃透局方、街道、专家的工作逻辑</div>
+            <div class="item" style="background:var(--soft);">运营从场景里抽象出需求，再驱动产研</div>
+            <div class="item" style="background:var(--soft);">运营是业务方，不只是执行方</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>六、正确的业务驱动链路</h2>
+      <div class="grid g-4">
+        <div class="soft-card step"><div class="step-no">STEP 1</div><div style="margin-top:12px;">老板拿下方向与项目入口</div></div>
+        <div class="soft-card step"><div class="step-no">STEP 2</div><div style="margin-top:12px;">市场/渠道承接地方沟通</div></div>
+        <div class="soft-card step"><div class="step-no">STEP 3</div><div style="margin-top:12px;">运营理解局方与专家如何真正工作</div></div>
+        <div class="soft-card step"><div class="step-no">STEP 4</div><div style="margin-top:12px;">把管理逻辑拆成规则、状态、动作、优先级</div></div>
+        <div class="soft-card step"><div class="step-no">STEP 5</div><div style="margin-top:12px;">形成明确场景与需求</div></div>
+        <div class="soft-card step"><div class="step-no">STEP 6</div><div style="margin-top:12px;">产研再做系统功能开发</div></div>
+        <div class="soft-card step"><div class="step-no">STEP 7</div><div style="margin-top:12px;">系统反过来指导街道与专家执行</div></div>
+      </div>
+      <div class="quote">
+        关键不是“运营去不去驱动产研”，而是：谁最先理解真实业务，谁就应该成为需求定义者。在这个业务里，如果运营真正吃透了局方、街道、专家三层工作逻辑，它就天然应该成为产研的业务方。
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>七、最终一句话</h2>
+      <div class="final">
+        这类应急管理业务里，真正难的不是把流程搬到线上，而是先有人把“管理逻辑、执行逻辑、催办逻辑、优先级逻辑”理解清楚。谁能把这些逻辑抽出来，谁就不是普通运营，而是在承担业务系统设计者的角色。
+      </div>
+    </section>
+  </div>
+</body>
+</html>

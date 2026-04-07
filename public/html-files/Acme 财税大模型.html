@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企业财税 AI 智能工作台 - 全景架构演示</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #16a34a;
+            --warning: #ca8a04;
+            --danger: #dc2626;
+            --bg: #f8fafc;
+            --border: #e2e8f0;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        body { background-color: var(--bg); color: var(--text-main); height: 100vh; display: flex; flex-direction: column; }
+        
+        /* 顶部导航: 组织与商业化层 */
+        header { background-color: #0f172a; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .header-stats { display: flex; gap: 20px; font-size: 0.9em; color: #cbd5e1; }
+        .header-stats span strong { color: #fff; }
+
+        /* 主体三栏布局 */
+        .container { display: flex; flex: 1; overflow: hidden; padding: 20px; gap: 20px; }
+        .panel { background: white; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+        .panel-header { padding: 15px; border-bottom: 1px solid var(--border); font-weight: 600; background: #f1f5f9; border-radius: 8px 8px 0 0; display: flex; justify-content: space-between;}
+        .panel-content { padding: 15px; overflow-y: auto; flex: 1; }
+
+        /* 左栏: 技能资产化与 AI 意图流 (代替传统对话框) */
+        .left-panel { width: 30%; }
+        .ai-log { font-size: 0.9em; margin-bottom: 12px; padding: 10px; border-radius: 6px; background: #f0fdf4; border-left: 4px solid var(--success); }
+        .ai-log.action { background: #eff6ff; border-left-color: var(--primary); }
+        .ai-log.alert { background: #fef2f2; border-left-color: var(--danger); }
+        .skill-tag { display: inline-block; padding: 2px 8px; background: #e0e7ff; color: #3730a3; border-radius: 12px; font-size: 0.8em; margin-top: 5px; }
+
+        /* 中栏: 业务流程与执行网络 */
+        .mid-panel { width: 45%; }
+        .workflow-step { display: flex; margin-bottom: 20px; position: relative; }
+        .step-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--border); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; z-index: 2; }
+        .step-icon.active { background: var(--primary); box-shadow: 0 0 0 4px #dbeafe; }
+        .step-icon.done { background: var(--success); }
+        .step-icon.warning { background: var(--warning); }
+        .step-content { margin-left: 15px; flex: 1; border: 1px solid var(--border); padding: 15px; border-radius: 6px; background: #fff; }
+        .step-content h4 { margin-bottom: 5px; color: var(--text-main); }
+        .step-content p { font-size: 0.9em; color: var(--text-muted); }
+        /* 连接线 */
+        .workflow-step::before { content: ''; position: absolute; left: 15px; top: 32px; bottom: -20px; width: 2px; background: var(--border); z-index: 1; }
+        .workflow-step:last-child::before { display: none; }
+
+        /* 右栏: 角色协同与风险治理 */
+        .right-panel { width: 25%; }
+        .risk-card { border: 1px solid var(--warning); border-radius: 6px; padding: 12px; margin-bottom: 15px; background: #fefce8; }
+        .risk-card h4 { color: #854d0e; font-size: 0.95em; margin-bottom: 8px; }
+        .risk-card p { font-size: 0.85em; color: #a16207; margin-bottom: 10px; }
+        .action-btn { background: var(--primary); color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.85em; width: 100%; transition: 0.2s; }
+        .action-btn:hover { background: #1d4ed8; }
+        .action-btn.secondary { background: white; color: var(--text-main); border: 1px solid var(--border); margin-top: 8px; }
+        .action-btn.secondary:hover { background: #f1f5f9; }
+
+        /* 底部飞轮提示 */
+        footer { background: #dcfce7; color: #166534; padding: 10px 20px; font-size: 0.85em; display: flex; align-items: center; gap: 10px; border-top: 1px solid #bbf7d0; }
+        
+        button#runDemo { background: #fff; color: #0f172a; border: none; padding: 6px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        button#runDemo:hover { background: #e2e8f0; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div><strong>Acme 财税大模型</strong> | 企业级智能工作台</div>
+        <div class="header-stats">
+            <span>[组织商业化] 护航企业: <strong>2,451</strong> 家</span>
+            <span>本月自动处理单据: <strong>142,098</strong> 张</span>
+            <button id="runDemo" onclick="startDemo()">模拟触发：开始月末申报</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="panel left-panel">
+            <div class="panel-header">
+                <span>🤖 AI 技能与调度层 (Agent)</span>
+                <span style="font-size: 0.8em; color: var(--text-muted)">意图驱动</span>
+            </div>
+            <div class="panel-content" id="ai-logs">
+                <div class="ai-log">
+                    系统待命。等待定时任务或人工触发。
+                </div>
+            </div>
+        </div>
+
+        <div class="panel mid-panel">
+            <div class="panel-header">
+                <span>🔄 业务流程执行网络 (Workflow)</span>
+                <span style="font-size: 0.8em; color: var(--text-muted)">Autopilot</span>
+            </div>
+            <div class="panel-content" id="workflow">
+                <div class="workflow-step" id="step1">
+                    <div class="step-icon">1</div>
+                    <div class="step-content">
+                        <h4>月初票据采集与解析</h4>
+                        <p>等待执行...</p>
+                    </div>
+                </div>
+                <div class="workflow-step" id="step2">
+                    <div class="step-icon">2</div>
+                    <div class="step-content">
+                        <h4>智能算税与底稿生成</h4>
+                        <p>等待执行...</p>
+                    </div>
+                </div>
+                <div class="workflow-step" id="step3">
+                    <div class="step-icon">3</div>
+                    <div class="step-content">
+                        <h4>风险扫描与合规校验</h4>
+                        <p>等待执行...</p>
+                    </div>
+                </div>
+                <div class="workflow-step" id="step4">
+                    <div class="step-icon">4</div>
+                    <div class="step-content">
+                        <h4>RPA 自动申报执行</h4>
+                        <p>等待人工复核异常后执行...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel right-panel">
+            <div class="panel-header">
+                <span>⚖️ 角色协同与风险治理 (Human-in-loop)</span>
+                <span style="font-size: 0.8em; color: var(--text-muted)">专家路由</span>
+            </div>
+            <div class="panel-content" id="risk-panel">
+                <div style="text-align: center; color: var(--text-muted); padding: 20px; font-size: 0.9em;">
+                    暂无需要专家介入的风险项。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="flywheel" style="display: none;">
+        <span>🔄 <strong>学习飞轮触发:</strong> 检测到专家[李会计]刚刚进行了一次人工干预 (Override)。AI 已将 "星巴克发票" 从 [业务招待费] 纠正为 [职工福利费]，领域知识库样本池已自动更新，下月准确率提升 0.02%。</span>
+    </footer>
+
+    <script>
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+        async function startDemo() {
+            document.getElementById('runDemo').disabled = true;
+            document.getElementById('runDemo').innerText = "执行中...";
+            
+            const logs = document.getElementById('ai-logs');
+            const riskPanel = document.getElementById('risk-panel');
+            
+            // Step 1: 采集
+            logs.innerHTML = `<div class="ai-log action">接收到指令。目标企业：[星辰科技有限公司]。开始执行月末代理记账主流程。<br><span class="skill-tag">技能：流程编排</span></div>` + logs.innerHTML;
+            document.getElementById('step1').querySelector('.step-icon').classList.add('active');
+            document.getElementById('step1').querySelector('p').innerText = "正在通过 API 拉取网银流水与税控发票...";
+            await sleep(1500);
+            
+            logs.innerHTML = `<div class="ai-log">共拉取 145 张进销项发票。正在调用结构化模型...<br><span class="skill-tag">技能：多模态 OCR 抽票</span></div>` + logs.innerHTML;
+            document.getElementById('step1').querySelector('.step-icon').className = 'step-icon done';
+            document.getElementById('step1').querySelector('.step-icon').innerText = '✓';
+            document.getElementById('step1').querySelector('p').innerText = "处理完成，数据已结构化入库。";
+
+            // Step 2: 算税
+            await sleep(1000);
+            document.getElementById('step2').querySelector('.step-icon').classList.add('active');
+            document.getElementById('step2').querySelector('p').innerText = "正在生成记账凭证并计算本期应纳税额...";
+            logs.innerHTML = `<div class="ai-log action">提取知识库[小微企业税收优惠政策 V2024版]。计算得出：增值税应纳税额 1,250.00 元。<br><span class="skill-tag">技能：规则引擎 & 算税模型</span></div>` + logs.innerHTML;
+            await sleep(1500);
+            document.getElementById('step2').querySelector('.step-icon').className = 'step-icon done';
+            document.getElementById('step2').querySelector('.step-icon').innerText = '✓';
+            document.getElementById('step2').querySelector('p').innerText = "底稿生成完毕。";
+
+            // Step 3: 风险 (触发治理)
+            await sleep(1000);
+            document.getElementById('step3').querySelector('.step-icon').classList.add('active');
+            document.getElementById('step3').querySelector('p').innerText = "执行合规扫描...";
+            logs.innerHTML = `<div class="ai-log alert">⚠️ 命中风险规则！发现异常发票比例过高，已阻断自动申报流程，路由至[专家节点]进行审核。<br><span class="skill-tag">技能：风险拦截</span> <span class="skill-tag">技能：角色路由</span></div>` + logs.innerHTML;
+            document.getElementById('step3').querySelector('.step-icon').className = 'step-icon warning';
+            document.getElementById('step3').querySelector('.step-icon').innerText = '!';
+            document.getElementById('step3').querySelector('p').innerText = "异常挂起，等待人工审核。";
+
+            // 弹出右侧风险治理卡片
+            riskPanel.innerHTML = `
+                <div class="risk-card" id="risk-action">
+                    <h4>⚠️ 异常预警：进项结构异常</h4>
+                    <p><strong>企业：</strong>星辰科技有限公司<br>
+                    <strong>问题：</strong>本月进项发票中，餐饮娱乐类发票占比达 42% (超过行业阈值 15%)，存在税局稽查风险。</p>
+                    <button class="action-btn" onclick="resolveRisk()">确认无误，强制放行 (Override)</button>
+                    <button class="action-btn secondary">退回客户，要求补充业务发票</button>
+                </div>
+            `;
+        }
+
+        async function resolveRisk() {
+            document.getElementById('risk-action').innerHTML = `<p style="color:var(--success); font-weight:bold;">已人工放行，责任人：李会计</p>`;
+            document.getElementById('step3').querySelector('.step-icon').className = 'step-icon done';
+            document.getElementById('step3').querySelector('.step-icon').innerText = '✓';
+            document.getElementById('step3').querySelector('p').innerText = "专家已处理完毕。";
+
+            // 触发飞轮显示
+            document.getElementById('flywheel').style.display = 'flex';
+
+            // Step 4: 最终执行
+            const logs = document.getElementById('ai-logs');
+            logs.innerHTML = `<div class="ai-log action">接收到专家放行指令。准备调用底层接口执行自动申报...<br><span class="skill-tag">技能：RPA 接口调用</span></div>` + logs.innerHTML;
+            document.getElementById('step4').querySelector('.step-icon').classList.add('active');
+            document.getElementById('step4').querySelector('p').innerText = "正在向国家税务总局接口推送申报表...";
+            
+            await sleep(2000);
+            document.getElementById('step4').querySelector('.step-icon').className = 'step-icon done';
+            document.getElementById('step4').querySelector('.step-icon').innerText = '✓';
+            document.getElementById('step4').querySelector('p').innerText = "申报成功！已自动归档并向客户发送微信通知。";
+            
+            logs.innerHTML = `<div class="ai-log success">✅ 全流程结束。耗时 4.2 秒。释放系统资源。<br><span class="skill-tag">技能：自动结单</span></div>` + logs.innerHTML;
+            document.getElementById('runDemo').innerText = "演示完成";
+        }
+    </script>
+</body>
+</html>
