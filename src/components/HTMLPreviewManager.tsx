@@ -1,35 +1,27 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 
-// 从 public/html-files 目录获取所有文件
-// 手动指定创建时间以确保稳定的倒序排序
-const allFiles = [
-  { name: 'deep_tax业务信息图谱_纯html版.html', ctime: new Date('2026-04-07T18:00:00') },
-  { name: '应急治理ai化全景图.html', ctime: new Date('2026-04-07T17:00:00') },
-  { name: 'linkedin_recruiting_insights_dashboard.html', ctime: new Date('2026-04-07T16:00:00') },
-  { name: 'AI 交互原则.html', ctime: new Date('2026-04-07T15:00:00') },
-  { name: 'Acme 财税大模型.html', ctime: new Date('2026-04-07T14:00:00') },
-  { name: '硅谷 AI 启示录网页.html', ctime: new Date('2026-04-06T12:00:00') },
-  { name: '应急管理产品架构交互示意图.html', ctime: new Date('2026-04-06T11:00:00') },
-  { name: '应急管理业务层级关系与运营角色页面.html', ctime: new Date('2026-04-06T10:00:00') },
-  { name: 'rongyisuan_init_demo.html', ctime: new Date('2026-04-06T09:00:00') },
-  { name: 'rongyisuan_ai_home_demo (2).html', ctime: new Date('2026-04-06T08:00:00') },
-  { name: 'liangzhu_monthly_report_demo.html', ctime: new Date('2026-04-06T07:00:00') },
-  { name: 'g端与b端边界治理与商业化路径（交互版） (2).html', ctime: new Date('2026-04-06T06:00:00') },
-  { name: 'expert_management_dashboard.html', ctime: new Date('2026-04-06T05:00:00') },
-  { name: 'enterprise_vs_personal_knowledge_conclusion_v4.html', ctime: new Date('2026-04-06T04:00:00') },
-  { name: 'enterprise_context_demo.html', ctime: new Date('2026-04-06T03:00:00') },
-  { name: 'dashboard_style_demo.html', ctime: new Date('2026-04-06T02:00:00') },
-].sort((a, b) => b.ctime.getTime() - a.ctime.getTime());
+interface HtmlFile {
+  name: string
+  ctime: string
+}
 
 export default function HTMLPreviewManager() {
   const [selectedFile, setSelectedFile] = useState<string | null>(null)
   const [searchTerm, setSearchTerm] = useState('')
+  const [allFiles, setAllFiles] = useState<HtmlFile[]>([])
+
+  useEffect(() => {
+    fetch('/fileList.json')
+      .then(res => res.json())
+      .then(data => setAllFiles(data))
+      .catch(err => console.error('Failed to fetch file list:', err))
+  }, [])
 
   const filteredFiles = useMemo(() => {
     return allFiles.filter(file => 
       file.name.toLowerCase().includes(searchTerm.toLowerCase())
     )
-  }, [searchTerm])
+  }, [searchTerm, allFiles])
 
   return (
     <div className="flex h-screen bg-gray-100">
