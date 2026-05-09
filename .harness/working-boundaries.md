@@ -1,28 +1,33 @@
 # Working Boundaries
 
-## Allowed
+## 能改的
 
-- 修改 `src/components/`、`src/jsx-components/` 下的组件
-- 修改 `src/App.tsx` 布局和路由
-- 修改 `src/index.css` 全局样式
-- 添加新组件到现有目录
+- `src/components/HTMLPreviewManager.tsx` — 核心组件（文件列表 UI、搜索逻辑、预览逻辑）
+- `src/jsx-components/*.tsx` — 页面组件
+- `src/App.tsx` — 根组件
+- `src/main.tsx` — 入口文件
+- `src/index.css` — 全局样式
 
-## Requires Approval
+## 不能改的（高风险）
 
-- 修改 `vite.config.ts`
-- 修改 `tailwind.config.js`
-- 修改 `package.json` dependencies
-- 修改 `index.html`
+- `vite.config.ts` — 构建配置
+- `tailwind.config.js` — 样式配置
+- `tsconfig.json` — TypeScript 配置
+- `package.json` — 依赖变更需要人工确认
+- `scripts/generate-file-list.js` — 构建脚本，修改后需要验证 `/fileList.json` 生成正确
 
-## Forbidden
+## 需批准
 
-- 不允许修改 `node_modules`
-- 不允许修改 `dist/` 构建输出
-- 不允许修改数据模型（无后端，但禁止破坏 state 结构）
-- 不允许重写整个模块
+- `package.json` 的 dependencies/devDependencies 变更
+- 新增 npm script
+- 修改 Vite 或 TypeScript 编译选项
 
-- 不允许修改 `src/main.tsx` 入口以外的 React 渲染逻辑
+## 最低门禁
+
+- `npm run build` 必须通过
+- 禁止绕过 TypeScript 类型检查
 
 ## 来源
 
 - generated_by_hermes
+- source: /Users/douba/Projects/XM/project/WEB-share

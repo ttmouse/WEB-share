@@ -4,18 +4,26 @@
 
 ```bash
 npm run dev
+# = node scripts/generate-file-list.js && vite
+# 开发服务器：http://localhost:8888
 ```
+
 ## Build
 
 ```bash
 npm run build
+# = node scripts/generate-file-list.js && tsc && vite build
+# 输出目录：dist/
 ```
 
-## Test
+## Preview
 
-当前无自动测试，最低门禁为 build。
+```bash
+npm run preview
+# 预览生产构建（先运行 build）
+```
 
-## TypeCheck / Lint
+## TypeCheck
 
 ```bash
 npx tsc --noEmit
@@ -24,4 +32,4 @@ npx tsc --noEmit
 ## 来源
 
 - generated_by_hermes
-- source: package.json
+- source: package.json scripts
