@@ -1,9 +1,0 @@
-{
-  "project_name": "WEB-share",
-  "language": "JavaScript",
-  "default_branch": "master",
-  "verification_commands": [
-    "npm run build"
-  ],
-  "requires_human_review": true
-}
