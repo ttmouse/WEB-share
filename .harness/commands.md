@@ -1,5 +1,10 @@
 # Commands
 
+## Dev
+
+```bash
+npm run dev
+```
 ## Build
 
 ```bash
@@ -8,17 +13,15 @@ npm run build
 
 ## Test
 
-```bash
-npm test
-```
+当前无自动测试，最低门禁为 build。
 
-## Lint / TypeCheck
+## TypeCheck / Lint
 
 ```bash
-# （从项目配置推断）
+npx tsc --noEmit
 ```
 
 ## 来源
 
 - generated_by_hermes
-- confidence: medium
+- source: package.json
