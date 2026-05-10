@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepTax 产品架构图</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --panel-soft: #f8fafc;
+      --text: #172033;
+      --muted: #5e6b85;
+      --line: #d9e1ef;
+      --blue: #2563eb;
+      --blue-soft: #eaf1ff;
+      --green: #0f9f6e;
+      --green-soft: #e8faf3;
+      --purple: #7c3aed;
+      --purple-soft: #f3edff;
+      --orange: #c56b07;
+      --orange-soft: #fff3e6;
+      --shadow: 0 8px 28px rgba(26, 41, 74, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #f7f9fd 0%, #eef3fb 100%);
+    }
+
+    .wrap {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f3f7ff 100%);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 30px 32px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      margin-top: 14px;
+      max-width: 980px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .section-title {
+      margin: 28px 0 12px;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .top-flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .flow-card {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 18px 18px 16px;
+      min-height: 130px;
+    }
+
+    .flow-card:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 22px;
+      color: #8ea0c3;
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    .flow-step {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .flow-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .flow-desc {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .arch {
+      display: grid;
+      grid-template-columns: 320px 1fr 320px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .core-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .block {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .block-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .block-title {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .block-sub {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .block-body {
+      padding: 16px 18px 18px;
+      background: var(--panel-soft);
+    }
+
+    .tone-blue .block-header { background: var(--blue-soft); }
+    .tone-green .block-header { background: var(--green-soft); }
+    .tone-purple .block-header { background: var(--purple-soft); }
+    .tone-orange .block-header { background: var(--orange-soft); }
+
+    .module-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .module-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .module-name {
+      font-weight: 800;
+      font-size: 15px;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .module-desc {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .core-map {
+      display: grid;
+      gap: 16px;
+    }
+
+    .platform {
+      border: 1px solid #cdd9f5;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #f8fbff 0%, #edf4ff 100%);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .platform-title {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .platform-card {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid #d6e2fb;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .platform-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .platform-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .app-layer {
+      border: 1px dashed #c5d3ee;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.75);
+      padding: 18px;
+    }
+
+    .app-title {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .lane {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .lane:last-child { margin-bottom: 0; }
+
+    .lane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .lane-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .lane-note {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .cards.two { grid-template-columns: repeat(2, 1fr); }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      min-height: 124px;
+    }
+
+    .card h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .bottom-strip {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .mini {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .mini h5 {
+      margin: 0 0 8px;
+      font-size: 14px;
+    }
+
+    .mini p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1280px) {
+      .arch { grid-template-columns: 1fr; }
+      .top-flow { grid-template-columns: repeat(2, 1fr); }
+      .flow-card::after { display: none; }
+    }
+
+    @media (max-width: 860px) {
+      .top-flow,
+      .platform-grid,
+      .cards,
+      .cards.two,
+      .bottom-strip {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 24px 20px; }
+      h1 { font-size: 28px; }
+      .wrap { padding: 18px 14px 50px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">DeepTax / 产品架构图</div>
+      <h1>DeepTax 产品架构图</h1>
+      <div class="sub">
+        这版只保留产品模块层，不讲运营动作。结构上分为三层：最上层是企业老板与供给侧的业务入口，中间是平台级应用模块，底层是统一中台能力与数据归因系统。它的目标不是“把功能堆满”，而是把产品边界、模块关系和主路径看清楚。
+      </div>
+      <div class="legend">
+        <div class="tag"><span class="dot" style="background:#2563eb"></span>企业老板端</div>
+        <div class="tag"><span class="dot" style="background:#0f9f6e"></span>平台级中台</div>
+        <div class="tag"><span class="dot" style="background:#7c3aed"></span>专家 / 合作方生态</div>
+        <div class="tag"><span class="dot" style="background:#c56b07"></span>交易 / 归因 / 协同</div>
+      </div>
+    </section>
+
+    <h2 class="section-title">一、主业务路径</h2>
+    <div class="hint">先看主链路，再看架构。这个顺序不能反，不然很容易把产品做成模块拼盘。</div>
+    <section class="top-flow">
+      <div class="flow-card">
+        <div class="flow-step">STEP 01</div>
+        <div class="flow-title">触达入口</div>
+        <div class="flow-desc">企微服务群、联合专题页、活动页、直播页、白皮书页等，负责把线索带入平台。</div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-step">STEP 02</div>
+        <div class="flow-title">老板工作台</div>
+        <div class="flow-desc">进入本月待办、服务提醒、风险提示、经营报告与精选内容，是企业主的统一主入口。</div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-step">STEP 03</div>
+        <div class="flow-title">智能体识别</div>
+        <div class="flow-desc">基于企业画像、标签与场景做智能问诊、意向识别、服务分流和转人工。</div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-step">STEP 04</div>
+        <div class="flow-title">商品与方案成交</div>
+        <div class="flow-desc">从免费权益、199 咨询到 1599 标品，再到高客单方案，形成阶梯式成交路径。</div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-step">STEP 05</div>
+        <div class="flow-title">交付与升单</div>
+        <div class="flow-desc">进入顾问、专家、合作方交付流程，并沉淀到续费、升单、分佣和归因系统。</div>
+      </div>
+    </section>
+
+    <h2 class="section-title">二、产品架构总览</h2>
+    <div class="hint">中间是平台主体，左右两侧是输入与供给。底部条带是支撑所有模块的横向能力。</div>
+
+    <section class="arch">
+      <div class="column">
+        <div class="block tone-blue">
+          <div class="block-header">
+            <div class="block-title">企业老板端</div>
+            <div class="block-sub">主入口 / 主交易路径</div>
+          </div>
+          <div class="block-body">
+            <div class="module-list">
+              <div class="module-item">
+                <div class="module-name">老板工作台首页</div>
+                <div class="module-desc">本月待办、服务提醒、风险提示、本月报告、推荐资讯、推荐智能体、方案入口。</div>
+              </div>
+              <div class="module-item">
+                <div class="module-name">服务提醒中心</div>
+                <div class="module-desc">月初提醒、月中申报、月底经营小结、资料补交、风险预警与一键处理入口。</div>
+              </div>
+              <div class="module-item">
+                <div class="module-name">内容资讯中心</div>
+                <div class="module-desc">图文资讯、FAQ、智能体挂载、免费咨询、高阶服务入口与内容消费承接。</div>
+              </div>
+              <div class="module-item">
+                <div class="module-name">企业服务交易中心</div>
+                <div class="module-desc">免费权益、低门槛咨询、标准标品、高客单方案、订单记录与套餐升级。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="block tone-orange">
+          <div class="block-header">
+            <div class="block-title">企微群协同</div>
+            <div class="block-sub">私域桥梁层</div>
+          </div>
+          <div class="block-body">
+            <div class="module-list">
+              <div class="module-item">
+                <div class="module-name">群管理中心</div>
+                <div class="module-desc">服务群、活动群、行业群、转化群、自动拉群、自动欢迎语。</div>
+              </div>
+              <div class="module-item">
+                <div class="module-name">群消息运营中心</div>
+                <div class="module-desc">栏目化推送、月度固定消息、风险提醒、资讯推送、活动通知。</div>
+              </div>
+              <div class="module-item">
+                <div class="module-name">群内智能协同</div>
+                <div class="module-desc">关键词触发、智能体推荐、高意向识别、转人工、跳转服务页或商品页。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="core-stack">
+        <div class="platform">
+          <div class="platform-title">平台基础中台</div>
+          <div class="platform-grid">
+            <div class="platform-card">
+              <h3>企业档案与知识资产中台</h3>
+              <p>企业一档、合同票据、证照资质、服务记录、历史对话、经营资料与企业专属知识库沉淀，是 AI 长期服务的核心资产层。</p>
+            </div>
+            <div class="platform-card">
+              <h3>行业知识库中台</h3>
+              <p>按餐饮、电商、跨境、制造等行业沉淀场景知识、风险模型、行业方案模板与案例基线，支撑行业化智能推荐。</p>
+            </div>
+            <div class="platform-card">
+              <h3>企业身份与画像中台</h3>
+              <p>企业身份、标签体系、客户归属、生命周期状态、推荐策略，是所有分发和成交的判断基础。</p>
+            </div>
+            <div class="platform-card">
+              <h3>知识库中台</h3>
+              <p>FAQ、案例、方案、流程、合规边界与审核版本管理，为智能体、专家、合作方提供统一知识底座。</p>
+            </div>
+            <div class="platform-card">
+              <h3>智能体编排中台</h3>
+              <p>智能体工厂、模板中心、分发路由、多智能体协同、对话摘要、转人工与高意向识别。</p>
+            </div>
+            <div class="platform-card">
+              <h3>数据与归因中台</h3>
+              <p>渠道归因、页面埋点、来源识别、成交归因、转化漏斗与 ROI 看板，是平台放大的基础约束。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-layer">
+          <div class="app-title">平台级应用模块</div>
+
+          <div class="lane">
+            <div class="lane-head">
+              <div class="lane-title">交易与服务系统</div>
+              <div class="lane-note">统一封装 SKU，避免商品边界混乱</div>
+            </div>
+            <div class="cards">
+              <div class="card">
+                <h4>商品中心</h4>
+                <p>商品库、分类、标签、场景适配、上下架管理。</p>
+              </div>
+              <div class="card">
+                <h4>套餐与路径中心</h4>
+                <p>套餐组合、升级路径、内转规则、人群适配与可见范围控制。</p>
+              </div>
+              <div class="card">
+                <h4>履约归属中心</h4>
+                <p>服务交付、收益归属、专家归属、合作方归属与后续升单承接。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lane">
+            <div class="lane-head">
+              <div class="lane-title">供给侧生态系统</div>
+              <div class="lane-note">专家与合作方共同构成供给网络</div>
+            </div>
+            <div class="cards two">
+              <div class="card">
+                <h4>专家生态系统</h4>
+                <p>专家工作台、专家入驻、服务商品配置、智能体配置、收益结算、等级体系与排行榜。</p>
+              </div>
+              <div class="card">
+                <h4>合作方生态系统</h4>
+                <p>合作方接入、准入评分、六包一清单、联合专题页、履约结算与数据回传。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lane">
+            <div class="lane-head">
+              <div class="lane-title">内部运营与渠道管理</div>
+              <div class="lane-note">这是规模化增长真正不可缺的后台系统</div>
+            </div>
+            <div class="cards">
+              <div class="card">
+                <h4>渠道管理中心</h4>
+                <p>区代、销代、分销员、合作渠道、渠道码、客户归属、结算规则与渠道绩效看板。</p>
+              </div>
+              <div class="card">
+                <h4>运营团队工作台</h4>
+                <p>任务排期、活动配置、内容发布、转化跟进、SOP 执行、跨团队协作与问题升级。</p>
+              </div>
+              <div class="card">
+                <h4>企微工具平台</h4>
+                <p>自动建联、自动拉群、SOP 机器人、标签同步、话术库、素材库、服务触发器与客服工具。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lane">
+            <div class="lane-head">
+              <div class="lane-title">增长与运营支撑</div>
+              <div class="lane-note">不是主角，但必须产品化沉淀</div>
+            </div>
+            <div class="cards">
+              <div class="card">
+                <h4>权益中心</h4>
+                <p>优惠券、咨询券、免费体验、诊断权益与活动型权益统一管理。</p>
+              </div>
+              <div class="card">
+                <h4>活动与直播中心</h4>
+                <p>活动页、直播页、回放页、报名页，以及活动资源的统一配置。</p>
+              </div>
+              <div class="card">
+                <h4>客户经理工作台</h4>
+                <p>线索承接、建联拉群、意向跟进、转化推进、续费与升单跟踪。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-strip">
+          <div class="mini">
+            <h5>免费入口层</h5>
+            <p>免费问答、风险自测、体检、资讯、公开课、咨询券。</p>
+          </div>
+          <div class="mini">
+            <h5>低门槛咨询层</h5>
+            <p>199 咨询、跨境咨询、轻量诊断、风险体检。</p>
+          </div>
+          <div class="mini">
+            <h5>标准标品层</h5>
+            <p>1599 会员、A 会计、0 申报、工商注册、资质办理。</p>
+          </div>
+          <div class="mini">
+            <h5>高客单方案层</h5>
+            <p>用工合规、合同风控、跨境方案、园区落地、电商财税、经营陪跑。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="block tone-purple">
+          <div class="block-header">
+            <div class="block-title">专家生态</div>
+            <div class="block-sub">供给侧一</div>
+          </div>
+          <div class="block-body">
+            <div class="module-list">
+              <div class="module-item">
+                <div class="module-name">专家工作台</div>
+                <div class="module-desc">专家主页、服务商品管理、智能体管理、咨询记录、客户池、收益结算。</div>
+              </div>
+              <div class="module-item">
+                <div class="module-name">专家入驻中心</div>
+                <div class="module-desc">招募页、入驻流程、审核后台、资料采集、分佣开通与推广素材中心。</div>
+              </div>
+              <div class="module-item">
+                <div class="module-name">专家商业化后台</div>
+                <div class="module-desc">咨询订单、商品成交、分佣明细、已结算 / 未结算与收益分析。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="block tone-green">
+          <div class="block-header">
+            <div class="block-title">合作方生态</div>
+            <div class="block-sub">供给侧二</div>
+          </div>
+          <div class="block-body">
+            <div class="module-list">
+              <div class="module-item">
+                <div class="module-name">合作方接入中心</div>
+                <div class="module-desc">申请、准入评分、分级体系、六包一清单、资源与权益录入。</div>
+              </div>
+              <div class="module-item">
+                <div class="module-name">联合专题运营中心</div>
+                <div class="module-desc">白皮书页、测评页、活动页、直播页、联合专题页、免费诊断页。</div>
+              </div>
+              <div class="module-item">
+                <div class="module-name">履约与结算中心</div>
+                <div class="module-desc">服务交付、分润规则、数据回传、收益看板与合作方 ROI。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

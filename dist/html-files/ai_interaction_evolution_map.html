@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 交互形态演进图谱</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #11172b;
+      --panel: rgba(17, 23, 43, 0.78);
+      --panel-2: rgba(255,255,255,0.06);
+      --line: rgba(255,255,255,0.12);
+      --text: #eef3ff;
+      --muted: #9daccc;
+      --blue: #73a7ff;
+      --blue-2: #8f7cff;
+      --green: #6ed5b1;
+      --orange: #ffb66f;
+      --red: #ff7f96;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.26);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --max: 1380px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(900px 500px at 10% 0%, rgba(115,167,255,0.18), transparent 55%),
+        radial-gradient(700px 500px at 90% 0%, rgba(143,124,255,0.16), transparent 55%),
+        linear-gradient(180deg, #09111f 0%, #0b1020 100%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px 80px; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(8, 12, 24, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .topbar-inner {
+      max-width: var(--max); margin: 0 auto; padding: 14px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(115,167,255,.95), rgba(143,124,255,.95));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 24px rgba(95,112,255,.28);
+      position: relative;
+    }
+    .brand-mark::before, .brand-mark::after {
+      content: ""; position: absolute; border-radius: 999px; background: rgba(255,255,255,.88);
+    }
+    .brand-mark::before { width: 16px; height: 4px; left: 9px; top: 10px; }
+    .brand-mark::after { width: 10px; height: 10px; left: 12px; top: 16px; }
+    .brand-text { min-width: 0; }
+    .brand-title { font-size: 14px; font-weight: 700; letter-spacing: .02em; }
+    .brand-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+    .nav a {
+      font-size: 13px; color: var(--muted); padding: 8px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav a:hover { color: var(--text); }
+
+    .hero { padding: 64px 0 36px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: stretch;
+    }
+    .hero-main, .hero-side, .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-main { padding: 38px; }
+    .hero-side { padding: 28px; }
+
+    .hero-main::before, .hero-side::before, .panel::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: #c7d5ff; padding: 8px 12px; border-radius: 999px;
+      background: rgba(115,167,255,.12); border: 1px solid rgba(115,167,255,.22);
+    }
+    .eyebrow .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--blue); }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.08; margin: 18px 0 18px; letter-spacing: -0.03em;
+    }
+    .hero-desc {
+      font-size: 17px; color: #d5dfff; max-width: 760px; margin: 0 0 26px;
+    }
+
+    .summary-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-top: 22px;
+    }
+    .summary-card {
+      padding: 18px; border-radius: var(--radius-lg); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    }
+    .summary-label { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .summary-value { font-size: 24px; font-weight: 750; letter-spacing: -0.03em; }
+    .summary-note { font-size: 13px; color: #c5d1f2; margin-top: 8px; }
+
+    .hero-side h3, .section-title { margin: 0 0 18px; font-size: 22px; letter-spacing: -.02em; }
+    .hero-side ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+    .hero-side li {
+      padding: 14px 14px 14px 16px;
+      border-left: 3px solid rgba(115,167,255,.8);
+      background: rgba(255,255,255,.04);
+      border-radius: 0 14px 14px 0;
+      color: #d8e3ff;
+    }
+    .hero-side li strong { color: #fff; display: block; margin-bottom: 4px; }
+
+    .section { padding-top: 26px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 18px; }
+    .section-sub { max-width: 780px; color: var(--muted); font-size: 15px; }
+
+    .panel { padding: 26px; }
+
+    .layer-stepper {
+      display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; margin-bottom: 18px;
+    }
+    .step-btn {
+      background: rgba(255,255,255,.035); color: var(--text);
+      border: 1px solid rgba(255,255,255,.08); border-radius: 16px;
+      padding: 16px 14px; text-align: left; cursor: pointer; transition: .18s ease;
+      min-height: 98px;
+    }
+    .step-btn:hover { transform: translateY(-1px); border-color: rgba(115,167,255,.35); }
+    .step-btn.active {
+      background: linear-gradient(180deg, rgba(115,167,255,.16), rgba(143,124,255,.11));
+      border-color: rgba(115,167,255,.42);
+      box-shadow: 0 16px 30px rgba(66, 87, 178, .18);
+    }
+    .step-index { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .step-name { font-size: 16px; font-weight: 700; margin-bottom: 8px; letter-spacing: -.02em; }
+    .step-brief { font-size: 13px; color: #c9d5f7; }
+
+    .layer-detail {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; align-items: stretch;
+    }
+    .detail-main, .detail-side {
+      border-radius: 20px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.035); padding: 22px;
+    }
+    .detail-kicker { font-size: 13px; color: #b8c8ef; margin-bottom: 10px; }
+    .detail-title { font-size: 30px; font-weight: 800; letter-spacing: -.03em; margin-bottom: 12px; }
+    .detail-text { color: #dce5ff; font-size: 16px; margin-bottom: 18px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .pill {
+      padding: 8px 12px; border-radius: 999px; font-size: 13px; color: #d8e4ff;
+      background: rgba(115,167,255,.10); border: 1px solid rgba(115,167,255,.18);
+    }
+    .compare-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px;
+    }
+    .compare-item {
+      padding: 14px; border-radius: 16px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06);
+    }
+    .compare-label { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+    .compare-value { font-size: 15px; color: #edf3ff; }
+    .mini-list { display: grid; gap: 10px; }
+    .mini-item {
+      padding: 14px 14px 14px 16px; border-radius: 16px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06);
+    }
+    .mini-item strong { display: block; margin-bottom: 6px; }
+    .mini-item span { color: #ced7f5; font-size: 14px; }
+
+    .matrix {
+      overflow: auto; border-radius: 18px; border: 1px solid rgba(255,255,255,.08); margin-top: 22px;
+    }
+    table {
+      width: 100%; border-collapse: collapse; min-width: 980px; background: rgba(255,255,255,.025);
+    }
+    th, td {
+      padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(255,255,255,.06);
+      font-size: 14px;
+    }
+    th {
+      background: rgba(255,255,255,.04); color: #c9d7fb; font-weight: 700;
+      position: sticky; top: 0;
+    }
+    td:first-child, th:first-child { min-width: 140px; }
+    tr:last-child td { border-bottom: none; }
+
+    .trend-grid, .ref-grid, .advice-grid, .mistake-grid {
+      display: grid; gap: 16px;
+    }
+    .trend-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .ref-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .advice-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .mistake-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+
+    .card {
+      border-radius: 20px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      padding: 20px; position: relative; overflow: hidden;
+    }
+    .card::after {
+      content: ""; position: absolute; inset: auto -40px -60px auto; width: 140px; height: 140px;
+      background: radial-gradient(circle, rgba(115,167,255,.18), transparent 65%);
+      pointer-events: none;
+    }
+    .card-kicker { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .card-title { font-size: 20px; font-weight: 760; margin-bottom: 10px; letter-spacing: -.02em; }
+    .card-desc { color: #d2dcfb; font-size: 15px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag {
+      font-size: 12px; color: #cfdbff; padding: 7px 10px; border-radius: 999px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .ref-top { display: flex; justify-content: space-between; align-items: start; gap: 14px; margin-bottom: 10px; }
+    .ref-name { font-size: 20px; font-weight: 760; }
+    .ref-type {
+      font-size: 12px; color: #d4e1ff; padding: 6px 10px; border-radius: 999px;
+      background: rgba(115,167,255,.10); border: 1px solid rgba(115,167,255,.18);
+      white-space: nowrap;
+    }
+    .ref-points { display: grid; gap: 10px; margin-top: 14px; }
+    .ref-points div { color: #d3dcf8; font-size: 14px; }
+    .ref-points strong { color: #fff; }
+    .ref-link { margin-top: 14px; display: inline-flex; font-size: 13px; color: #b9ceff; }
+
+    .advice-col h4, .mistake-card h4 {
+      margin: 0 0 14px; font-size: 20px; letter-spacing: -.02em;
+    }
+    .advice-list, .mistake-list {
+      display: grid; gap: 12px; margin: 0; padding: 0; list-style: none;
+    }
+    .advice-list li, .mistake-list li {
+      padding: 14px; border-radius: 16px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06);
+      color: #d6e0fc; font-size: 14px;
+    }
+    .advice-list li strong, .mistake-list li strong { color: #fff; display: block; margin-bottom: 6px; }
+
+    .closing {
+      margin-top: 28px; padding: 26px 28px; border-radius: 24px;
+      background: linear-gradient(135deg, rgba(115,167,255,.14), rgba(143,124,255,.12));
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .closing h3 { margin: 0 0 12px; font-size: 28px; letter-spacing: -.03em; }
+    .closing p { margin: 0; color: #e0e9ff; font-size: 16px; max-width: 980px; }
+
+    .footer {
+      margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.08);
+      color: var(--muted); font-size: 13px;
+    }
+    .footer-links {
+      display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 12px;
+    }
+    .footer-links a {
+      padding: 7px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03);
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid, .layer-detail, .trend-grid, .ref-grid, .advice-grid, .mistake-grid { grid-template-columns: 1fr; }
+      .summary-grid, .layer-stepper { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .wrap, .topbar-inner { padding-left: 18px; padding-right: 18px; }
+      .hero { padding-top: 36px; }
+      .hero-main, .hero-side, .panel { padding: 20px; }
+      .summary-grid, .layer-stepper, .compare-grid { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .nav { display: none; }
+      .detail-title { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-text">
+          <div class="brand-title">AI 交互形态演进图谱</div>
+          <div class="brand-sub">从聊天工具到可执行工作界面 · 给产品 / 设计 / 技术的统一认知页</div>
+        </div>
+      </div>
+      <div class="nav">
+        <a href="#layers">分层演进</a>
+        <a href="#matrix">能力对照</a>
+        <a href="#trends">趋势判断</a>
+        <a href="#references">产品参照</a>
+        <a href="#advice">落地建议</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="eyebrow"><span class="dot"></span> Interaction Evolution</div>
+          <h1>AI 不再只是回答内容，<br>而是在返回一个可操作的工作环境。</h1>
+          <p class="hero-desc">
+            真正的变化不是富文本，不是表格，也不是侧边画板本身。更本质的变化是：AI 正从“回答器”升级为“工作界面生成器 + 任务执行器”。聊天框会越来越像意图输入层，而真正的工作会落在 AI 动态生成和维护的对象、界面、流程与审批中。
+          </p>
+
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-label">核心变化</div>
+              <div class="summary-value">内容 → 对象</div>
+              <div class="summary-note">从一次性回答，变成持续维护的任务、文档、数据、状态。</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">交互变化</div>
+              <div class="summary-value">聊天 → 工作流</div>
+              <div class="summary-note">从问答交互，变成协作、审批、选择、执行、追踪。</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">产品变化</div>
+              <div class="summary-value">工具 → 系统</div>
+              <div class="summary-note">未来胜负不取决于“回答多聪明”，而取决于“能否把事情做成”。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <h3>最容易判断错的三件事</h3>
+          <ul>
+            <li>
+              <strong>误判 1：把“富文本”当成升级的本质。</strong>
+              富文本只是表象。真正的升级是 AI 开始返回可操作的对象和界面。
+            </li>
+            <li>
+              <strong>误判 2：把聊天框当成长期主界面。</strong>
+              聊天框适合澄清意图，不适合长期承载复杂任务、状态和审批链。
+            </li>
+            <li>
+              <strong>误判 3：没有对象层，就想做智能体。</strong>
+              没有任务、实体、状态、权限、审批这些基础对象，Agent 只能是假动作。
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="layers" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">一条更清晰的演进路径</h2>
+          <div class="section-sub">下面不是“功能列表”，而是交互形态的升级路径。点击不同层级，可以看到每一层到底改变了什么，以及为什么它会推着产品、设计、技术一起变化。</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="layer-stepper" id="layerStepper"></div>
+        <div class="layer-detail">
+          <div class="detail-main">
+            <div class="detail-kicker" id="detailKicker"></div>
+            <div class="detail-title" id="detailTitle"></div>
+            <div class="detail-text" id="detailText"></div>
+            <div class="pill-row" id="detailPills"></div>
+            <div class="compare-grid" id="detailCompare"></div>
+          </div>
+          <div class="detail-side">
+            <div class="mini-list" id="detailMini"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="matrix" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">五层能力对照表</h2>
+          <div class="section-sub">如果你要和产品、设计、技术同步认知，这张表比泛泛而谈更有用。它直接回答：每层的主界面是什么，用户在看什么，AI 在做什么，系统必须具备什么。</div>
+        </div>
+      </div>
+
+      <div class="panel matrix">
+        <table>
+          <thead>
+            <tr>
+              <th>层级</th>
+              <th>交互主形态</th>
+              <th>用户主要在做什么</th>
+              <th>AI 的角色</th>
+              <th>产品重点</th>
+              <th>设计重点</th>
+              <th>技术重点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>L1 纯文本问答</strong></td>
+              <td>聊天消息</td>
+              <td>提问、追问、获取解释</td>
+              <td>回答器</td>
+              <td>理解问题、给出内容</td>
+              <td>可读性、回复节奏、信息层级</td>
+              <td>上下文管理、基础推理、输出质量</td>
+            </tr>
+            <tr>
+              <td><strong>L2 结构化富内容</strong></td>
+              <td>表格、图片、图表、长文、附件</td>
+              <td>查看、比较、理解、导出</td>
+              <td>内容组织者</td>
+              <td>更好地表达信息</td>
+              <td>排版、视觉层次、可扫读性</td>
+              <td>多模态输出、文件生成、渲染</td>
+            </tr>
+            <tr>
+              <td><strong>L3 侧边工作区</strong></td>
+              <td>Canvas / Artifacts / 侧边编辑区</td>
+              <td>编辑、审阅、持续迭代一个对象</td>
+              <td>协作者</td>
+              <td>让内容变成可持续修改的对象</td>
+              <td>主副视图关系、编辑反馈、状态保留</td>
+              <td>对象持久化、版本管理、编辑会话</td>
+            </tr>
+            <tr>
+              <td><strong>L4 对话内互动界面</strong></td>
+              <td>卡片、表单、按钮、筛选器、审批控件</td>
+              <td>选择、确认、输入、审批、操作</td>
+              <td>流程编排者</td>
+              <td>把问答转成动作</td>
+              <td>低摩擦操作、即时反馈、局部刷新</td>
+              <td>UI 组件协议、动作回调、权限控制、事务日志</td>
+            </tr>
+            <tr>
+              <td><strong>L5 Agent 工作系统</strong></td>
+              <td>任务中心 + 对象面板 + 主动提醒 + 审批流</td>
+              <td>监督、批准、纠偏、查看结果</td>
+              <td>可控执行者</td>
+              <td>把业务对象、状态、动作连起来</td>
+              <td>掌控感、异常可见、审批安全、长链路体验</td>
+              <td>对象模型、状态机、工具编排、记忆、触发器、审计与回滚</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="trends" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">更未来的趋势，不是“聊天更丰富”，而是这五件事同时发生</h2>
+          <div class="section-sub">这部分不是列热点，而是帮团队建立判断框架。你们以后看任何 AI 产品，先看它有没有踩中这几条主线。</div>
+        </div>
+      </div>
+
+      <div class="trend-grid">
+        <div class="card">
+          <div class="card-kicker">Trend 01</div>
+          <div class="card-title">从内容生成，转向对象生成</div>
+          <div class="card-desc">未来不是“帮你写一段话”，而是“帮你生成一个计划、一张工单、一个表单、一个任务板、一个审批卡，并持续维护它的状态”。</div>
+          <div class="tag-row">
+            <div class="tag">对象层</div>
+            <div class="tag">持久状态</div>
+            <div class="tag">持续协作</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-kicker">Trend 02</div>
+          <div class="card-title">从被动问答，转向混合主动</div>
+          <div class="card-desc">AI 不再永远等用户发问，而是在异常、周期、规则、上下文变化时主动提出候选方案，再让人批准、修正或拒绝。</div>
+          <div class="tag-row">
+            <div class="tag">主动触发</div>
+            <div class="tag">人机共决策</div>
+            <div class="tag">可控自动化</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-kicker">Trend 03</div>
+          <div class="card-title">从固定 UI，转向按任务生成 UI</div>
+          <div class="card-desc">不同任务应该呈现不同界面。分析任务要图表和筛选器，审批任务要按钮和影响说明，写作任务要编辑器和结构提纲。</div>
+          <div class="tag-row">
+            <div class="tag">任务自适应界面</div>
+            <div class="tag">微型应用</div>
+            <div class="tag">生成式前端</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-kicker">Trend 04</div>
+          <div class="card-title">从单轮回复，转向长链路执行</div>
+          <div class="card-desc">真正高价值的 Agent，不是一次性说清楚，而是把多步动作跑完，并在中间暴露关键节点给人确认。</div>
+          <div class="tag-row">
+            <div class="tag">多步执行</div>
+            <div class="tag">审批链</div>
+            <div class="tag">可追踪</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-kicker">Trend 05</div>
+          <div class="card-title">从“最会聊天”，转向“最会把事做成”</div>
+          <div class="card-desc">未来的胜负手不是回答漂亮，而是能否把一句话稳定转换成看得见的任务、界面、动作、状态与结果。</div>
+          <div class="tag-row">
+            <div class="tag">执行闭环</div>
+            <div class="tag">结果导向</div>
+            <div class="tag">系统能力</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-kicker">Trend 06</div>
+          <div class="card-title">从一个聊天框，转向“聊天 + 工作区 + 系统对象”三位一体</div>
+          <div class="card-desc">聊天只负责意图澄清；工作区负责编辑与查看；系统对象负责长期记忆、权限、状态和后续动作。</div>
+          <div class="tag-row">
+            <div class="tag">三层结构</div>
+            <div class="tag">系统化</div>
+            <div class="tag">规模化落地</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="references" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">当前值得参考的产品参照系</h2>
+          <div class="section-sub">不是谁最好，而是谁在哪个方向上做得更有代表性。看清楚每家的长板，你才能拼出未来形态，不会被单一产品误导。</div>
+        </div>
+      </div>
+
+      <div class="ref-grid">
+        <div class="card">
+          <div class="ref-top">
+            <div class="ref-name">ChatGPT Apps / Agent</div>
+            <div class="ref-type">通用容器</div>
+          </div>
+          <div class="card-desc">把交互式组件直接带进对话，并继续往 Agent 执行方向推进。强项不是单一页面，而是通用工具接入与多任务覆盖面。</div>
+          <div class="ref-points">
+            <div><strong>适合参考：</strong>对话内互动组件、工具调用、任务与行动衔接。</div>
+            <div><strong>核心启发：</strong>聊天框可以变成工作流入口，而不是消息终点。</div>
+          </div>
+          <a class="ref-link" href="https://openai.com/index/introducing-apps-in-chatgpt/" target="_blank" rel="noopener">官方参考</a>
+        </div>
+
+        <div class="card">
+          <div class="ref-top">
+            <div class="ref-name">Claude Artifacts</div>
+            <div class="ref-type">工作区范式</div>
+          </div>
+          <div class="card-desc">把“聊天结果”变成“旁边一个持续可编辑的对象”。对写作、代码、页面、原型这种需要持续打磨的内容非常顺。</div>
+          <div class="ref-points">
+            <div><strong>适合参考：</strong>主副视图协作、对象持续存在、快速迭代。</div>
+            <div><strong>核心启发：</strong>当内容需要反复修改时，聊天消息本身不是合适的宿主。</div>
+          </div>
+          <a class="ref-link" href="https://www.anthropic.com/news/claude-3-5-sonnet" target="_blank" rel="noopener">官方参考</a>
+        </div>
+
+        <div class="card">
+          <div class="ref-top">
+            <div class="ref-name">Gemini Canvas / Guided Learning / NotebookLM</div>
+            <div class="ref-type">学习与理解链路</div>
+          </div>
+          <div class="card-desc">不是只回答，而是把学习过程拆成文档、代码、音频、脑图、测验、引导式互动等多形态，让“理解”本身可被设计。</div>
+          <div class="ref-points">
+            <div><strong>适合参考：</strong>多形态知识表达、互动式学习、资料转译。</div>
+            <div><strong>核心启发：</strong>AI 的价值不只是生成答案，而是重构理解路径。</div>
+          </div>
+          <a class="ref-link" href="https://blog.google/products-and-platforms/products/gemini/gemini-collaboration-features/" target="_blank" rel="noopener">官方参考</a>
+        </div>
+
+        <div class="card">
+          <div class="ref-top">
+            <div class="ref-name">Notion AI / Agents</div>
+            <div class="ref-type">工作流嵌入</div>
+          </div>
+          <div class="card-desc">强在不是多做一个聊天框，而是把 AI 嵌进现有的 docs、tasks、databases。真正有业务价值的 AI，最终都要进入对象和流程。</div>
+          <div class="ref-points">
+            <div><strong>适合参考：</strong>把 AI 嵌入原有系统对象，而不是外挂。</div>
+            <div><strong>核心启发：</strong>企业 AI 要融进业务流，不是悬浮在业务流外面。</div>
+          </div>
+          <a class="ref-link" href="https://www.notion.com/en-gb/product/ai" target="_blank" rel="noopener">官方参考</a>
+        </div>
+
+        <div class="card">
+          <div class="ref-top">
+            <div class="ref-name">v0 / Figma Make / Canva Code</div>
+            <div class="ref-type">生成式前端</div>
+          </div>
+          <div class="card-desc">这条线证明了一件事：AI 不只是写文案，它可以直接把想法转成可运行的页面、组件、原型和互动体验。</div>
+          <div class="ref-points">
+            <div><strong>适合参考：</strong>按任务生成 UI、快速做可操作原型、人与 AI 协同改页面。</div>
+            <div><strong>核心启发：</strong>未来很多产品探索会从“先生成一个可跑界面”开始，而不是先画静态稿。</div>
+          </div>
+          <a class="ref-link" href="https://www.figma.com/make/" target="_blank" rel="noopener">官方参考</a>
+        </div>
+
+        <div class="card">
+          <div class="ref-top">
+            <div class="ref-name">Replit Agent</div>
+            <div class="ref-type">执行型构建</div>
+          </div>
+          <div class="card-desc">更明显地把“描述需求 → 生成应用 → 部署上线”串成一条链。它代表的是从生成内容走向生成可交付产物。</div>
+          <div class="ref-points">
+            <div><strong>适合参考：</strong>多步执行、产物导向、工程闭环。</div>
+            <div><strong>核心启发：</strong>好的 Agent 不只是出方案，而是能把方案推进成结果。</div>
+          </div>
+          <a class="ref-link" href="https://replit.com/products/agent" target="_blank" rel="noopener">官方参考</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="advice" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">给产品、设计、技术的落地参考</h2>
+          <div class="section-sub">这部分最重要。它不是趋势点评，而是告诉团队：如果你们要做“超级智能体”，到底该先搭什么，别先搭什么。</div>
+        </div>
+      </div>
+
+      <div class="advice-grid">
+        <div class="card advice-col">
+          <h4>产品侧先想清楚什么</h4>
+          <ul class="advice-list">
+            <li><strong>先定义对象，不先定义页面。</strong> 你的系统里长期存在的到底是什么：任务、企业、客户、文章、审批单、运营动作，还是一次性回复？</li>
+            <li><strong>先定义决策点，不先定义流程图。</strong> 哪些动作可以自动做，哪些动作必须人批准，哪些动作只能建议不能执行？</li>
+            <li><strong>先定义结果闭环，不先定义聊天能力。</strong> 用户最终要得到的是状态变化和业务结果，不是一次漂亮回答。</li>
+            <li><strong>先定义触发条件。</strong> 周期、事件、异常、阈值、角色变化，哪些会触发 AI 主动介入？</li>
+          </ul>
+        </div>
+
+        <div class="card advice-col">
+          <h4>设计侧最该控制什么</h4>
+          <ul class="advice-list">
+            <li><strong>别把所有任务都塞进聊天流。</strong> 聊天适合澄清；复杂查看、编辑、对比、审批，必须有更稳定的视图。</li>
+            <li><strong>界面要按任务切换，不按模块堆砌。</strong> 分析看板、填写表单、审批决策、内容编辑，本来就该是不同界面逻辑。</li>
+            <li><strong>优先设计掌控感。</strong> 用户最怕的不是 AI 不够聪明，而是不知道它做了什么、为什么这么做、还能不能撤回。</li>
+            <li><strong>让系统显露状态。</strong> 进行中、已完成、待确认、已失败、需重试，这些状态必须可见。</li>
+          </ul>
+        </div>
+
+        <div class="card advice-col">
+          <h4>技术侧必须先补什么</h4>
+          <ul class="advice-list">
+            <li><strong>对象模型。</strong> 没有对象模型，记忆、状态、权限、回写都无从谈起。</li>
+            <li><strong>状态机与日志。</strong> 任何多步动作都需要状态流转、错误恢复、审计记录、可回滚机制。</li>
+            <li><strong>UI 组件协议。</strong> 你要支持 AI 返回的不只是文本，还包括表单、卡片、筛选器、图表、审批控件。</li>
+            <li><strong>权限和审批边界。</strong> Agent 真正落地时，安全边界不是附属功能，而是主结构。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top: 26px;">
+        <div>
+          <h2 class="section-title">最容易浪费时间的错误路线</h2>
+          <div class="section-sub">这部分你拿去跟团队说，能少走很多弯路。很多团队不是技术不够，而是方向一开始就错了。</div>
+        </div>
+      </div>
+
+      <div class="mistake-grid">
+        <div class="card mistake-card">
+          <h4>错误路线 1</h4>
+          <ul class="mistake-list">
+            <li><strong>只是把原有系统外面包一层聊天框。</strong> 这最多叫入口改造，不叫交互范式升级。</li>
+            <li><strong>问题本质：</strong> 没有把业务对象、动作和状态接进来，AI 只能解释，不能推进。</li>
+          </ul>
+        </div>
+        <div class="card mistake-card">
+          <h4>错误路线 2</h4>
+          <ul class="mistake-list">
+            <li><strong>把所有能力都理解成“多轮对话更自然”。</strong> 复杂工作真正需要的是结构化界面，不是更长的聊天记录。</li>
+            <li><strong>问题本质：</strong> 聊天流不适合长期承载对比、筛选、审批、追踪和回看。</li>
+          </ul>
+        </div>
+        <div class="card mistake-card">
+          <h4>错误路线 3</h4>
+          <ul class="mistake-list">
+            <li><strong>先谈 Agent，后补系统基础。</strong> 这是最常见的自欺欺人。</li>
+            <li><strong>问题本质：</strong> 没有对象层、触发器、权限、状态机、审计链，所谓 Agent 只能做表演，不可能规模化落地。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="closing">
+        <h3>一句话结论</h3>
+        <p>
+          未来不是“一个更聪明的聊天框”，而是“一个能把意图转成对象、把对象转成界面、把界面转成动作、把动作转成结果，并始终让人保持掌控感”的 AI 工作系统。谁能稳定做到这件事，谁才更接近下一代产品形态。
+        </p>
+      </div>
+
+      <div class="footer">
+        页面用途：用于团队认知同步、方向讨论、产品评审前的统一框架。<br>
+        更新时间：2026-04-14。参考产品信息已基于官方公开页面核验。
+        <div class="footer-links">
+          <a href="https://openai.com/index/introducing-apps-in-chatgpt/" target="_blank" rel="noopener">OpenAI · Apps in ChatGPT</a>
+          <a href="https://developers.openai.com/apps-sdk/build/chatgpt-ui" target="_blank" rel="noopener">OpenAI · Apps SDK UI</a>
+          <a href="https://openai.com/index/introducing-chatgpt-agent/" target="_blank" rel="noopener">OpenAI · ChatGPT Agent</a>
+          <a href="https://www.anthropic.com/news/claude-3-5-sonnet" target="_blank" rel="noopener">Anthropic · Artifacts</a>
+          <a href="https://blog.google/products-and-platforms/products/gemini/gemini-collaboration-features/" target="_blank" rel="noopener">Google · Gemini Canvas</a>
+          <a href="https://blog.google/products-and-platforms/products/education/guided-learning/" target="_blank" rel="noopener">Google · Guided Learning</a>
+          <a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/notebooklm-student-features/" target="_blank" rel="noopener">Google · NotebookLM</a>
+          <a href="https://www.notion.com/en-gb/product/ai" target="_blank" rel="noopener">Notion · AI</a>
+          <a href="https://www.notion.com/en-gb/product/agents" target="_blank" rel="noopener">Notion · Agents</a>
+          <a href="https://v0.dev/" target="_blank" rel="noopener">Vercel · v0</a>
+          <a href="https://www.figma.com/make/" target="_blank" rel="noopener">Figma · Make</a>
+          <a href="https://www.canva.com/ai-code-generator/" target="_blank" rel="noopener">Canva · Code</a>
+          <a href="https://replit.com/products/agent" target="_blank" rel="noopener">Replit · Agent</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const layers = [
+      {
+        id: 'L1',
+        name: '纯文本问答',
+        brief: 'AI 主要返回文本，用户主要靠追问推进。',
+        kicker: 'L1 · Chat as Response',
+        title: 'AI 是一个回答器。',
+        text: '这一层的价值很直接：快、轻、门槛低。但它的边界也很清楚：信息一多就难追踪，任务一复杂就难承载，状态一拉长就容易丢。它适合解释、脑暴、初步澄清，不适合承载长期业务对象。',
+        pills: ['消息流', '单轮/多轮对话', '内容导向', '低门槛'],
+        compare: [
+          ['用户看到', '连续的消息回复'],
+          ['用户动作', '问、追问、复制、记录'],
+          ['AI 价值', '解释、总结、改写'],
+          ['瓶颈', '没有对象、没有状态、难长期协作']
+        ],
+        mini: [
+          ['产品启示', '适合做入口，不适合做主工作面。'],
+          ['设计启示', '重点是可读性与节奏，不是复杂控件。'],
+          ['技术启示', '重点在理解问题和输出质量。']
+        ]
+      },
+      {
+        id: 'L2',
+        name: '结构化富内容',
+        brief: '回复不再只有文本，而是表格、图表、图片、长文、文件。',
+        kicker: 'L2 · Chat as Rich Output',
+        title: 'AI 开始组织内容，但还没有真正组织工作。',
+        text: '这一步解决的是“表达能力不足”的问题。用户终于可以更快理解内容、比较信息、导出结果。但它仍然主要是在展示，而不是让人和 AI 共同操作一个持续存在的对象。',
+        pills: ['表格', '图片', '图表', '长文', '文件输出'],
+        compare: [
+          ['用户看到', '更完整、更可读的结果形态'],
+          ['用户动作', '查看、筛选、比较、导出'],
+          ['AI 价值', '更好表达复杂信息'],
+          ['瓶颈', '还是结果快照，不是持续对象']
+        ],
+        mini: [
+          ['产品启示', '信息表达升级，不等于工作流升级。'],
+          ['设计启示', '重点是层级、扫读、视觉结构。'],
+          ['技术启示', '重点在多模态输出和渲染能力。']
+        ]
+      },
+      {
+        id: 'L3',
+        name: '侧边工作区',
+        brief: '内容开始脱离消息流，变成可持续编辑的工作对象。',
+        kicker: 'L3 · Chat + Workspace',
+        title: 'AI 开始和用户共同维护一个对象。',
+        text: '这是一个关键分水岭。内容一旦变成可编辑对象，协作方式就变了。你不再只是“看回复”，而是在“继续加工一个东西”。文章、页面、代码、方案、表格，都开始有持续存在的空间。',
+        pills: ['Artifacts', 'Canvas', 'Side Workspace', '持续编辑'],
+        compare: [
+          ['用户看到', '聊天区 + 工作区双视图'],
+          ['用户动作', '改、审、补、对比、迭代'],
+          ['AI 价值', '从回答转为协作'],
+          ['瓶颈', '对象有了，但动作和系统执行还不够']
+        ],
+        mini: [
+          ['产品启示', '当任务需要反复打磨时，必须把对象独立出来。'],
+          ['设计启示', '重点是主副视图关系、保存感、版本感。'],
+          ['技术启示', '需要对象持久化、编辑状态和版本管理。']
+        ]
+      },
+      {
+        id: 'L4',
+        name: '对话内互动界面',
+        brief: '消息里直接出现按钮、表单、卡片、筛选器和审批控件。',
+        kicker: 'L4 · Chat as Action Surface',
+        title: 'AI 不只是展示内容，而是直接让用户操作。',
+        text: '这一步才真正接近“工作界面”。用户在消息流中就能选择方案、填写参数、点击批准、查看图表、触发下一步。聊天不再只是语言交换，而是开始承载真实动作。',
+        pills: ['Forms', 'Cards', 'Buttons', 'Filters', 'Approvals'],
+        compare: [
+          ['用户看到', '带动作的卡片和局部界面'],
+          ['用户动作', '选、填、批、调、触发'],
+          ['AI 价值', '把问答转成行动'],
+          ['瓶颈', '缺少长期对象和主动触发时，仍然偏局部']
+        ],
+        mini: [
+          ['产品启示', '任何高频确认动作，都值得缩短成原地交互。'],
+          ['设计启示', '重点是低摩擦、即时反馈、局部闭环。'],
+          ['技术启示', '需要组件协议、回调、权限校验和日志。']
+        ]
+      },
+      {
+        id: 'L5',
+        name: 'Agent 工作系统',
+        brief: 'AI 连接对象、任务、状态、工具、审批与主动触发。',
+        kicker: 'L5 · Agentic Operating System',
+        title: 'AI 从回答器升级为可控执行系统。',
+        text: '这一层里，聊天只是一个入口。系统真正的核心是对象模型、状态机、主动触发、工具执行、审批机制和结果回写。用户主要做的是监督、判断、批准和纠偏，而不是事无巨细地亲自操作每一步。',
+        pills: ['任务中心', '状态机', '主动触发', '审批流', '工具执行'],
+        compare: [
+          ['用户看到', '任务、数据、状态、异常、结果'],
+          ['用户动作', '批准、干预、回滚、监督、复盘'],
+          ['AI 价值', '持续推进事情达成'],
+          ['瓶颈', '难点不在交互，而在系统基础与安全边界']
+        ],
+        mini: [
+          ['产品启示', '核心不是“会聊”，而是“能稳定把事做成”。'],
+          ['设计启示', '重点是掌控感、透明度、异常处理与可信度。'],
+          ['技术启示', '必须有对象层、状态机、审计、权限、触发器。']
+        ]
+      }
+    ];
+
+    const stepper = document.getElementById('layerStepper');
+    const detailKicker = document.getElementById('detailKicker');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailText = document.getElementById('detailText');
+    const detailPills = document.getElementById('detailPills');
+    const detailCompare = document.getElementById('detailCompare');
+    const detailMini = document.getElementById('detailMini');
+
+    function renderDetail(index) {
+      const item = layers[index];
+      detailKicker.textContent = item.kicker;
+      detailTitle.textContent = item.title;
+      detailText.textContent = item.text;
+      detailPills.innerHTML = item.pills.map(p => `<div class="pill">${p}</div>`).join('');
+      detailCompare.innerHTML = item.compare.map(([label, value]) => `
+        <div class="compare-item">
+          <div class="compare-label">${label}</div>
+          <div class="compare-value">${value}</div>
+        </div>
+      `).join('');
+      detailMini.innerHTML = item.mini.map(([title, text]) => `
+        <div class="mini-item">
+          <strong>${title}</strong>
+          <span>${text}</span>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.step-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+    }
+
+    stepper.innerHTML = layers.map((item, index) => `
+      <button class="step-btn ${index === 4 ? 'active' : ''}" data-index="${index}">
+        <div class="step-index">${item.id}</div>
+        <div class="step-name">${item.name}</div>
+        <div class="step-brief">${item.brief}</div>
+      </button>
+    `).join('');
+
+    stepper.addEventListener('click', (e) => {
+      const btn = e.target.closest('.step-btn');
+      if (!btn) return;
+      renderDetail(Number(btn.dataset.index));
+    });
+
+    renderDetail(4);
+  </script>
+</body>
+</html>

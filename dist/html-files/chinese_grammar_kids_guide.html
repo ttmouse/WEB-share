@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中文语法地图｜小朋友也能看懂的主谓宾定状补</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --panel: #ffffff;
+      --panel-2: #f9fbff;
+      --text: #172033;
+      --muted: #5a6780;
+      --line: #dfe7f3;
+      --blue: #2f6bff;
+      --blue-soft: #eef4ff;
+      --green: #1f9d65;
+      --green-soft: #ebfbf3;
+      --orange: #c97a13;
+      --orange-soft: #fff6e8;
+      --purple: #6d4dff;
+      --purple-soft: #f3efff;
+      --red: #c74646;
+      --red-soft: #fff0f0;
+      --shadow: 0 10px 30px rgba(30, 50, 90, 0.08);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(180deg, #f7f9fd 0%, #f3f7ff 100%);
+      color: var(--text);
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(246, 248, 252, 0.82);
+      border-bottom: 1px solid rgba(223, 231, 243, 0.8);
+    }
+
+    .topbar-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2f6bff, #7f9cff);
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    .nav a:hover {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .hero {
+      padding: 36px 0 18px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 30px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: radial-gradient(circle at center, rgba(47,107,255,0.16), rgba(47,107,255,0));
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 18px 0 14px;
+      font-size: 38px;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .hero-points {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .hero-point {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .hero-point strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .hero-point span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .mini-map {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mini-map h3,
+    .section h2,
+    .section h3 {
+      margin: 0;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .map-item {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel-2);
+      padding: 14px;
+      min-height: 94px;
+    }
+
+    .map-item strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    .map-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .section {
+      margin-top: 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-head p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .section h2 {
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f5f7fb;
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .grammar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grammar-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(180deg, #ffffff, #fbfdff);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .grammar-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--accent, var(--blue));
+    }
+
+    .grammar-card .name {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .grammar-card .name strong {
+      font-size: 20px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft, var(--blue-soft));
+      color: var(--accent, var(--blue));
+    }
+
+    .grammar-card .core {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 12px;
+      min-height: 70px;
+    }
+
+    .grammar-card .sub {
+      display: grid;
+      gap: 10px;
+    }
+
+    .sub-box {
+      border-radius: 14px;
+      padding: 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .sub-box strong {
+      color: var(--text);
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .sentence-workbench {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .work-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      background: linear-gradient(180deg, #fff, #fbfdff);
+    }
+
+    .work-card h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .work-card p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-top: 0;
+    }
+
+    .sentence-board {
+      margin-top: 16px;
+      border: 1px dashed #bfd0f3;
+      border-radius: 18px;
+      background: #f8fbff;
+      padding: 16px;
+    }
+
+    .tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .token {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      border: 1px solid transparent;
+    }
+
+    .s { background: var(--purple-soft); color: var(--purple); border-color: #dfd5ff; }
+    .v { background: var(--blue-soft); color: var(--blue); border-color: #d9e5ff; }
+    .o { background: var(--green-soft); color: var(--green); border-color: #ceeddc; }
+    .a { background: var(--orange-soft); color: var(--orange); border-color: #f4dfb8; }
+    .c { background: var(--red-soft); color: var(--red); border-color: #f1cbcb; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .legend span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tree {
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .tree-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border-radius: 14px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+    }
+
+    .tree-row .left {
+      min-width: 94px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .tree-row .right {
+      flex: 1;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tab {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .tab.active {
+      color: var(--blue);
+      background: var(--blue-soft);
+      border-color: #d9e5ff;
+    }
+
+    .tab-panels > div {
+      display: none;
+    }
+
+    .tab-panels > div.active {
+      display: block;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .compare-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: linear-gradient(180deg, #fff, #fbfdff);
+    }
+
+    .compare-card h4 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .good {
+      border-color: #cce8d8;
+      background: linear-gradient(180deg, #fff, #f3fbf7);
+    }
+
+    .bad {
+      border-color: #edd3d3;
+      background: linear-gradient(180deg, #fff, #fff5f5);
+    }
+
+    .compare-card p, .compare-card li, .faq-card p, .faq-card li {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .compare-card ul, .faq-card ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .faq-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: linear-gradient(180deg, #fff, #fbfdff);
+    }
+
+    .faq-card h4 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .practice-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 18px;
+    }
+
+    .practice-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(180deg, #fff, #fbfdff);
+      padding: 20px;
+    }
+
+    .practice-card h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .practice-card p {
+      margin-top: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .question-box {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      margin-bottom: 14px;
+    }
+
+    .question-box .q-title {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .question-box .q-text {
+      font-size: 22px;
+      line-height: 1.5;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1.7;
+      transition: 0.2s ease;
+    }
+
+    .option:hover {
+      border-color: #c8d8fa;
+      background: #f8fbff;
+    }
+
+    .option.correct {
+      border-color: #bfe5ce;
+      background: #eefbf3;
+      color: #16784d;
+    }
+
+    .option.wrong {
+      border-color: #f0c8c8;
+      background: #fff2f2;
+      color: #b33939;
+    }
+
+    .answer-box {
+      margin-top: 14px;
+      display: none;
+      border-radius: 14px;
+      padding: 14px;
+      background: #f7faff;
+      border: 1px solid #dbe6ff;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .answer-box.show {
+      display: block;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    th {
+      background: #f8fbff;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .quote-box {
+      border-radius: 20px;
+      padding: 20px;
+      background: linear-gradient(135deg, #f4f8ff, #ffffff);
+      border: 1px solid var(--line);
+      line-height: 1.9;
+      color: var(--muted);
+    }
+
+    .footer {
+      padding: 24px 0 36px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .anchor-card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .anchor-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      background: linear-gradient(180deg, #fff, #fbfdff);
+      transition: 0.2s ease;
+    }
+
+    .anchor-card:hover {
+      transform: translateY(-2px);
+      border-color: #c8d8fa;
+      box-shadow: 0 12px 24px rgba(47, 107, 255, 0.08);
+    }
+
+    .anchor-card strong {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .anchor-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 1080px) {
+      .hero,
+      .practice-layout,
+      .sentence-workbench,
+      .compare-grid,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .grammar-grid { grid-template-columns: repeat(2, 1fr); }
+      .anchor-card-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .wrap { padding: 16px; }
+      .topbar-inner { padding: 12px 16px; }
+      .hero-card, .section, .mini-map { padding: 20px; }
+      h1 { font-size: 30px; }
+      .hero-points,
+      .grammar-grid,
+      .map-grid,
+      .anchor-card-grid {
+        grid-template-columns: 1fr;
+      }
+      .section h2 { font-size: 24px; }
+      .question-box .q-text { font-size: 20px; }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">语</div>
+        <div>中文语法地图</div>
+      </div>
+      <div class="nav">
+        <a href="#start">先看整体</a>
+        <a href="#core">主谓宾定状补</a>
+        <a href="#compare">容易混淆</a>
+        <a href="#practice">互动练习</a>
+        <a href="#summary">最后总结</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero" id="start">
+      <div class="hero-card">
+        <div class="eyebrow">给小朋友看的中文语法整理页</div>
+        <h1>主谓宾、定状补，不是死记硬背，<br/>而是看懂一句话是怎么搭起来的。</h1>
+        <p>
+          很多孩子学语法难，不是因为记不住名词，而是因为不知道这些词到底在句子里干什么。
+          这页不是为了背定义，而是帮你建立一个清楚的判断方法：先找句子的骨架，再看谁在修饰谁，最后看这个词为什么要放在这里。
+        </p>
+        <div class="hero-points">
+          <div class="hero-point">
+            <strong>第一步：找骨架</strong>
+            <span>一句话先抓住“谁 + 做什么 + 对谁做”。这就是主语、谓语、宾语。</span>
+          </div>
+          <div class="hero-point">
+            <strong>第二步：看修饰</strong>
+            <span>不是骨架的词，多半是在说明得更清楚：是什么样、在什么时候、做到什么程度。</span>
+          </div>
+          <div class="hero-point">
+            <strong>第三步：会拆会用</strong>
+            <span>真正学会语法，不是会背，而是能自己拆句子，也能自己把句子写清楚。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-map panel">
+        <h3>这页会讲什么</h3>
+        <div class="map-grid">
+          <div class="map-item">
+            <strong>句子成分</strong>
+            <p>主语、谓语、宾语、定语、状语、补语，以及中心语、表语、独立成分等。</p>
+          </div>
+          <div class="map-item">
+            <strong>判断方法</strong>
+            <p>不是只看名字，而是看它和哪个词更近、在说明什么、能不能删掉。</p>
+          </div>
+          <div class="map-item">
+            <strong>常见混淆</strong>
+            <p>定语和状语、补语和状语、主语和定语、宾语和补语，很容易混。</p>
+          </div>
+          <div class="map-item">
+            <strong>练习方式</strong>
+            <p>通过拆句、对比、选择题，把抽象概念变成能上手使用的工具。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>先别急着背术语，先看一句话的骨架</h2>
+          <p>语法的本质不是给句子贴标签，而是看清楚：句子里谁是主干，谁是补充说明。</p>
+        </div>
+        <div class="tag">先抓主干，再看修饰</div>
+      </div>
+
+      <div class="anchor-card-grid">
+        <a class="anchor-card" href="#core">
+          <strong>主语、谓语、宾语</strong>
+          <p>句子的骨架。少了它们，意思常常立不住。</p>
+        </a>
+        <a class="anchor-card" href="#decorate">
+          <strong>定语、状语、补语</strong>
+          <p>不是骨架，但能把句子说清楚、说完整。</p>
+        </a>
+        <a class="anchor-card" href="#other">
+          <strong>其他常见术语</strong>
+          <p>中心语、表语、同位语、独立成分、兼语、双宾语。</p>
+        </a>
+        <a class="anchor-card" href="#practice">
+          <strong>练习与判断</strong>
+          <p>把抽象概念落实到真实句子里，不再靠猜。</p>
+        </a>
+      </div>
+
+      <div class="quote-box" style="margin-top:18px;">
+        你可以把一句话想成一棵树。
+        树干是主谓宾，枝叶是定状补。
+        没有树干，句子站不住；只有树干，句子又太干太硬。
+        学语法，就是学会区分：什么是必须的，什么是补充的，什么是修饰的。
+      </div>
+    </section>
+
+    <section class="section" id="core">
+      <div class="section-head">
+        <div>
+          <h2>一、句子的核心骨架：主语、谓语、宾语</h2>
+          <p>这三个概念最重要。因为很多句子，先找到它们，结构就已经看清了一半。</p>
+        </div>
+        <div class="tag">核心先学会</div>
+      </div>
+
+      <div class="grammar-grid">
+        <div class="grammar-card" style="--accent: var(--purple); --accent-soft: var(--purple-soft);">
+          <div class="name">
+            <strong>主语</strong>
+            <span class="pill">谁 / 什么</span>
+          </div>
+          <div class="core">主语是句子里“被拿出来说”的对象。它回答的是：谁怎么样？什么怎么样？谁做了什么？</div>
+          <div class="sub">
+            <div class="sub-box"><strong>作用</strong>告诉我们，这句话主要是在说谁、说什么。</div>
+            <div class="sub-box"><strong>常见位置</strong>一般在句子前面，但不代表只要在前面就是主语。</div>
+            <div class="sub-box"><strong>例子</strong>“小猫”在睡觉。这里“小猫”就是主语。</div>
+          </div>
+        </div>
+
+        <div class="grammar-card" style="--accent: var(--blue); --accent-soft: var(--blue-soft);">
+          <div class="name">
+            <strong>谓语</strong>
+            <span class="pill">做什么 / 是什么 / 怎么样</span>
+          </div>
+          <div class="core">谓语是句子里最关键的说明部分，告诉我们主语“做了什么”“是什么”“怎么样”。</div>
+          <div class="sub">
+            <div class="sub-box"><strong>作用</strong>让句子动起来，或者说明主语的状态、性质。</div>
+            <div class="sub-box"><strong>常见形式</strong>动词、形容词，或者“是 + 名词/短语”。</div>
+            <div class="sub-box"><strong>例子</strong>小猫“睡着了”；天空“很蓝”；他“是老师”。</div>
+          </div>
+        </div>
+
+        <div class="grammar-card" style="--accent: var(--green); --accent-soft: var(--green-soft);">
+          <div class="name">
+            <strong>宾语</strong>
+            <span class="pill">对谁 / 对什么</span>
+          </div>
+          <div class="core">宾语跟在及物动词后面，表示动作涉及的对象。简单说，就是“做这件事，是对谁、对什么做”。</div>
+          <div class="sub">
+            <div class="sub-box"><strong>作用</strong>把动作落到具体对象上。</div>
+            <div class="sub-box"><strong>判断方法</strong>问“做什么”“看什么”“喜欢谁”“拿什么”。</div>
+            <div class="sub-box"><strong>例子</strong>我喜欢“篮球”；姐姐写“作业”；爸爸买了“水果”。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sentence-workbench" style="margin-top:18px;">
+        <div class="work-card">
+          <h3>怎么快速找主谓宾</h3>
+          <p>不要一上来就给每个词贴标签。先问三个问题。</p>
+          <div class="tree">
+            <div class="tree-row">
+              <div class="left">第 1 问</div>
+              <div class="right">这句话主要在说谁、说什么？找到主语。</div>
+            </div>
+            <div class="tree-row">
+              <div class="left">第 2 问</div>
+              <div class="right">这个主语做了什么，或者是什么、怎么样？找到谓语。</div>
+            </div>
+            <div class="tree-row">
+              <div class="left">第 3 问</div>
+              <div class="right">这个动作落到了谁或什么身上？找到宾语。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <h3>看一个完整例子</h3>
+          <p>句子：昨天晚上，小明认真地写完了数学作业。</p>
+          <div class="sentence-board">
+            <div class="tokens">
+              <span class="token a">昨天晚上</span>
+              <span class="token s">小明</span>
+              <span class="token a">认真地</span>
+              <span class="token v">写完了</span>
+              <span class="token o">数学作业</span>
+            </div>
+            <div class="legend">
+              <span class="s">主语</span>
+              <span class="v">谓语</span>
+              <span class="o">宾语</span>
+              <span class="a">修饰成分</span>
+            </div>
+          </div>
+          <div class="tree">
+            <div class="tree-row">
+              <div class="left">骨架</div>
+              <div class="right">小明｜写完了｜数学作业</div>
+            </div>
+            <div class="tree-row">
+              <div class="left">补充说明</div>
+              <div class="right">“昨天晚上”说明时间；“认真地”说明方式。</div>
+            </div>
+            <div class="tree-row">
+              <div class="left">重点</div>
+              <div class="right">先找骨架，再把剩下的词放回去看作用。这样不会乱。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="decorate">
+      <div class="section-head">
+        <div>
+          <h2>二、把句子说清楚：定语、状语、补语</h2>
+          <p>它们经常是孩子最容易混淆的部分。其实关键只看一件事：它到底在修饰谁。</p>
+        </div>
+        <div class="tag">看它修饰谁</div>
+      </div>
+
+      <div class="grammar-grid">
+        <div class="grammar-card" style="--accent: var(--orange); --accent-soft: var(--orange-soft);">
+          <div class="name">
+            <strong>定语</strong>
+            <span class="pill">修饰名词</span>
+          </div>
+          <div class="core">定语是放在名词前面，用来说明“什么样的、谁的、几个、哪一个”的成分。它修饰的对象通常是人或事物。</div>
+          <div class="sub">
+            <div class="sub-box"><strong>抓手</strong>只要它是在说明一个名词，多半就是定语。</div>
+            <div class="sub-box"><strong>例子</strong>“漂亮的”花、“我的”书包、“三本”故事书。</div>
+            <div class="sub-box"><strong>常见标记</strong>“的”常常帮助我们发现定语，但不是所有定语都必须有“的”。</div>
+          </div>
+        </div>
+
+        <div class="grammar-card" style="--accent: var(--blue); --accent-soft: var(--blue-soft);">
+          <div class="name">
+            <strong>状语</strong>
+            <span class="pill">修饰动词 / 形容词</span>
+          </div>
+          <div class="core">状语说明动作或状态发生时的情况，比如时间、地点、方式、程度、原因、目的等。它修饰的是“怎么做”“何时做”“在哪里做”。</div>
+          <div class="sub">
+            <div class="sub-box"><strong>抓手</strong>如果它是在说明动作怎么发生，多半就是状语。</div>
+            <div class="sub-box"><strong>例子</strong>“认真地”写、“昨天”来、“在教室里”读书、“很”高兴。</div>
+            <div class="sub-box"><strong>常见标记</strong>“地”常常提示状语，但也不能机械判断。</div>
+          </div>
+        </div>
+
+        <div class="grammar-card" style="--accent: var(--red); --accent-soft: var(--red-soft);">
+          <div class="name">
+            <strong>补语</strong>
+            <span class="pill">补充结果 / 程度 / 方向</span>
+          </div>
+          <div class="core">补语一般跟在动词或形容词后面，补充说明动作做到什么结果、什么程度、往什么方向、持续多久。</div>
+          <div class="sub">
+            <div class="sub-box"><strong>抓手</strong>它不在前面修饰，而是在后面“补充说明还差一点没说完的意思”。</div>
+            <div class="sub-box"><strong>例子</strong>写“完”了、跑“快了”、跳“起来”、高兴“极了”。</div>
+            <div class="sub-box"><strong>常见标记</strong>“得”字结构常见补语：跑得快、写得整齐。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sentence-workbench" style="margin-top:18px;">
+        <div class="work-card">
+          <h3>三个词，三种不同位置</h3>
+          <p>你一旦看清“修饰谁”，就不容易混。</p>
+          <div class="tree">
+            <div class="tree-row">
+              <div class="left">定语</div>
+              <div class="right">在名词前面，修饰名词。例：<strong>红色的</strong>气球。</div>
+            </div>
+            <div class="tree-row">
+              <div class="left">状语</div>
+              <div class="right">在动词或形容词前面，修饰动作或状态。例：<strong>开心地</strong>笑。</div>
+            </div>
+            <div class="tree-row">
+              <div class="left">补语</div>
+              <div class="right">在动词或形容词后面，补充结果和程度。例：笑<strong>得很开心</strong>。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <h3>一个句子拆出定状补</h3>
+          <p>句子：那只可爱的小狗，昨天在公园里高兴地跑回来了。</p>
+          <div class="sentence-board">
+            <div class="tokens">
+              <span class="token a">那只</span>
+              <span class="token a">可爱的小</span>
+              <span class="token s">狗</span>
+              <span class="token a">昨天</span>
+              <span class="token a">在公园里</span>
+              <span class="token a">高兴地</span>
+              <span class="token v">跑</span>
+              <span class="token c">回来了</span>
+            </div>
+            <div class="legend">
+              <span class="a">定语 / 状语</span>
+              <span class="s">主语中心语</span>
+              <span class="v">谓语中心</span>
+              <span class="c">补语</span>
+            </div>
+          </div>
+          <div class="tree">
+            <div class="tree-row">
+              <div class="left">定语</div>
+              <div class="right">“那只”“可爱的小”都在说明“狗”。</div>
+            </div>
+            <div class="tree-row">
+              <div class="left">状语</div>
+              <div class="right">“昨天”“在公园里”“高兴地”都在说明“跑”。</div>
+            </div>
+            <div class="tree-row">
+              <div class="left">补语</div>
+              <div class="right">“回来了”补充说明跑的方向和结果，不只是跑，而是跑回来了。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="other">
+      <div class="section-head">
+        <div>
+          <h2>三、除了主谓宾定状补，还有哪些常见术语</h2>
+          <p>很多教材里会出现更多词。别被名字吓住，本质上还是在说“词和词的关系”。</p>
+        </div>
+        <div class="tag">扩展理解</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 16%;">术语</th>
+              <th style="width: 24%;">简单理解</th>
+              <th style="width: 30%;">例子</th>
+              <th style="width: 30%;">你该怎么判断</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>中心语</strong></td>
+              <td>被修饰的核心词。</td>
+              <td>“漂亮的花”里，“花”是中心语。</td>
+              <td>看谁是这组词里真正的核心对象，其他词都围着它转。</td>
+            </tr>
+            <tr>
+              <td><strong>表语</strong></td>
+              <td>在“是”后面，用来说明主语是什么、怎么样。</td>
+              <td>他是“班长”；天气是“晴朗的”。</td>
+              <td>看句子是不是“主语 + 是 + 说明内容”的结构。</td>
+            </tr>
+            <tr>
+              <td><strong>同位语</strong></td>
+              <td>两个词说的是同一个对象，后一个对前一个再解释。</td>
+              <td>我的朋友“小林”来了。</td>
+              <td>“我的朋友”和“小林”指的是同一个人。</td>
+            </tr>
+            <tr>
+              <td><strong>独立成分</strong></td>
+              <td>跟主干关系不紧，但表达说话人的语气、提醒、感叹。</td>
+              <td>“你看”，这道题不难。 “唉”，我忘了。</td>
+              <td>删掉后，句子的基本意思还在，只是语气变了。</td>
+            </tr>
+            <tr>
+              <td><strong>兼语</strong></td>
+              <td>一个词前面像宾语，后面又像另一个动作的主语。</td>
+              <td>老师让“我们”回答问题。</td>
+              <td>“我们”既是“让”的对象，又是“回答”的执行者。</td>
+            </tr>
+            <tr>
+              <td><strong>双宾语</strong></td>
+              <td>一个动词后面接两个宾语。</td>
+              <td>妈妈送“我”一本书。</td>
+              <td>“我”是间接受事对象，“一本书”是直接对象。</td>
+            </tr>
+            <tr>
+              <td><strong>连谓</strong></td>
+              <td>一个主语后面连续出现几个动作。</td>
+              <td>他跑过去打开门。</td>
+              <td>这些动作是一个主语连续完成的。</td>
+            </tr>
+            <tr>
+              <td><strong>主谓短语</strong></td>
+              <td>一个短语内部本身就是“谁 + 怎么样”。</td>
+              <td>“天气变冷”是一个主谓短语。</td>
+              <td>不要把整个短语看成一个单词，要看内部也有结构。</td>
+            </tr>
+            <tr>
+              <td><strong>动宾短语</strong></td>
+              <td>一个短语内部是“动作 + 对象”。</td>
+              <td>“看电视”“写作业”。</td>
+              <td>前面是动词，后面是宾语。</td>
+            </tr>
+            <tr>
+              <td><strong>偏正短语</strong></td>
+              <td>前面的词修饰后面的中心词。</td>
+              <td>“认真学习”“蓝色书包”。</td>
+              <td>看后面的词是不是核心，前面的词是不是在限制或说明它。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="section-head">
+        <div>
+          <h2>四、最容易混淆的地方</h2>
+          <p>孩子学不明白，不是定义不够多，而是没有把容易混的边界讲清楚。</p>
+        </div>
+        <div class="tag">边界比定义更重要</div>
+      </div>
+
+      <div class="tabs" id="compareTabs">
+        <button class="tab active" data-tab="t1">定语 vs 状语</button>
+        <button class="tab" data-tab="t2">状语 vs 补语</button>
+        <button class="tab" data-tab="t3">主语 vs 定语</button>
+        <button class="tab" data-tab="t4">宾语 vs 补语</button>
+      </div>
+
+      <div class="tab-panels">
+        <div class="active" id="t1">
+          <div class="compare-grid">
+            <div class="compare-card good">
+              <h4>定语：修饰名词</h4>
+              <ul>
+                <li>红色的气球</li>
+                <li>认真学习的学生</li>
+                <li>我的新书包</li>
+              </ul>
+              <p>你要盯住后面的核心词。这里被说明的是“气球、学生、书包”这些名词。</p>
+            </div>
+            <div class="compare-card bad">
+              <h4>状语：修饰动作或状态</h4>
+              <ul>
+                <li>认真地学习</li>
+                <li>飞快地跑</li>
+                <li>昨天到学校</li>
+              </ul>
+              <p>这里不是在说明“谁”，而是在说明“怎么学、怎么跑、什么时候到”。</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="t2">
+          <div class="compare-grid">
+            <div class="compare-card good">
+              <h4>状语：在前面说明怎么做</h4>
+              <ul>
+                <li>他<strong>认真地</strong>写字。</li>
+                <li>她<strong>很快</strong>跑过去。</li>
+              </ul>
+              <p>状语一般在动词前面，先交代动作发生的情况。</p>
+            </div>
+            <div class="compare-card bad">
+              <h4>补语：在后面补出结果或程度</h4>
+              <ul>
+                <li>他写<strong>得很认真</strong>。</li>
+                <li>她跑<strong>过去了</strong>。</li>
+              </ul>
+              <p>补语一般在动词后面，不是提前说明，而是补出结果、程度、方向。</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="t3">
+          <div class="compare-grid">
+            <div class="compare-card good">
+              <h4>主语：整句话在说谁</h4>
+              <ul>
+                <li><strong>那位老师</strong>在讲课。</li>
+                <li><strong>这本书</strong>很好看。</li>
+              </ul>
+              <p>主语是整句话的核心对象。</p>
+            </div>
+            <div class="compare-card bad">
+              <h4>定语：只是主语内部的一部分</h4>
+              <ul>
+                <li><strong>那位</strong>老师在讲课。</li>
+                <li><strong>这本</strong>书很好看。</li>
+              </ul>
+              <p>“那位”“这本”不是整句话的主语，只是在修饰后面的中心语。</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="t4">
+          <div class="compare-grid">
+            <div class="compare-card good">
+              <h4>宾语：动作作用的对象</h4>
+              <ul>
+                <li>我吃<strong>苹果</strong>。</li>
+                <li>他看<strong>电影</strong>。</li>
+              </ul>
+              <p>宾语回答“吃什么”“看什么”。</p>
+            </div>
+            <div class="compare-card bad">
+              <h4>补语：补出动作完成到什么地步</h4>
+              <ul>
+                <li>我吃<strong>完</strong>了。</li>
+                <li>他看<strong>懂</strong>了。</li>
+              </ul>
+              <p>“完”“懂”不是动作的对象，而是动作的结果。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>五、判断一个成分时，真正有用的四个问题</h2>
+          <p>语法判断不是靠感觉，也不是看有没有“的、地、得”就下结论。</p>
+        </div>
+        <div class="tag">四问法</div>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h4>1. 它在说明谁？</h4>
+          <p>如果是在说明一个人或事物，多半靠近名词，常常是定语。</p>
+        </div>
+        <div class="faq-card">
+          <h4>2. 它在说明怎么做？</h4>
+          <p>如果是在说明动作或状态，多半是状语，或者是补语。</p>
+        </div>
+        <div class="faq-card">
+          <h4>3. 它是在前面说明，还是后面补出来？</h4>
+          <p>前面说明，多见状语；后面补结果、程度、方向，多见补语。</p>
+        </div>
+        <div class="faq-card">
+          <h4>4. 删掉它之后，句子还剩什么？</h4>
+          <p>删掉后如果主干还在，说明它很可能是修饰成分；删掉后句子塌了，可能是主干成分。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-head">
+        <div>
+          <h2>六、互动练习：别只看，直接判断</h2>
+          <p>做对了不是终点。真正重要的是，你能说出“为什么它是这个成分”。</p>
+        </div>
+        <div class="tag">点击作答</div>
+      </div>
+
+      <div class="practice-layout">
+        <div class="practice-card">
+          <h3>选择题 1</h3>
+          <p>判断句子中加粗部分是什么成分。</p>
+          <div class="question-box">
+            <div class="q-title">句子</div>
+            <div class="q-text">小红 <span style="color:var(--blue)">认真地</span> 画画。</div>
+          </div>
+          <div class="options" data-answer="状语">
+            <div class="option">主语</div>
+            <div class="option">状语</div>
+            <div class="option">宾语</div>
+            <div class="option">补语</div>
+          </div>
+          <div class="answer-box">答案：状语。因为“认真地”是在说明“画”这个动作是怎么进行的，不是在说明人或事物，也不是动作后的结果。</div>
+        </div>
+
+        <div class="practice-card">
+          <h3>选择题 2</h3>
+          <p>判断句子中加粗部分是什么成分。</p>
+          <div class="question-box">
+            <div class="q-title">句子</div>
+            <div class="q-text">那只 <span style="color:var(--orange)">白色的</span> 小兔子跳走了。</div>
+          </div>
+          <div class="options" data-answer="定语">
+            <div class="option">定语</div>
+            <div class="option">主语</div>
+            <div class="option">补语</div>
+            <div class="option">状语</div>
+          </div>
+          <div class="answer-box">答案：定语。因为“白色的”是在说明“小兔子”是什么样的，它修饰的是名词。</div>
+        </div>
+
+        <div class="practice-card">
+          <h3>选择题 3</h3>
+          <p>判断句子中加粗部分是什么成分。</p>
+          <div class="question-box">
+            <div class="q-title">句子</div>
+            <div class="q-text">弟弟把饭吃 <span style="color:var(--red)">完</span> 了。</div>
+          </div>
+          <div class="options" data-answer="补语">
+            <div class="option">宾语</div>
+            <div class="option">补语</div>
+            <div class="option">定语</div>
+            <div class="option">状语</div>
+          </div>
+          <div class="answer-box">答案：补语。因为“完”补充说明“吃”这个动作的结果，表示动作完成了。</div>
+        </div>
+
+        <div class="practice-card">
+          <h3>选择题 4</h3>
+          <p>判断句子中加粗部分是什么成分。</p>
+          <div class="question-box">
+            <div class="q-title">句子</div>
+            <div class="q-text"><span style="color:var(--purple)">爸爸</span> 正在修电脑。</div>
+          </div>
+          <div class="options" data-answer="主语">
+            <div class="option">主语</div>
+            <div class="option">宾语</div>
+            <div class="option">状语</div>
+            <div class="option">定语</div>
+          </div>
+          <div class="answer-box">答案：主语。因为这句话主要在说“爸爸”在做什么。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>七、把一句长句子一步步拆开</h2>
+          <p>很多孩子不是不会语法，而是看到长句子就乱。问题不是知识少，而是没有拆解顺序。</p>
+        </div>
+        <div class="tag">长句拆解法</div>
+      </div>
+
+      <div class="sentence-workbench">
+        <div class="work-card">
+          <h3>例句</h3>
+          <p>今天早上，穿着蓝色外套的小女孩在操场上高兴地把风筝放了起来。</p>
+          <div class="sentence-board">
+            <div class="tokens">
+              <span class="token a">今天早上</span>
+              <span class="token a">穿着蓝色外套的</span>
+              <span class="token s">小女孩</span>
+              <span class="token a">在操场上</span>
+              <span class="token a">高兴地</span>
+              <span class="token a">把</span>
+              <span class="token o">风筝</span>
+              <span class="token v">放</span>
+              <span class="token c">了起来</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <h3>拆解顺序</h3>
+          <div class="tree">
+            <div class="tree-row">
+              <div class="left">先找主语</div>
+              <div class="right">主语中心是“小女孩”。“穿着蓝色外套的”只是定语。</div>
+            </div>
+            <div class="tree-row">
+              <div class="left">再找动作</div>
+              <div class="right">动作中心是“放”。</div>
+            </div>
+            <div class="tree-row">
+              <div class="left">再找对象</div>
+              <div class="right">“风筝”是宾语，是放的对象。</div>
+            </div>
+            <div class="tree-row">
+              <div class="left">最后看补充</div>
+              <div class="right">“今天早上、在操场上、高兴地”是状语；“了起来”是补语。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>八、写句子时，语法到底有什么用</h2>
+          <p>语法不是为了考试而发明的。它真正的价值，是让你把话说清楚、写清楚、少出歧义。</p>
+        </div>
+        <div class="tag">会判断，更要会写</div>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h4>用法 1：让句子不散</h4>
+          <p>先写主干，再加修饰。这样句子不容易写成一团。比如先写“我找到了书”，再补上“昨天”“在书桌下面”“终于”。</p>
+        </div>
+        <div class="faq-card">
+          <h4>用法 2：让重点更清楚</h4>
+          <p>你想强调人，就把主语写清楚；想强调动作，就把谓语写准；想强调结果，就用补语写出来。</p>
+        </div>
+        <div class="faq-card">
+          <h4>用法 3：少写含糊句</h4>
+          <p>很多表达不清，不是词不会，而是修饰关系乱了。比如定语太长、状语堆太多、补语缺失，都会让句子变糊。</p>
+        </div>
+        <div class="faq-card">
+          <h4>用法 4：提升阅读理解</h4>
+          <p>你读不懂长句，往往不是字不认识，而是不知道这些词分别在句子里干什么。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="summary">
+      <div class="section-head">
+        <div>
+          <h2>九、最后把整件事讲透</h2>
+          <p>你真正要记住的，不是术语本身，而是一套稳定的判断顺序。</p>
+        </div>
+        <div class="tag">最终总结</div>
+      </div>
+
+      <div class="quote-box">
+        先找主语、谓语、宾语，因为它们是句子的骨架。<br/>
+        再看定语、状语、补语，因为它们负责把句子说得更准确。<br/>
+        判断时不要只盯着“的、地、得”，而要看它到底修饰谁、说明什么、放在前面还是后面。<br/>
+        语法学到最后，不是为了会背六个名字，而是为了会拆句子、会读长句、会把自己的话说清楚。
+      </div>
+
+      <div class="table-wrap" style="margin-top:18px;">
+        <table>
+          <thead>
+            <tr>
+              <th>名称</th>
+              <th>一句话理解</th>
+              <th>最关键的判断点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>主语</strong></td>
+              <td>句子在说谁、说什么</td>
+              <td>整句话围着谁展开</td>
+            </tr>
+            <tr>
+              <td><strong>谓语</strong></td>
+              <td>主语做什么、是什么、怎么样</td>
+              <td>句子最核心的说明部分</td>
+            </tr>
+            <tr>
+              <td><strong>宾语</strong></td>
+              <td>动作涉及的对象</td>
+              <td>问“做什么、对谁做、对什么做”</td>
+            </tr>
+            <tr>
+              <td><strong>定语</strong></td>
+              <td>修饰名词</td>
+              <td>看它是不是在说明人或事物</td>
+            </tr>
+            <tr>
+              <td><strong>状语</strong></td>
+              <td>修饰动作或状态</td>
+              <td>看它是不是在前面说明怎么做</td>
+            </tr>
+            <tr>
+              <td><strong>补语</strong></td>
+              <td>补充结果、程度、方向</td>
+              <td>看它是不是在后面把意思补完整</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="footer">
+      这不是一页让孩子背术语的页面，而是一页帮助孩子真正看懂句子结构的页面。
+    </div>
+  </div>
+
+  <script>
+    const tabButtons = document.querySelectorAll('#compareTabs .tab');
+    const tabPanels = document.querySelectorAll('.tab-panels > div');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabButtons.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(target).classList.add('active');
+      });
+    });
+
+    const optionGroups = document.querySelectorAll('.options');
+    optionGroups.forEach(group => {
+      const answer = group.dataset.answer;
+      const answerBox = group.parentElement.querySelector('.answer-box');
+      const options = group.querySelectorAll('.option');
+      options.forEach(option => {
+        option.addEventListener('click', () => {
+          options.forEach(o => o.classList.remove('correct', 'wrong'));
+          if (option.textContent.trim() === answer) {
+            option.classList.add('correct');
+          } else {
+            option.classList.add('wrong');
+            options.forEach(o => {
+              if (o.textContent.trim() === answer) o.classList.add('correct');
+            });
+          }
+          answerBox.classList.add('show');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

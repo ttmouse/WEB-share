@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企业字段体系：属性与标签</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --line-strong: #d1d5db;
+      --brand: #111827;
+      --accent: #eef2ff;
+      --accent-2: #ecfeff;
+      --good: #ecfdf5;
+      --warn: #fff7ed;
+      --bad: #fef2f2;
+      --shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+        "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(99, 102, 241, 0.06), transparent 28%),
+        radial-gradient(circle at top right, rgba(6, 182, 212, 0.06), transparent 24%),
+        var(--bg);
+      line-height: 1.65;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.10), transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #3730a3;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    h1 {
+      font-size: 40px;
+      line-height: 1.15;
+      margin: 18px 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      max-width: 880px;
+      font-size: 17px;
+      color: #374151;
+      margin: 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .95fr;
+      gap: 24px;
+      margin-top: 26px;
+      align-items: stretch;
+    }
+
+    .quote, .summary-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 22px 20px;
+    }
+
+    .quote strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .quote p, .summary-box p { margin: 0 0 10px; color: #374151; }
+    .quote p:last-child, .summary-box p:last-child { margin-bottom: 0; }
+
+    .section {
+      margin-top: 26px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .section h2 {
+      font-size: 28px;
+      line-height: 1.2;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 22px;
+    }
+
+    .cards-2, .cards-3, .cards-4 {
+      display: grid;
+      gap: 16px;
+    }
+    .cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin: 0 0 10px;
+      line-height: 1.3;
+    }
+
+    .card p { margin: 0; color: #4b5563; }
+
+    .meta-line {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    ul.clean {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: #374151;
+    }
+
+    ul.clean li { margin: 6px 0; }
+
+    .compare {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+    }
+
+    .compare th, .compare td {
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compare th {
+      background: #f8fafc;
+      font-size: 14px;
+      color: #334155;
+      font-weight: 800;
+    }
+
+    .compare tr:last-child td { border-bottom: none; }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill.attr { background: var(--accent); color: #3730a3; }
+    .pill.tag { background: var(--accent-2); color: #155e75; }
+    .pill.state { background: #f1f5f9; color: #334155; }
+    .pill.compute { background: #f5f3ff; color: #6d28d9; }
+
+    .example {
+      border: 1px dashed var(--line-strong);
+      border-radius: 16px;
+      padding: 18px;
+      background: #fcfcfd;
+    }
+
+    .example-title {
+      font-weight: 800;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .flow-step {
+      background: linear-gradient(180deg, #fff, #fbfdff);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      min-height: 148px;
+      position: relative;
+    }
+
+    .flow-step .num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #111827;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .flow-step h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .flow-step p {
+      margin: 0;
+      color: #4b5563;
+      font-size: 14px;
+    }
+
+    .formula {
+      background: #111827;
+      color: #fff;
+      padding: 18px 20px;
+      border-radius: 18px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .good { background: var(--good); border-color: #bbf7d0; }
+    .warn { background: var(--warn); border-color: #fed7aa; }
+    .bad { background: var(--bad); border-color: #fecaca; }
+
+    .footer-note {
+      margin-top: 18px;
+      color: #6b7280;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .cards-4, .cards-3, .cards-2, .split, .flow {
+        grid-template-columns: 1fr;
+      }
+
+      h1 { font-size: 32px; }
+      .section { padding: 22px; }
+      .hero { padding: 26px; }
+      .wrap { padding: 18px 14px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">企业字段体系 · 属性 vs 标签</div>
+      <h1>别再把“属性”和“标签”混着用了</h1>
+      <p class="lead">
+        很多团队以为自己在做企业画像，实际上只是在堆字段。真正的问题不在字段多少，而在于：哪些是在记录事实，哪些是在支撑判断，哪些又能直接驱动动作。
+      </p>
+
+      <div class="hero-grid">
+        <div class="quote">
+          <strong>一句话先定性</strong>
+          <p><strong>属性</strong>：对企业事实与状态的结构化描述。</p>
+          <p><strong>标签</strong>：为了分群、判断、推荐、触发动作而做的业务性归类。</p>
+          <p>说得更直白一点：</p>
+          <p>属性回答的是：<strong>它是什么</strong>。</p>
+          <p>标签回答的是：<strong>我们怎么看它、怎么用它</strong>。</p>
+        </div>
+        <div class="summary-box">
+          <strong style="display:block;font-size:18px;margin-bottom:12px;">最核心的判断公式</strong>
+          <p>这个字段是在<strong>记录事实</strong>，还是在<strong>支持动作</strong>？</p>
+          <p>记录事实，优先定义为属性。</p>
+          <p>支持动作，优先定义为标签。</p>
+          <p style="margin-top:14px;color:#111827;font-weight:700;">不能触发动作的标签，基本是废标签。<br>没有口径和来源的属性，基本是脏属性。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>1. 什么是“企业相关字段”</h2>
+      <div class="section-intro">字段是总称。只要你在系统里为企业存了一项信息，这一项就是字段。但字段内部并不是一类东西。</div>
+      <div class="cards-4">
+        <div class="card">
+          <div class="meta-line">第一类</div>
+          <h3>基础事实字段</h3>
+          <p>企业名称、统一社会信用代码、行业、成立日期、注册地、纳税人类型。它们是企业本身的客观信息。</p>
+        </div>
+        <div class="card">
+          <div class="meta-line">第二类</div>
+          <h3>过程状态字段</h3>
+          <p>是否绑企微、是否完成认证、是否开通服务、最近一次报税时间、服务到期日。它们描述企业在你平台内的当前状态。</p>
+        </div>
+        <div class="card">
+          <div class="meta-line">第三类</div>
+          <h3>计算结果字段</h3>
+          <p>近30天活跃度、报税及时率、风险分数、预计续费概率。它们不是原始事实，而是系统计算结果。</p>
+        </div>
+        <div class="card">
+          <div class="meta-line">第四类</div>
+          <h3>标签字段</h3>
+          <p>高潜客户、流失风险客户、需重点跟进、适合推荐智能开票。它们服务于业务判断与经营动作。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>2. 什么是属性</h2>
+      <div class="section-intro">属性的本质，是企业本身具有的、可被明确记录的特征或状态。</div>
+      <div class="split">
+        <div class="card good">
+          <h3>属性的核心特征</h3>
+          <ul class="clean">
+            <li>定义清晰</li>
+            <li>可以标准化存储</li>
+            <li>通常有来源可追溯</li>
+            <li>系统与人对它的理解应一致</li>
+            <li>更接近事实层和状态层</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>属性示例</h3>
+          <ul class="clean">
+            <li>所属行业 = 电商</li>
+            <li>纳税人类型 = 小规模</li>
+            <li>员工规模 = 10–50 人</li>
+            <li>所在城市 = 杭州</li>
+            <li>是否完成国税认证 = 是</li>
+          </ul>
+        </div>
+      </div>
+      <div class="example" style="margin-top:16px;">
+        <div class="example-title">判断标准</div>
+        一个合格的属性字段，最好同时具备：<strong>明确值、明确口径、明确更新时间、明确来源</strong>。<br>
+        否则你存的不是属性，而是口头印象。
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>3. 什么是标签</h2>
+      <div class="section-intro">标签的本质，是为了业务动作而产生的判断与归类。它不是“天然存在”的事实，而是经营视角下的加工结果。</div>
+      <div class="split">
+        <div class="card good">
+          <h3>标签的核心特征</h3>
+          <ul class="clean">
+            <li>带有业务目的</li>
+            <li>通常会动态变化</li>
+            <li>可由规则或模型生成</li>
+            <li>适合做分群、提醒、推荐、触发动作</li>
+            <li>本质上是“对企业的业务判断”</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>标签示例</h3>
+          <ul class="clean">
+            <li>高价值客户</li>
+            <li>有流失风险</li>
+            <li>适合推荐智能开票</li>
+            <li>需优先转人工服务</li>
+            <li>对政策内容敏感</li>
+          </ul>
+        </div>
+      </div>
+      <div class="example" style="margin-top:16px;">
+        <div class="example-title">关键区别</div>
+        “高价值客户”不是企业天生带来的事实。它通常是由营收、购买数、互动频率、续费概率等多个属性和行为推导出来的。
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>4. 属性和标签，到底差在哪</h2>
+      <div class="section-intro">不是“一个固定一个不固定”这么浅。真正的差别在于：属性描述对象，标签解释对象并驱动动作。</div>
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th>属性</th>
+            <th>标签</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>核心作用</td>
+            <td>记录事实 / 状态</td>
+            <td>支撑判断 / 触发动作</td>
+          </tr>
+          <tr>
+            <td>本质</td>
+            <td>对象本身具备的特征</td>
+            <td>业务对对象做出的归类</td>
+          </tr>
+          <tr>
+            <td>来源</td>
+            <td>工商、税务、用户填写、系统记录</td>
+            <td>规则计算、模型判断、运营策略</td>
+          </tr>
+          <tr>
+            <td>稳定性</td>
+            <td>相对更稳定，或按明确状态变化</td>
+            <td>通常动态变化更频繁</td>
+          </tr>
+          <tr>
+            <td>典型问题</td>
+            <td>口径不清、来源不明、字段脏</td>
+            <td>定义模糊、规则混乱、无法触发动作</td>
+          </tr>
+          <tr>
+            <td>一句话概括</td>
+            <td>它是什么</td>
+            <td>我们怎么看它、怎么用它</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>5. 一个企业场景里的完整例子</h2>
+      <div class="section-intro">属性像原材料，标签像加工后的判断结果。别反过来理解。</div>
+      <div class="cards-2">
+        <div class="card">
+          <h3>属性与行为输入</h3>
+          <p>
+            行业 = 电商<br>
+            纳税人类型 = 小规模<br>
+            近 3 个月开票频次 = 高<br>
+            最近 30 天未登录 = 是<br>
+            服务距离到期 = 45 天
+          </p>
+        </div>
+        <div class="card">
+          <h3>基于输入生成的标签</h3>
+          <p>
+            开票需求强<br>
+            有使用流失风险<br>
+            适合推荐智能开票<br>
+            需优先跟进续费
+          </p>
+        </div>
+      </div>
+      <div class="formula" style="margin-top:16px;">属性 / 行为 → 判断 → 标签 → 动作</div>
+    </section>
+
+    <section class="section">
+      <h2>6. 企业字段的一个实用框架</h2>
+      <div class="section-intro">别把“属性”和“标签”二选一。完整体系至少有四层。</div>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="num">1</div>
+          <h3>属性层</h3>
+          <p>企业是什么。包括身份、规模、资质、地区、行业、基础状态。</p>
+        </div>
+        <div class="flow-step">
+          <div class="num">2</div>
+          <h3>行为层</h3>
+          <p>企业做了什么。包括登录、咨询、上传资料、购买服务、开票、互动频率。</p>
+        </div>
+        <div class="flow-step">
+          <div class="num">3</div>
+          <h3>判断层</h3>
+          <p>企业当前处于什么经营状态。包括活跃度、配合度、风险度、转化概率、续费概率。</p>
+        </div>
+        <div class="flow-step">
+          <div class="num">4</div>
+          <h3>标签层</h3>
+          <p>为了业务动作做出的归类。比如高潜客户、续费风险、适合推荐智能开票。</p>
+        </div>
+        <div class="flow-step">
+          <div class="num">5</div>
+          <h3>动作层</h3>
+          <p>系统或运营接下来做什么。推送提醒、触发 AI、转人工、推荐商品、重点跟进。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>7. 企业场景里的典型字段示例</h2>
+      <div class="section-intro">名字长得像什么不重要，用途才决定它属于哪一类。</div>
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>字段示例</th>
+            <th>归类</th>
+            <th>原因</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>企业名称</td>
+            <td><span class="pill attr">属性</span></td>
+            <td>企业客观身份信息</td>
+          </tr>
+          <tr>
+            <td>统一社会信用代码</td>
+            <td><span class="pill attr">属性</span></td>
+            <td>企业唯一标识</td>
+          </tr>
+          <tr>
+            <td>所属行业</td>
+            <td><span class="pill attr">属性</span></td>
+            <td>客观基础特征</td>
+          </tr>
+          <tr>
+            <td>是否完成税务认证</td>
+            <td><span class="pill state">状态属性</span></td>
+            <td>平台内明确状态</td>
+          </tr>
+          <tr>
+            <td>最近一次报税时间</td>
+            <td><span class="pill state">状态属性</span></td>
+            <td>过程中的结构化状态记录</td>
+          </tr>
+          <tr>
+            <td>近30天活跃度</td>
+            <td><span class="pill compute">计算字段</span></td>
+            <td>由行为数据加工得出</td>
+          </tr>
+          <tr>
+            <td>预计续费概率</td>
+            <td><span class="pill compute">计算字段</span></td>
+            <td>模型或规则推导的概率结果</td>
+          </tr>
+          <tr>
+            <td>高潜客户</td>
+            <td><span class="pill tag">标签</span></td>
+            <td>服务于分群和经营动作</td>
+          </tr>
+          <tr>
+            <td>有续费风险</td>
+            <td><span class="pill tag">标签</span></td>
+            <td>业务判断，不是天然事实</td>
+          </tr>
+          <tr>
+            <td>适合推荐工商服务</td>
+            <td><span class="pill tag">标签</span></td>
+            <td>直接服务推荐和转化</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>8. 最容易踩的坑</h2>
+      <div class="section-intro">大多数团队不是不会建字段，而是不会克制。</div>
+      <div class="cards-3">
+        <div class="card bad">
+          <h3>把事实存成标签</h3>
+          <p>比如“浙江企业”“电商企业”“一般纳税人”。这些首先应该作为属性沉淀，而不是直接乱打标签。</p>
+        </div>
+        <div class="card warn">
+          <h3>把模糊印象做成标签</h3>
+          <p>比如“老板比较重视财税”“客户配合度一般”。没有明确规则，这就是主观垃圾，不是标签。</p>
+        </div>
+        <div class="card bad">
+          <h3>做了标签却不能触发动作</h3>
+          <p>比如“值得长期经营”“比较有潜力”。如果没有对应策略、运营动作或系统行为，这类标签没有价值。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>9. 正确的设计顺序</h2>
+      <div class="section-intro">不要一上来就想“打标签”。先把企业对象和业务动作想清楚。</div>
+      <div class="cards-4">
+        <div class="card">
+          <div class="meta-line">Step 1</div>
+          <h3>先定义核心属性</h3>
+          <p>把身份、行业、规模、资质、服务状态这些基础盘子先搭起来。</p>
+        </div>
+        <div class="card">
+          <div class="meta-line">Step 2</div>
+          <h3>再定义行为数据</h3>
+          <p>企业在平台里做了什么，必须结构化记录，否则后面无法做判断。</p>
+        </div>
+        <div class="card">
+          <div class="meta-line">Step 3</div>
+          <h3>再确定哪些判断需要标签</h3>
+          <p>不是为了显得智能，而是为了催资料、推服务、做续费、转人工。</p>
+        </div>
+        <div class="card">
+          <div class="meta-line">Step 4</div>
+          <h3>给每个标签写清规则</h3>
+          <p>依据哪些字段、满足什么条件、多久更新、对应什么动作，必须写死。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>10. 最后给团队对齐时可以直接用的定义</h2>
+      <div class="cards-2">
+        <div class="card good">
+          <h3>属性</h3>
+          <p>企业客观存在或当前明确状态的结构化信息。</p>
+        </div>
+        <div class="card good">
+          <h3>标签</h3>
+          <p>基于属性、行为、规则或模型，对企业做出的业务分类，用于分群和触发动作。</p>
+        </div>
+      </div>
+      <div class="example" style="margin-top:16px;">
+        <div class="example-title">一句更狠的话</div>
+        属性，是数据库视角。<br>
+        标签，是经营视角。<br><br>
+        如果这两件事不分清，后面你做企业画像、推荐、AI 助手、运营自动化，都会越做越乱。
+      </div>
+      <div class="footer-note">页面内容已按“字段 → 属性 → 标签 → 动作”的逻辑重组，适合用于团队认知对齐。</div>
+    </section>
+  </div>
+</body>
+</html>

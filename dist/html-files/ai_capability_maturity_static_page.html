@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 落地能力成熟度评估</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f4f6fb;
+      color: #172033;
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 28px 72px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #111827 0%, #23314f 58%, #34507e 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 42px 46px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #b9c7df;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 42px;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      max-width: 900px;
+    }
+
+    .hero p {
+      max-width: 830px;
+      color: #d9e3f2;
+      font-size: 18px;
+      margin: 22px 0 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .hero-card strong {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .hero-card span {
+      color: #c9d6ea;
+      font-size: 14px;
+    }
+
+    .section {
+      background: #fff;
+      border-radius: 24px;
+      padding: 32px;
+      margin-top: 24px;
+      box-shadow: 0 12px 36px rgba(31, 41, 55, 0.08);
+      border: 1px solid #e8edf6;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-end;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+    }
+
+    .section-desc {
+      color: #64748b;
+      max-width: 620px;
+      margin: 8px 0 0;
+      font-size: 15px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 7px 12px;
+      background: #eef4ff;
+      color: #315b96;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .truth-box {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #7c2d12;
+      border-radius: 18px;
+      padding: 18px 20px;
+      font-size: 16px;
+      margin-top: 18px;
+    }
+
+    .truth-box strong {
+      color: #431407;
+    }
+
+    .level-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 18px;
+      font-size: 14px;
+    }
+
+    .level-table th {
+      text-align: left;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 14px;
+      font-size: 13px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .level-table td {
+      padding: 16px 14px;
+      border-bottom: 1px solid #edf2f7;
+      vertical-align: top;
+    }
+
+    .level-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .level-name {
+      font-weight: 800;
+      color: #0f172a;
+      min-width: 120px;
+    }
+
+    .level-index {
+      display: inline-block;
+      min-width: 48px;
+      padding: 5px 8px;
+      border-radius: 10px;
+      background: #e0ecff;
+      color: #1e3a8a;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .muted {
+      color: #64748b;
+    }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .role-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 22px;
+      background: #fbfdff;
+    }
+
+    .role-card h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .role-card p {
+      margin: 0 0 14px;
+      color: #64748b;
+      font-size: 15px;
+    }
+
+    .check-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .check-list li {
+      padding: 10px 0;
+      border-top: 1px solid #e8edf6;
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 12px;
+    }
+
+    .check-list b {
+      color: #0f172a;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .diagnosis-card {
+      border-radius: 20px;
+      padding: 22px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .diagnosis-card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    .diagnosis-card p {
+      margin: 0;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .score-item {
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .score-item strong {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .score-item span {
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .warning {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #7f1d1d;
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .warning h3 {
+      margin: 0 0 8px;
+      color: #450a0a;
+    }
+
+    .next-step {
+      display: grid;
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .big-number {
+      border-radius: 22px;
+      background: #111827;
+      color: #fff;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .big-number span {
+      color: #b9c7df;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .big-number strong {
+      font-size: 56px;
+      line-height: 1;
+      margin: 8px 0;
+    }
+
+    .step-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .step-list li {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 15px 18px;
+    }
+
+    .step-list b {
+      display: block;
+      margin-bottom: 3px;
+      color: #0f172a;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .matrix,
+      .cards-3,
+      .score-grid,
+      .next-step {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      .section-header {
+        display: block;
+      }
+
+      .tag {
+        margin-top: 14px;
+      }
+
+      .level-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">AI 落地能力成熟度</div>
+      <h1>不要问团队“有没有用 AI”，要判断他们是否已经具备把 AI 做成业务系统的能力</h1>
+      <p>AI Coding 只是个人效率提升。真正决定组织能不能落地 AI 的，是产品与研发是否能把业务目标、流程编排、工具调用、上下文、记忆、评估和兜底机制组合成可运行系统。</p>
+      <div class="hero-grid">
+        <div class="hero-card">
+          <strong>个人提效</strong>
+          <span>会用 AI 写代码、写文档、生成方案</span>
+        </div>
+        <div class="hero-card">
+          <strong>系统构建</strong>
+          <span>能搭 Agent、接工具、做流程编排</span>
+        </div>
+        <div class="hero-card">
+          <strong>业务闭环</strong>
+          <span>能让 AI 承担真实业务结果并持续优化</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>核心判断</h2>
+          <p class="section-desc">很多团队以为自己已经开始 AI 化，实际上只是把 AI 当成新一代搜索引擎或代码补全工具。</p>
+        </div>
+        <span class="tag">先分清层级，再谈投入</span>
+      </div>
+      <div class="truth-box">
+        <strong>最容易误判的地方：</strong>“研发在用 AI Coding”不等于“团队具备 Agent 工程能力”；“产品经理会写提示词”不等于“产品经理能设计 AI 业务流程”。
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>AI 落地能力六层模型</h2>
+          <p class="section-desc">这不是技术名词分级，而是组织真实能力分级。层级越高，越接近“能把 AI 放进业务流程并产生结果”。</p>
+        </div>
+        <span class="tag">L0 - L5</span>
+      </div>
+
+      <table class="level-table">
+        <thead>
+          <tr>
+            <th>层级</th>
+            <th>状态</th>
+            <th>典型表现</th>
+            <th>本质能力</th>
+            <th>主要风险</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="level-name"><span class="level-index">L0</span><br/>旁观阶段</td>
+            <td>知道 AI 很重要，但没有形成稳定使用习惯。</td>
+            <td>偶尔问 ChatGPT；转发文章；讨论概念；没有实际产出。</td>
+            <td class="muted">无系统能力。</td>
+            <td>把认知焦虑误当成战略判断。</td>
+          </tr>
+          <tr>
+            <td class="level-name"><span class="level-index">L1</span><br/>工具使用阶段</td>
+            <td>把 AI 当成个人效率工具。</td>
+            <td>研发用 AI 写代码；产品用 AI 写 PRD、画流程、整理资料。</td>
+            <td class="muted">个人提效能力。</td>
+            <td>误以为“会用 AI”就等于“能做 AI 产品”。</td>
+          </tr>
+          <tr>
+            <td class="level-name"><span class="level-index">L2</span><br/>提示词与流程阶段</td>
+            <td>开始把常见任务标准化。</td>
+            <td>沉淀提示词模板；固定任务流程；用 AI 处理客服、内容、代码、数据等局部任务。</td>
+            <td class="muted">任务抽象能力。</td>
+            <td>停留在“人工驱动 AI”，没有进入系统自动执行。</td>
+          </tr>
+          <tr>
+            <td class="level-name"><span class="level-index">L3</span><br/>Agent 工程阶段</td>
+            <td>能让 AI 多步执行，并调用工具完成任务。</td>
+            <td>搭建 Agent；接 API；做工作流编排；有工具调用、失败重试、结果校验、日志记录。</td>
+            <td class="muted">AI 系统工程能力。</td>
+            <td>容易做成 Demo，难以进入稳定业务场景。</td>
+          </tr>
+          <tr>
+            <td class="level-name"><span class="level-index">L4</span><br/>业务闭环阶段</td>
+            <td>AI 开始承担真实业务流程中的一段责任。</td>
+            <td>接入企业数据；结合上下文；有人审、权限、兜底、评估体系；能持续优化效果。</td>
+            <td class="muted">业务流程重构能力。</td>
+            <td>如果没有评估指标，会变成“看起来智能但不可管理”。</td>
+          </tr>
+          <tr>
+            <td class="level-name"><span class="level-index">L5</span><br/>组织操作系统阶段</td>
+            <td>AI 不再是工具，而是组织运行方式的一部分。</td>
+            <td>任务自动发现；主动触发；跨系统协作；知识持续沉淀；人负责授权、判断和异常处理。</td>
+            <td class="muted">AI 原生组织能力。</td>
+            <td>需要组织结构、流程、权限和数据治理同步升级。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>产品经理与研发的能力差异</h2>
+          <p class="section-desc">AI 落地不是研发单边问题。产品如果只会提“做个 Agent”，研发只会问“接哪个模型”，这事基本做不深。</p>
+        </div>
+        <span class="tag">角色分工</span>
+      </div>
+
+      <div class="matrix">
+        <div class="role-card">
+          <h3>产品经理应该具备的 AI 落地能力</h3>
+          <p>产品经理的核心不是会写提示词，而是能把业务问题拆成 AI 可以接管、协同或增强的任务结构。</p>
+          <ul class="check-list">
+            <li><b>业务目标</b><span>能判断 AI 要解决的是效率、成本、转化、风险还是体验问题。</span></li>
+            <li><b>任务拆解</b><span>能把一个业务动作拆成输入、判断、执行、反馈、兜底。</span></li>
+            <li><b>边界判断</b><span>知道哪些环节能自动化，哪些必须人工审核或授权。</span></li>
+            <li><b>效果定义</b><span>能定义 AI 结果如何被评价，而不是只说“更智能”。</span></li>
+            <li><b>流程重构</b><span>能从界面流程转向上下文流程和任务流程。</span></li>
+          </ul>
+        </div>
+
+        <div class="role-card">
+          <h3>研发应该具备的 AI 落地能力</h3>
+          <p>研发的核心不是会用 AI 写代码，而是能把模型、工具、数据、流程和评估机制组装成稳定系统。</p>
+          <ul class="check-list">
+            <li><b>Agent 架构</b><span>理解任务规划、工具调用、状态管理、上下文传递。</span></li>
+            <li><b>工作流编排</b><span>能处理多步骤任务、条件分支、失败重试和人工介入。</span></li>
+            <li><b>记忆机制</b><span>知道短期上下文、长期记忆、企业知识库和日志的区别。</span></li>
+            <li><b>效果优化</b><span>能通过提示词、检索、工具设计、评估数据持续提升效果。</span></li>
+            <li><b>工程稳定性</b><span>能做权限、日志、监控、回滚、成本控制和安全边界。</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>团队诊断：看三个证据，不听口头表态</h2>
+          <p class="section-desc">判断一个人或团队的 AI 阶段，不要问“你有没有研究 AI”，而是看他们有没有真实做过以下三类事情。</p>
+        </div>
+        <span class="tag">证据优先</span>
+      </div>
+
+      <div class="cards-3">
+        <div class="diagnosis-card">
+          <h3>有没有可运行作品</h3>
+          <p>不是文章、截图、概念图，而是能跑的 Demo 或内部工具。哪怕粗糙，也比空谈强。</p>
+        </div>
+        <div class="diagnosis-card">
+          <h3>有没有踩坑记录</h3>
+          <p>真正实操过的人会讲上下文丢失、工具调用失败、幻觉、评估困难、成本失控。</p>
+        </div>
+        <div class="diagnosis-card">
+          <h3>有没有迭代方法</h3>
+          <p>不是“换个大模型试试”，而是能定位问题出在数据、提示词、工具、流程还是评估。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>五个维度评分</h2>
+          <p class="section-desc">可以用这五个维度给产品、研发、运营、团队整体打分。每项 0 - 5 分，低于 3 分说明还没进入真正落地阶段。</p>
+        </div>
+        <span class="tag">0 - 25 分</span>
+      </div>
+
+      <div class="score-grid">
+        <div class="score-item">
+          <strong>认知层</strong>
+          <span>是否分得清 AI Coding、Agent、RAG、工作流、自动化之间的差别。</span>
+        </div>
+        <div class="score-item">
+          <strong>实操层</strong>
+          <span>是否亲手做过可运行的 AI 工具或 Agent，而不是只看教程。</span>
+        </div>
+        <div class="score-item">
+          <strong>业务层</strong>
+          <span>是否能把业务流程拆成 AI 可执行、可审核、可度量的任务。</span>
+        </div>
+        <div class="score-item">
+          <strong>工程层</strong>
+          <span>是否具备上下文、工具、记忆、权限、日志、监控、兜底能力。</span>
+        </div>
+        <div class="score-item">
+          <strong>迭代层</strong>
+          <span>是否能基于失败样本、评估结果和真实反馈持续优化效果。</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="warning">
+        <h3>最危险的团队状态</h3>
+        <p>产品在讲“我们要做智能体”，但没有拆清楚业务闭环；研发在讲“我们已经用 AI 写代码”，但没有 Agent 工程经验；管理层听到两边都在讲 AI，就误以为组织已经准备好了。这个状态最容易投入资源，但产出一堆不能进入真实业务的 Demo。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>下一步怎么做</h2>
+          <p class="section-desc">不要先搞大规划。先用一个真实业务场景，把团队能力拉到台面上。</p>
+        </div>
+        <span class="tag">建议路径</span>
+      </div>
+
+      <div class="next-step">
+        <div class="big-number">
+          <span>FIRST TEST</span>
+          <strong>1</strong>
+          <p>用一个小场景验证团队是否具备从需求到 Agent 执行闭环的能力。</p>
+        </div>
+        <ul class="step-list">
+          <li><b>选一个真实高频任务</b><span>例如内容改写、客户线索识别、税务风险初筛、客服意图判断、工单自动分派。</span></li>
+          <li><b>要求产品先拆任务闭环</b><span>输入是什么、判断标准是什么、输出给谁、失败怎么处理、谁来审核。</span></li>
+          <li><b>要求研发做最小 Agent 原型</b><span>必须包含工具调用、流程编排、日志、失败样本、人工兜底。</span></li>
+          <li><b>用真实样本跑一轮</b><span>不要只演示理想案例。必须拿脏数据、异常数据、边界案例测试。</span></li>
+          <li><b>复盘能力短板</b><span>看问题出在业务拆解、提示词、数据、工具、模型、流程还是评估体系。</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

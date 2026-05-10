@@ -1,0 +1,1644 @@
+<html lang="zh-CN"><head><script>(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjU1ODA5YzI0OTlhNDMxNDcyMjY2ZDljOTY0ZWRiZjAyZTJhMjYwNjgiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwOTg3OTExOTM2MDIxMTI3NzYyOCIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2FkM2I4NGM5OGNmZGM5NDNfb3BlbnNwZWMtc2RkLXR1dG9yaWFsLTIwOCJ9LCJleHAiOjE3NzYzMzU2MDMsImlhdCI6MTc3NjMzMjAwMywiYWxnIjoiUlMyNTYifQ.sB0HMAVbbWrKu3vVk0LeYwyc1GMYqeddb9MDAYQTKpqP5Wn00tT5-nrXoBNhYB7kXqrQINsn7OIY4UHSDh0l-38y1gL2FXiROWYTdV1Cs00N_MQEGu5_HOdMCUJjeB1XeJ3SE37T3zqMbpnsdWq8eJEI1TWWjzFBgn8viVDKsbzki4P7HKx29hdIupYLi9DNk9OKdQmZConUrzE4OHrWX53RZYwnsa2zy9WlKWirlHc-Iawt3axYGEY2ChtKqLa55i-zUGJ79HhU0Ic-KzfIYunXFNwLpnK7PaIWsV3EgiY0KjLgUA-KaiqRXaUlDcFnlEvOC9-85aBq6Ta-u-kDbg","c_ad3b84c98cfdc943_openspec-sdd-tutorial-208")</script><script>(function(){'use strict';var h=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function l(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var n=l(this);
+function p(a,b){if(b)a:{var d=n;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&h(d,a,{configurable:!0,writable:!0,value:b})}}function r(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function t(a){return r(a())}
+p("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});p("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function u(a,b){const d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);const c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var v=(()=>{let a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){const b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let x=null;function y(a={}){return x?x:a.l?x=a.l:x=w(window.getComputedStyle(document.documentElement))}function z(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function A(a,b={}){var d;if(!(d=b.width)){d=z(a,"border-left-width");var c=z(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=z(a,"border-top-width"),c=z(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function B(a){return new Promise((b,d)=>{const c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function C(a){return t(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function D(a,b,d){return t(function*(){const c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return C(c)})}
+var E=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||E(a,b)};function F(a,b){return y(b).map(d=>{const c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function G(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=v();try{b.className=`${b.className} ${f}`}catch(k){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=F(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function H(a){return a.search(/^(data:)/)!==-1}function I(a,b,d){return t(function*(){const c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);const e=yield c.blob();return new Promise((f,g)=>{const k=new FileReader;k.onerror=g;k.onloadend=()=>{try{f(d({o:c,result:k.result}))}catch(m){g(m)}};k.readAsDataURL(e)})})}const J={};function K(a,b,d){let c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function L(a,b,d){return t(function*(){const c=K(a,b,d.C);if(J[c]!=null)return J[c];d.u&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());let e;try{const f=yield I(a,d.i,({o:g,result:k})=>{b||(b=g.headers.get("Content-Type")||"");return k.split(/,/)[1]});e=`data:${b};base64,${f}`}catch(f){e=d.B||""}return J[c]=e})};const M={P:"application/font-woff",R:"application/font-woff",N:"application/font-truetype",v:"application/vnd.ms-fontobject",H:"image/png",F:"image/jpeg",D:"image/jpeg",A:"image/gif",M:"image/tiff",L:"image/svg+xml",O:"image/webp"};function N(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function O(a){return t(function*(){const b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):B(b)})}function aa(a,b){return t(function*(){if(a.currentSrc){var d=document.createElement("canvas");const c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return B(d)}d=a.poster;d=yield L(d,M[N(d).toLowerCase()]||"",b);return B(d)})}
+function ba(a,b){return t(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield P(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ca(a,b){return t(function*(){return E(a,HTMLCanvasElement)?O(a):E(a,HTMLVideoElement)?aa(a,b):E(a,HTMLIFrameElement)?ba(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function da(a,b,d){return t(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;let c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(E(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||E(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>P(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function ea(a,b,d){const c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):y(d).forEach(f=>{let g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);E(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function fa(a,b){E(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function ha(a,b){return t(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){const g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield P(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function P(a,b,d){return t(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ca(c,b)).then(c=>da(a,c,b)).then(c=>{E(c,Element)&&(ea(a,c,b),G(a,c,":before",b),G(a,c,":after",b),E(a,HTMLTextAreaElement)&&(c.textContent=a.value),E(a,HTMLInputElement)&&c.setAttribute("value",a.value),fa(a,c));return c}).then(c=>ha(c,b)):null})};const Q=/url\((['"]?)([^'"]+?)\1\)/g,ia=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,ja=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function ka(a){const b=[];a.replace(Q,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!H(d))}
+function la(a,b,d,c){return t(function*(){try{const e=d?(new URL(b,d||void 0)).toString():b;let f;f=yield L(e,M[N(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function ma(a,{I:b}){return b?a.replace(ja,d=>{for(;;){const [c,,e]=ia.exec(d)||[],f=c,g=e;if(!g)return"";if(g===b)return`src: ${f};`}}):a}
+function R(a,b,d){return t(function*(){if(a.search(Q)===-1)return a;const c=ma(a,d);return ka(c).reduce((e,f)=>e.then(g=>la(g,f,b,d)),Promise.resolve(c))})};function S(a,b,d){return t(function*(){var c;const e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield R(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function na(a,b){return t(function*(){(yield S("background",a,b))||(yield S("background-image",a,b));(yield S("mask",a,b))||(yield S("-webkit-mask",a,b))||(yield S("mask-image",a,b))||(yield S("-webkit-mask-image",a,b))})}
+function oa(a,b){return t(function*(){const d=E(a,HTMLImageElement);if(d&&!H(a.src)||E(a,SVGImageElement)&&!H(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield L(c,M[N(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.m?(...k)=>{try{f(b.m(...k))}catch(m){g(m)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function pa(a,b){return t(function*(){const d=w(a.childNodes).map(c=>T(c,b));yield Promise.all(d).then(()=>a)})}function T(a,b){return t(function*(){E(a,Element)&&(yield na(a,b),yield oa(a,b),yield pa(a,b))})};const U={};function V(a){return t(function*(){var b=U[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return U[a]=b})}function W(a,b){return t(function*(){let d=a.cssText;const c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>t(function*(){let g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return I(g,b.i,({result:k})=>{d=d.replace(f,`url(${k})`);return[f,k]})}));return Promise.all(e).then(()=>d)})}
+function X(a){if(a==null)return[];const b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function qa(a,b){return t(function*(){const d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let k=g+1;f=V(f.href).then(m=>W(m,b)).then(m=>X(m).forEach(q=>{try{e.insertRule(q,q.startsWith("@import")?k+=1:e.cssRules.length)}catch(Da){}})).catch(()=>{});c.push(f)}})}catch(f){const g=a.find(k=>k.href==null)||document.styleSheets[0];e.href!=null&&c.push(V(e.href).then(k=>W(k,b)).then(k=>X(k).forEach(m=>{g.insertRule(m,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function ra(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(Q)!==-1)}function sa(a,b){return t(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=w(a.ownerDocument.styleSheets);d=yield qa(d,b);return ra(d)})}
+function ta(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}const d=new Set;b(a);return d}function ua(a,b){return t(function*(){const d=yield sa(a,b),c=ta(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>R(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function va(a,b){return t(function*(){const d=b.j!=null?b.j:b.K?null:yield ua(a,b);if(d){const c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function wa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b),e=yield P(a,b,!0);yield va(e,b);yield T(e,b);u(e,b);return yield D(e,d,c)})}
+function xa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b);var e=yield wa(a,b);e=yield B(e);const f=document.createElement("canvas"),g=f.getContext("2d"),k=b.G||window.devicePixelRatio||1,m=b.h||d,q=b.g||c;f.width=m*k;f.height=q*k;!b.J&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=
+16384));f.style.width=`${m}`;f.style.height=`${q}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function ya(a,b={}){return t(function*(){return(yield xa(a,b)).toDataURL()})};const za=["cloudlian.cn","corp.google.com","proxy.googlers.com"];function Y(){return document.body.querySelectorAll('[class*="animate"]').length>0}function Z(a){return t(function*(){try{return yield ya(a,{h:a.offsetWidth,g:a.offsetHeight})}catch(d){var b=a.offsetHeight;const c=document.createElement("canvas");c.width=a.offsetWidth;c.height=b;return c.toDataURL("image/png")}})}
+function Aa(){return t(function*(){const a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ba(a){return t(function*(){let b=document.body;if(Y()){var d=yield Aa();b=d;document.body.appendChild(d)}d=yield Z(b);Y()&&document.body.removeChild(b);window.parent.postMessage({type:"SEND_SCREENSHOT",image:d,topOffset:document.documentElement.scrollTop},a.origin)})}function Ca(a){return t(function*(){const b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}
+window.addEventListener("message",a=>t(function*(){if(za.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ba(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ca(a)))}}));
+})();</script><script>(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script>
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://cloudlian.cn&quot;,&quot;proxiedDomains&quot;:[]}">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,f){if(b==Array.prototype||b==Object.prototype)return b;b[d]=f.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var f=b[d];if(f&&f.Math==Math)return f}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var f=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in f))break a;f=f[k]}b=b[b.length-1];h=f[b];d=d(h);d!=h&&d!=null&&u(f,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function f(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,f).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function f(){}f.prototype=d.prototype;b.i=d.prototype;b.prototype=new f;b.prototype.constructor=b;b.g=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,f="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);const e={type:"send",data:new Uint8Array(a)};let g;(g=r)==null||g.postMessage(e,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let e;(e=c.onmessage)==null||e.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var e=new Event("open"),g;(g=c.onopen)==null||g.call(c,e);c.dispatchEvent(e);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(e=c.onclose)==null||e.call(c,g);c.dispatchEvent(g);break;case "error":l=3;e=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,e);c.dispatchEvent(e)}}}function p(a){return z(function*(){const e=new MessageChannel;t=e.port1;const g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},f,[e.port2,g.port2])}())}const c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.h="";let l=0,t=null,r=null,q=[];const F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{let a=0;q.forEach(e=>{a+=typeof e==="string"?e.length:e.byteLength});return a},enumerable:!0,configurable:!0});const I=function(){let a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,e=>{const g=Math.random()*
+16|0;return(e==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(e=>{k(e)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,e="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:e,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);const C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");const E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(f,h){try{const k=(new URL(f)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(f,h,b.parentOrigin)}catch(k){}throw new DOMException(`WebSocket connection to '${f}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||
+[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script>((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-2.5-flash-image-preview","imageTransformModelName":"gemini-3-pro-image-preview-11-2025","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"]})</script><script>(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script>(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenSpec 规范驱动开发 (SDAIC) 全体系实战白皮书</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js" crossorigin="anonymous"></script>
+    <link href="https://gs.jurieo.com/gemini/fonts-googleapis/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        pre::-webkit-scrollbar { height: 8px; }
+        pre::-webkit-scrollbar-track { background: #1e293b; border-radius: 4px; }
+        pre::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+        }
+        .tab-active {
+            border-bottom-width: 4px;
+            border-color: #D97706;
+            color: #D97706;
+            font-weight: 700;
+        }
+        .step-active {
+            background-color: #FEF3C7;
+            border-color: #D97706;
+            transform: scale(1.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .step-card {
+            transition: all 0.3s ease;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        /* 新增：隐藏横向滚动条的样式 */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .fade-in { animation: fadeIn 0.4s ease-in forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-0{bottom:0px}.bottom-8{bottom:2rem}.left-0{left:0px}.right-0{right:0px}.right-2{right:0.5rem}.right-3{right:0.75rem}.right-8{right:2rem}.top-0{top:0px}.top-2{top:0.5rem}.top-3{top:0.75rem}.z-10{z-index:10}.z-20{z-index:20}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.-mt-12{margin-top:-3rem}.mb-1{margin-bottom:0.25rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mr-1{margin-right:0.25rem}.mr-2{margin-right:0.5rem}.mr-3{margin-right:0.75rem}.mt-16{margin-top:4rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-4{height:1rem}.h-5{height:1.25rem}.min-h-\[350px\]{min-height:350px}.w-1{width:0.25rem}.w-1\/3{width:33.333333%}.w-1\/4{width:25%}.w-4{width:1rem}.w-5{width:1.25rem}.w-full{width:100%}.min-w-full{min-width:100%}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-7xl{max-width:80rem}.cursor-pointer{cursor:pointer}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-4 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1rem * var(--tw-space-x-reverse));margin-left:calc(1rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-16 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(4rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(4rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.divide-slate-200 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-x-hidden{overflow-x:hidden}.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-r-xl{border-top-right-radius:0.75rem;border-bottom-right-radius:0.75rem}.rounded-bl-lg{border-bottom-left-radius:0.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-4{border-bottom-width:4px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-t-4{border-top-width:4px}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-indigo-400\/30{border-color:rgb(129 140 248 / 0.3)}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.border-rose-100{--tw-border-opacity:1;border-color:rgb(255 228 230 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-t-amber-500{--tw-border-opacity:1;border-top-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-200{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-200{--tw-bg-opacity:1;background-color:rgb(191 219 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-500{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.bg-indigo-500\/20{background-color:rgb(99 102 241 / 0.2)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-200{--tw-bg-opacity:1;background-color:rgb(254 205 211 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-\[radial-gradient\(circle_at_top_right\2c _var\(--tw-gradient-stops\)\)\]{background-image:radial-gradient(circle at top right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-cyan-400{--tw-gradient-from:#22d3ee var(--tw-gradient-from-position);--tw-gradient-to:rgb(34 211 238 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-400{--tw-gradient-from:#818cf8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(129 140 248 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-slate-900{--tw-gradient-to:rgb(15 23 42 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0f172a var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-indigo-400{--tw-gradient-to:#818cf8 var(--tw-gradient-to-position)}.to-slate-800{--tw-gradient-to:#1e293b var(--tw-gradient-to-position)}.to-slate-900{--tw-gradient-to:#0f172a var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2{padding-bottom:0.5rem}.pb-24{padding-bottom:6rem}.pl-4{padding-left:1rem}.pt-20{padding-top:5rem}.pl-5{padding-left:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-green-300{--tw-text-opacity:1;color:rgb(134 239 172 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-orange-400{--tw-text-opacity:1;color:rgb(251 146 60 / var(--tw-text-opacity, 1))}.text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254 / var(--tw-text-opacity, 1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206 / var(--tw-text-opacity, 1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-teal-400{--tw-text-opacity:1;color:rgb(45 212 191 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-20{opacity:0.2}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.ring-4{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-indigo-300\/50{--tw-ring-color:rgb(165 180 252 / 0.5)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-amber-300:hover{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-amber-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(245 158 11 / var(--tw-ring-opacity, 1))}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width: 768px){.md\:w-1\/2{width:50%}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.md\:space-x-8 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(2rem * var(--tw-space-x-reverse));margin-left:calc(2rem * calc(1 - var(--tw-space-x-reverse)))}.md\:p-8{padding:2rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-6xl{font-size:3.75rem;line-height:1}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}</style></head>
+<body class="text-slate-800 antialiased overflow-x-hidden relative">
+
+    <header class="bg-slate-900 text-white pt-20 pb-24 px-6 border-b-4 border-indigo-500 relative">
+        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-indigo-400 via-slate-900 to-slate-900"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="inline-flex items-center bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-sm font-semibold px-4 py-1.5 rounded-full mb-6 shadow-sm">
+                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 14a6 6 0 110-12 6 6 0 010 12zm0-9a1 1 0 00-1 1v3a1 1 0 002 0V8a1 1 0 00-1-1z"></path></svg>
+                高阶产品研发流程与环境配置指南
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight tracking-tight">
+                OpenSpec 企业级落地：<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400">从全景架构到落地模板</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-400 max-w-3xl leading-relaxed">
+                拿来即用的团队级白皮书。深入了解三大领域 (Three Spaces) 数据流转、LLM-as-a-judge 防腐裁判机制，并直接复用高频实战 Prompt 模板。
+            </p>
+            
+            <!-- 修改：移除 hidden 和 select，使用统一的横向滑动导航 -->
+            <nav class="flex space-x-2 md:space-x-8 mt-8 overflow-x-auto no-scrollbar pb-2">
+                <button onclick="app.switchTab('dashboard')" id="tab-dashboard" class="tab-btn whitespace-nowrap hover:text-white inline-flex items-center px-4 py-2 border-b-4 text-sm font-medium transition-colors text-indigo-300 border-transparent">1. 核心理念与数据</button>
+                <button onclick="app.switchTab('workflow')" id="tab-workflow" class="tab-btn whitespace-nowrap hover:text-white inline-flex items-center px-4 py-2 border-b-4 text-sm font-medium transition-colors text-indigo-300 border-transparent">2. 架构图与双循环工作流</button>
+                <button onclick="app.switchTab('scenarios')" id="tab-scenarios" class="tab-btn whitespace-nowrap hover:text-white inline-flex items-center px-4 py-2 border-b-4 text-sm font-medium transition-colors tab-active text-white border-amber-500">3. 全场景实战</button>
+                <button onclick="app.switchTab('commands')" id="tab-commands" class="tab-btn whitespace-nowrap text-indigo-300 hover:text-white inline-flex items-center px-4 py-2 border-b-4 border-transparent text-sm font-medium transition-colors">4. 指令与 AGENTS 契约</button>
+                <button onclick="app.switchTab('library')" id="tab-library" class="tab-btn whitespace-nowrap text-indigo-300 hover:text-white inline-flex items-center px-4 py-2 border-b-4 border-transparent text-sm font-medium transition-colors"><span class="mr-1">💡</span> 5. Prompt模板与避坑</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12 -mt-12 relative z-20 space-y-16">
+
+        <!-- TAB 1: Dashboard -->
+        <section id="sec-dashboard" class="tab-content block fade-in hidden">
+            <div class="mb-10 text-center max-w-4xl mx-auto mt-16">
+                <div class="inline-flex items-center bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-4">
+                    Agentic AI Coding 时代的核心护城河
+                </div>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 leading-tight">
+                    规范驱动开发 (SDAIC)：<br><span class="text-amber-600">重塑人机协同工程学</span>
+                </h1>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    在极易产生“幻觉”的大模型时代，传统的对话式编程正导致海量的代码返工。OpenSpec 引入了 <strong class="text-amber-700">“文档即唯一事实真相 (Single Source of Truth)”</strong> 的理念，通过 <strong class="text-amber-700">“闭环语义对齐 (Closed-loop Semantic Alignment)”</strong> 技术，强制 AI 先输出规范，再写代码，最后反向比对，实现 100% 的知行合一。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="glass-panel rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2"><span>📉</span> 缺陷与需求偏离率对比</h3>
+                    <p class="text-sm text-slate-500 mb-4">SDAIC 模式通过双循环校验，显著锁死了 AI 逻辑跑偏的可能。</p>
+                    <div class="chart-container"><canvas id="defectChart" width="706" height="600" style="display: block; box-sizing: border-box; height: 300px; width: 353px;"></canvas></div>
+                </div>
+                <div class="glass-panel rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2"><span>⏱️</span> 研发团队时间精力重构</h3>
+                    <p class="text-sm text-slate-500 mb-4">人类的职责从“敲击键盘”转移到了“控制上下文与把关架构”。</p>
+                    <div class="chart-container"><canvas id="timeChart" width="706" height="600" style="display: block; box-sizing: border-box; height: 300px; width: 353px;"></canvas></div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-8 text-white shadow-xl">
+                <h3 class="text-2xl font-bold mb-4">🤖 核心三角协作模型</h3>
+                <div class="grid md:grid-cols-3 gap-6 mt-6">
+                    <div class="bg-white/10 p-5 rounded-xl backdrop-blur">
+                        <div class="text-amber-400 font-bold text-lg mb-2">1. 协议层 (OpenSpec)</div>
+                        <p class="text-sm text-slate-300">系统的“宪法”。负责将人类意图转化为 AI 可读的 Proposal、Specs 和 Tasks 契约文档。</p>
+                    </div>
+                    <div class="bg-white/10 p-5 rounded-xl backdrop-blur">
+                        <div class="text-amber-400 font-bold text-lg mb-2">2. 入口层 (OpenCode)</div>
+                        <p class="text-sm text-slate-300">开发者与 AI 互动的统一 IDE 终端入口，负责拦截危险变更并触发规范约束。</p>
+                    </div>
+                    <div class="bg-white/10 p-5 rounded-xl backdrop-blur">
+                        <div class="text-amber-400 font-bold text-lg mb-2">3. 执行层 (多 Agent)</div>
+                        <p class="text-sm text-slate-300">并发执行的虚拟团队。如架构师 <code>@oracle</code>、后端 <code>@backend-engineer</code> 与测试 <code>@qa</code>。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: Workflow -->
+        <section id="sec-workflow" class="tab-content fade-in hidden">
+            <div class="mb-10 mt-16">
+                <h1 class="text-3xl font-extrabold text-slate-900 mb-4">SDAIC 三大领域与数据流转</h1>
+                <p class="text-lg text-slate-600 leading-relaxed max-w-4xl">
+                    OpenSpec 的流转贯穿三大领域：<strong class="text-indigo-600">需求域 (Intent Space)</strong> 确保做正确的事；<strong class="text-emerald-600">实现域 (Implementation Space)</strong> 依靠 TDD 内循环确保把事做对；<strong class="text-rose-600">验证域 (Verification Space)</strong> 依靠 LLM 裁判进行外循环语义防腐。
+                </p>
+            </div>
+
+            <!-- Architecture Diagram (Mermaid) -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mb-12 overflow-x-auto">
+                <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">数据与资产演进流图 (Data &amp; Artifact Flow)</h3>
+                <div class="mermaid text-center" id="mermaid-flow" data-processed="true"><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="-8 -8 1945.734375 472.09375" style="max-width: 1945.734375px;" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid-1776332034125"><style>#mermaid-1776332034125{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#1e293b;}#mermaid-1776332034125 .error-icon{fill:#fff;}#mermaid-1776332034125 .error-text{fill:#000000;stroke:#000000;}#mermaid-1776332034125 .edge-thickness-normal{stroke-width:2px;}#mermaid-1776332034125 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1776332034125 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1776332034125 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1776332034125 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1776332034125 .marker{fill:#64748b;stroke:#64748b;}#mermaid-1776332034125 .marker.cross{stroke:#64748b;}#mermaid-1776332034125 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-1776332034125 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#1e293b;}#mermaid-1776332034125 .cluster-label text{fill:#000000;}#mermaid-1776332034125 .cluster-label span,#mermaid-1776332034125 p{color:#000000;}#mermaid-1776332034125 .label text,#mermaid-1776332034125 span,#mermaid-1776332034125 p{fill:#1e293b;color:#1e293b;}#mermaid-1776332034125 .node rect,#mermaid-1776332034125 .node circle,#mermaid-1776332034125 .node ellipse,#mermaid-1776332034125 .node polygon,#mermaid-1776332034125 .node path{fill:#f1f5f9;stroke:#cbd5e1;stroke-width:1px;}#mermaid-1776332034125 .flowchart-label text{text-anchor:middle;}#mermaid-1776332034125 .node .label{text-align:center;}#mermaid-1776332034125 .node.clickable{cursor:pointer;}#mermaid-1776332034125 .arrowheadPath{fill:#0b0b0b;}#mermaid-1776332034125 .edgePath .path{stroke:#64748b;stroke-width:2.0px;}#mermaid-1776332034125 .flowchart-link{stroke:#64748b;fill:none;}#mermaid-1776332034125 .edgeLabel{background-color:#f8fafc;text-align:center;}#mermaid-1776332034125 .edgeLabel rect{opacity:0.5;background-color:#f8fafc;fill:#f8fafc;}#mermaid-1776332034125 .labelBkg{background-color:rgba(248, 250, 252, 0.5);}#mermaid-1776332034125 .cluster rect{fill:#fff;stroke:hsl(0, 0%, 90%);stroke-width:1px;}#mermaid-1776332034125 .cluster text{fill:#000000;}#mermaid-1776332034125 .cluster span,#mermaid-1776332034125 p{color:#000000;}#mermaid-1776332034125 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:#fff;border:1px solid hsl(0, 0%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-1776332034125 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#1e293b;}#mermaid-1776332034125 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="6" viewBox="0 0 10 10" class="marker flowchart" id="mermaid-1776332034125_flowchart-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart" id="mermaid-1776332034125_flowchart-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart" id="mermaid-1776332034125_flowchart-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart" id="mermaid-1776332034125_flowchart-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart" id="mermaid-1776332034125_flowchart-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart" id="mermaid-1776332034125_flowchart-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"><g id="验证域" class="cluster default flowchart-label"><rect height="284.34375" width="756.0859375" y="171.75" x="0" ry="0" rx="0" style="fill:#ffe4e6;stroke:#f43f5e;stroke-width:2px;rx:10px;"></rect><g transform="translate(286.93359375, 171.75)" class="cluster-label"><foreignObject height="24" width="182.21875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">验证域 Verification Space</span></div></foreignObject></g></g><g id="实现域" class="cluster default flowchart-label"><rect height="429.34375" width="632" y="25.5" x="1297.734375" ry="0" rx="0" style="fill:#dcfce7;stroke:#10b981;stroke-width:2px;rx:10px;"></rect><g transform="translate(1507.16796875, 25.5)" class="cluster-label"><foreignObject height="24" width="213.1328125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">实现域 Implementation Space</span></div></foreignObject></g></g><g id="需求域" class="cluster default flowchart-label"><rect height="151.75" width="601.4921875" y="0" x="509.8515625" ry="0" rx="0" style="fill:#e0e7ff;stroke:#3b82f6;stroke-width:2px;rx:10px;"></rect><g transform="translate(739.26953125, 0)" class="cluster-label"><foreignObject height="24" width="142.65625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">需求域 Intent Space</span></div></foreignObject></g></g></g><g class="edgePaths"><path marker-end="url(#mermaid-1776332034125_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-A LE-B" id="L-A-B-0" d="M696.469,54.5L706.405,54.5C716.341,54.5,736.214,54.5,761.682,54.5C787.151,54.5,818.216,54.5,848.408,56.764C878.6,59.028,907.92,63.555,922.579,65.819L937.239,68.083"></path><path marker-end="url(#mermaid-1776332034125_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-C LE-D" id="L-C-D-0" d="M1393.638,99.5L1406.079,122.32C1418.519,145.141,1443.4,190.781,1466.642,235.422C1489.883,280.063,1511.485,323.703,1522.286,345.523L1533.086,367.344"></path><path marker-end="url(#mermaid-1776332034125_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-C LE-E" id="L-C-E-0" d="M1443.281,65.333L1447.448,64.319C1451.615,63.306,1459.948,61.278,1476.916,60.264C1493.884,59.25,1519.487,59.25,1555.314,59.25C1591.142,59.25,1637.194,59.25,1681.917,80.459C1726.639,101.669,1770.033,144.087,1791.729,165.297L1813.426,186.506"></path><path marker-end="url(#mermaid-1776332034125_flowchart-pointEnd)" marker-start="url(#mermaid-1776332034125_flowchart-pointStart)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-D LE-E" id="L-D-E-0" d="M1602.198,391.594L1615.706,391.594C1629.214,391.594,1656.23,391.594,1692.07,365.204C1727.91,338.815,1772.574,286.036,1794.906,259.646L1817.239,233.257"></path><path marker-end="url(#mermaid-1776332034125_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-F LE-G" id="L-F-G-0" d="M168.478,335.383L181.899,329.431C195.321,323.479,222.164,311.576,238.953,305.69C255.741,299.804,262.475,299.936,265.842,300.002L269.209,300.068"></path><path marker-end="url(#mermaid-1776332034125_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-G LE-H" id="L-G-H-0" d="M438.291,278.112L446.051,275.586C453.811,273.061,469.331,268.011,481.258,265.486C493.185,262.961,501.518,262.961,508.968,262.961C516.418,262.961,522.985,262.961,526.268,262.961L529.552,262.961"></path><path marker-end="url(#mermaid-1776332034125_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-B LE-C" id="L-B-C-0" d="M1086.344,80L1090.51,80C1094.677,80,1103.01,80,1122.71,80C1142.409,80,1173.474,80,1204.539,80C1235.604,80,1266.669,80,1285.485,80C1304.301,80,1310.868,80,1314.151,80L1317.434,80"></path><path marker-end="url(#mermaid-1776332034125_flowchart-pointEnd)" style="fill:none;stroke-width:2px;stroke-dasharray:3;" class="edge-thickness-normal edge-pattern-dotted flowchart-link LS-D LE-F" id="L-D-F-0" d="M1503.485,411.094L1497.618,413.844C1491.751,416.594,1480.016,422.094,1459.936,424.844C1439.857,427.594,1411.432,427.594,1383.008,427.594C1354.583,427.594,1326.159,427.594,1296.414,427.594C1266.669,427.594,1235.604,427.594,1204.539,427.594C1173.474,427.594,1142.409,427.594,1110.721,427.594C1079.033,427.594,1046.721,427.594,1003.044,427.594C959.367,427.594,904.324,427.594,861.27,427.594C818.216,427.594,787.151,427.594,751.099,427.594C715.047,427.594,674.008,427.594,632.969,427.594C591.93,427.594,550.891,427.594,526.204,427.594C501.518,427.594,493.185,427.594,469.365,427.594C445.544,427.594,406.237,427.594,366.93,427.594C327.622,427.594,288.315,427.594,254.239,419.171C220.162,410.748,191.316,393.902,176.894,385.479L162.471,377.056"></path><path marker-end="url(#mermaid-1776332034125_flowchart-pointEnd)" style="fill:none;stroke-width:2px;stroke-dasharray:3;" class="edge-thickness-normal edge-pattern-dotted flowchart-link LS-B LE-G" id="L-B-G-0" d="M950.648,99.5L933.753,104.667C916.859,109.833,883.07,120.167,850.643,159.855C818.216,199.544,787.151,268.589,751.099,303.111C715.047,337.633,674.008,337.633,632.969,337.633C591.93,337.633,550.891,337.633,526.204,337.633C501.518,337.633,493.185,337.633,482.006,335.426C470.827,333.219,456.803,328.805,449.791,326.598L442.779,324.392"></path><path marker-end="url(#mermaid-1776332034125_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-H LE-实现域" id="L-H-实现域-0" d="M658.328,282.461L674.621,294.99C690.914,307.518,723.5,332.576,755.325,345.104C787.151,357.633,818.216,357.633,861.27,357.633C904.324,357.633,959.367,357.633,1003.044,357.633C1046.721,357.633,1079.033,357.633,1110.721,357.633C1142.409,357.633,1173.474,357.633,1203.656,357.633C1233.837,357.633,1263.136,357.633,1277.785,357.633L1292.434,357.633"></path><path marker-end="url(#mermaid-1776332034125_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-H LE-需求域" id="L-H-需求域-0" d="M731.086,262.961L735.253,262.961C739.419,262.961,747.753,262.961,761.987,245.194C776.222,227.428,796.357,191.894,806.425,174.128L816.493,156.361"></path></g><g class="edgeLabels"><g transform="translate(849.28125, 54.5)" class="edgeLabel"><g transform="translate(-30.9453125, -12)" class="label"><foreignObject height="24" width="61.890625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">AI结构化</span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(1683.24609375, 391.59375)" class="edgeLabel"><g transform="translate(-61.34765625, -12)" class="label"><foreignObject height="24" width="122.6953125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">内循环: 测试自愈</span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(1204.5390625, 80)" class="edgeLabel"><g transform="translate(-38.9453125, -12)" class="label"><foreignObject height="24" width="77.890625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">AI降维拆解</span></div></foreignObject></g></g><g transform="translate(849.28125, 427.59375)" class="edgeLabel"><g transform="translate(-61.2109375, -12)" class="label"><foreignObject height="24" width="122.421875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">AST逆向工程提取</span></div></foreignObject></g></g><g transform="translate(632.96875, 337.6328125)" class="edgeLabel"><g transform="translate(-48, -12)" class="label"><foreignObject height="24" width="96"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">基准输入预期</span></div></foreignObject></g></g><g transform="translate(965.25087, 357.63281)" class="edgeLabel"><g transform="translate(-68.1953125, -12)" class="label"><foreignObject height="24" width="136.390625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">驱动打回/修补逻辑</span></div></foreignObject></g></g><g transform="translate(781.43327, 218.23072)" class="edgeLabel"><g transform="translate(-68.1953125, -12)" class="label"><foreignObject height="24" width="136.390625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">驱动妥协/更新需求</span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(124.50390625, 354.8828125)" id="flowchart-F-8" class="node default default flowchart-label"><rect height="39" width="199.0078125" y="-19.5" x="-99.50390625" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-92.00390625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="184.0078125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">现状事实文档 Actual Docs</span></div></foreignObject></g></g><g transform="translate(366.9296875, 299.671875)" id="flowchart-G-9" class="node default default flowchart-label"><polygon style="" transform="translate(-92.921875,92.921875)" class="label-container" points="92.921875,0 185.84375,-92.921875 92.921875,-185.84375 0,-92.921875"></polygon><g transform="translate(-65.921875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="131.84375"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">语义 Diff 裁判引擎</span></div></foreignObject></g></g><g transform="translate(632.96875, 262.9609375)" id="flowchart-H-10" class="node default default flowchart-label"><rect height="39" width="196.234375" y="-19.5" x="-98.1171875" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-90.6171875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="181.234375"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">差异告警报告 Gap Report</span></div></foreignObject></g></g><g transform="translate(1545.08984375, 391.59375)" id="flowchart-D-3" class="node default default flowchart-label"><rect height="39" width="103.6171875" y="-19.5" x="-51.80859375" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-44.30859375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="88.6171875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">源代码 Code</span></div></foreignObject></g></g><g transform="translate(1383.0078125, 80)" id="flowchart-C-2" class="node default default flowchart-label"><rect height="39" width="120.546875" y="-19.5" x="-60.2734375" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-52.7734375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="105.546875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">执行计划 Tasks</span></div></foreignObject></g></g><g transform="translate(1837.1640625, 209.7109375)" id="flowchart-E-5" class="node default default flowchart-label"><rect height="39" width="135.140625" y="-19.5" x="-67.5703125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-60.0703125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="120.140625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">自动化测试 Tests</span></div></foreignObject></g></g><g transform="translate(1014.41015625, 80)" id="flowchart-B-1" class="node default default flowchart-label"><rect height="39" width="143.8671875" y="-19.5" x="-71.93359375" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-64.43359375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="128.8671875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">产品设计文档 PRD</span></div></foreignObject></g></g><g transform="translate(632.96875, 54.5)" id="flowchart-A-0" class="node default default flowchart-label"><rect height="39" width="127" y="-19.5" x="-63.5" ry="5" rx="5" style="" class="basic label-container"></rect><g transform="translate(-56, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="112"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">原始业务提示词</span></div></foreignObject></g></g></g></g></g></svg></div>
+            </div>
+
+            <!-- Stepper -->
+            <h3 class="text-2xl font-bold text-slate-800 mb-6">八步双循环开发实操</h3>
+            <div class="mb-10">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 relative">
+                    <button onclick="app.selectStep(0)" id="step-0" class="step-card step-active bg-white border-2 border-slate-200 rounded-xl p-4 text-center cursor-pointer shadow-sm relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-blue-100 text-blue-700 text-[10px] px-2 py-0.5 rounded-bl-lg font-bold">阶段一</div>
+                        <div class="text-2xl mb-1">🎯</div>
+                        <div class="font-bold text-slate-800 text-sm">需求域：意图对齐</div>
+                    </button>
+                    <button onclick="app.selectStep(1)" id="step-1" class="step-card bg-white border-2 border-slate-200 rounded-xl p-4 text-center cursor-pointer shadow-sm hover:border-amber-300 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-emerald-100 text-emerald-700 text-[10px] px-2 py-0.5 rounded-bl-lg font-bold">内循环</div>
+                        <div class="text-2xl mb-1">🔄</div>
+                        <div class="font-bold text-slate-800 text-sm">实现域：构建自愈</div>
+                    </button>
+                    <button onclick="app.selectStep(2)" id="step-2" class="step-card bg-white border-2 border-slate-200 rounded-xl p-4 text-center cursor-pointer shadow-sm hover:border-amber-300 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-rose-100 text-rose-700 text-[10px] px-2 py-0.5 rounded-bl-lg font-bold">外循环</div>
+                        <div class="text-2xl mb-1">⚖️</div>
+                        <div class="font-bold text-slate-800 text-sm">验证域：语义裁判</div>
+                    </button>
+                    <button onclick="app.selectStep(3)" id="step-3" class="step-card bg-white border-2 border-slate-200 rounded-xl p-4 text-center cursor-pointer shadow-sm hover:border-amber-300 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-slate-100 text-slate-700 text-[10px] px-2 py-0.5 rounded-bl-lg font-bold">阶段四</div>
+                        <div class="text-2xl mb-1">📦</div>
+                        <div class="font-bold text-slate-800 text-sm">交付与沉淀</div>
+                    </button>
+                </div>
+            </div>
+
+            <div id="step-content-container" class="glass-panel rounded-2xl p-8 shadow-lg border-t-4 border-t-amber-500 min-h-[350px] mb-12">
+                    <div class="mb-2"><span class="bg-amber-200 text-amber-900 text-xs font-bold px-2 py-1 rounded">Steps 1~3 | Intent Space (需求域)</span></div>
+                    <h2 class="text-2xl font-bold text-slate-800 mb-3">阶段一：意图对齐与设计降维</h2>
+                    <p class="text-slate-600 mb-6 font-medium">构筑 SDAIC 的“大前提”。在此阶段，所有操作都处于需求域，严禁编写业务代码，只做逻辑澄清。</p>
+                    <ul class="text-sm text-slate-700 list-disc pl-5 mb-6"><li class="mb-3"><strong>1. 注入原始规约：</strong> 输入一句话需求或长篇外部 PRD 文档（作为原始基准）。</li><li class="mb-3"><strong>2. AI 生成结构化 PRD：</strong> 补全边界、场景，输出 <code>proposal.md</code>。✋ 触发<strong class="text-red-600">第一次人工审批门禁 (HITL)</strong>。</li><li class="mb-3"><strong>3. 制定工程执行计划：</strong> AI 架构师将 PRD 翻译为 <code>tasks.md</code>。✋ 触发<strong class="text-red-600">第二次人工审批</strong>，审查技术栈与接口契约。</li></ul>
+                    <div class="bg-slate-900 rounded-xl p-4 font-mono text-sm text-green-400 shadow-inner relative group">
+                        <button onclick="app.copyText(this)" class="absolute right-2 top-2 bg-slate-700 hover:bg-slate-600 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">复制</button>
+                        <pre class="whitespace-pre-wrap">openspec init --tools opencode
+/opsx:propose 阅读 @docs/V2_需求文档.pdf，梳理核心实体并拆解研发 Tasks</pre>
+                    </div>
+                </div>
+
+            <!-- Decision Matrix Diagram (Mermaid) -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 overflow-x-auto">
+                <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">【外循环扩展】第 7 步：语义 Diff 智能路由矩阵 (Scenario Decision Matrix)</h3>
+                <p class="text-sm text-slate-500 mb-4">当 AI (LLM-as-a-judge) 对比 PRD 预期与代码事实文档时，将严格遵循以下路由策略打回或放行：</p>
+                <div class="mermaid text-center" id="mermaid-matrix" data-processed="true"><svg aria-roledescription="stateDiagram" role="graphics-document document" viewBox="0 0 1086.265625 281" style="max-width: 1086.265625px;" class="statediagram" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid-1776332034222"><style>#mermaid-1776332034222{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#1e293b;}#mermaid-1776332034222 .error-icon{fill:#fff;}#mermaid-1776332034222 .error-text{fill:#000000;stroke:#000000;}#mermaid-1776332034222 .edge-thickness-normal{stroke-width:2px;}#mermaid-1776332034222 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1776332034222 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1776332034222 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1776332034222 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1776332034222 .marker{fill:#64748b;stroke:#64748b;}#mermaid-1776332034222 .marker.cross{stroke:#64748b;}#mermaid-1776332034222 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-1776332034222 defs #statediagram-barbEnd{fill:#64748b;stroke:#64748b;}#mermaid-1776332034222 g.stateGroup text{fill:#cbd5e1;stroke:none;font-size:10px;}#mermaid-1776332034222 g.stateGroup text{fill:#1e293b;stroke:none;font-size:10px;}#mermaid-1776332034222 g.stateGroup .state-title{font-weight:bolder;fill:#1e293b;}#mermaid-1776332034222 g.stateGroup rect{fill:#f1f5f9;stroke:#cbd5e1;}#mermaid-1776332034222 g.stateGroup line{stroke:#64748b;stroke-width:1;}#mermaid-1776332034222 .transition{stroke:#64748b;stroke-width:1;fill:none;}#mermaid-1776332034222 .stateGroup .composit{fill:#f4f4f4;border-bottom:1px;}#mermaid-1776332034222 .stateGroup .alt-composit{fill:#e0e0e0;border-bottom:1px;}#mermaid-1776332034222 .state-note{stroke:hsl(52.6829268293, 60%, 73.9215686275%);fill:#fff5ad;}#mermaid-1776332034222 .state-note text{fill:#333;stroke:none;font-size:10px;}#mermaid-1776332034222 .stateLabel .box{stroke:none;stroke-width:0;fill:#f1f5f9;opacity:0.5;}#mermaid-1776332034222 .edgeLabel .label rect{fill:#f1f5f9;opacity:0.5;}#mermaid-1776332034222 .edgeLabel .label text{fill:#1e293b;}#mermaid-1776332034222 .label div .edgeLabel{color:#1e293b;}#mermaid-1776332034222 .stateLabel text{fill:#1e293b;font-size:10px;font-weight:bold;}#mermaid-1776332034222 .node circle.state-start{fill:#64748b;stroke:#64748b;}#mermaid-1776332034222 .node .fork-join{fill:#64748b;stroke:#64748b;}#mermaid-1776332034222 .node circle.state-end{fill:#cbd5e1;stroke:#f4f4f4;stroke-width:1.5;}#mermaid-1776332034222 .end-state-inner{fill:#f4f4f4;stroke-width:1.5;}#mermaid-1776332034222 .node rect{fill:#f1f5f9;stroke:#cbd5e1;stroke-width:1px;}#mermaid-1776332034222 .node polygon{fill:#f1f5f9;stroke:#cbd5e1;stroke-width:1px;}#mermaid-1776332034222 #statediagram-barbEnd{fill:#64748b;}#mermaid-1776332034222 .statediagram-cluster rect{fill:#f1f5f9;stroke:#cbd5e1;stroke-width:1px;}#mermaid-1776332034222 .cluster-label,#mermaid-1776332034222 .nodeLabel{color:#1e293b;}#mermaid-1776332034222 .statediagram-cluster rect.outer{rx:5px;ry:5px;}#mermaid-1776332034222 .statediagram-state .divider{stroke:#cbd5e1;}#mermaid-1776332034222 .statediagram-state .title-state{rx:5px;ry:5px;}#mermaid-1776332034222 .statediagram-cluster.statediagram-cluster .inner{fill:#f4f4f4;}#mermaid-1776332034222 .statediagram-cluster.statediagram-cluster-alt .inner{fill:#fff;}#mermaid-1776332034222 .statediagram-cluster .inner{rx:0;ry:0;}#mermaid-1776332034222 .statediagram-state rect.basic{rx:5px;ry:5px;}#mermaid-1776332034222 .statediagram-state rect.divider{stroke-dasharray:10,10;fill:#fff;}#mermaid-1776332034222 .note-edge{stroke-dasharray:5;}#mermaid-1776332034222 .statediagram-note rect{fill:#fff5ad;stroke:hsl(52.6829268293, 60%, 73.9215686275%);stroke-width:1px;rx:0;ry:0;}#mermaid-1776332034222 .statediagram-note rect{fill:#fff5ad;stroke:hsl(52.6829268293, 60%, 73.9215686275%);stroke-width:1px;rx:0;ry:0;}#mermaid-1776332034222 .statediagram-note text{fill:#333;}#mermaid-1776332034222 .statediagram-note .nodeLabel{color:#333;}#mermaid-1776332034222 .statediagram .edgeLabel{color:red;}#mermaid-1776332034222 #dependencyStart,#mermaid-1776332034222 #dependencyEnd{fill:#64748b;stroke:#64748b;stroke-width:1;}#mermaid-1776332034222 .statediagramTitleText{text-anchor:middle;font-size:18px;fill:#1e293b;}#mermaid-1776332034222 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><defs><marker orient="auto" markerUnits="strokeWidth" markerHeight="14" markerWidth="20" refY="7" refX="19" id="mermaid-1776332034222_statediagram-barbEnd"><path d="M 19,7 L9,13 L14,7 L9,1 Z"></path></marker></defs><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid-1776332034222_statediagram-barbEnd)" style="fill:none" class="edge-thickness-normal transition" id="edge0" d="M301.931,47L265.534,53.167C229.138,59.333,156.344,71.667,119.948,84C83.551,96.333,83.551,108.667,83.551,114.833L83.551,121"></path><path marker-end="url(#mermaid-1776332034222_statediagram-barbEnd)" style="fill:none" class="edge-thickness-normal transition" id="edge1" d="M372.86,47L358.894,53.167C344.927,59.333,316.995,71.667,303.029,84C289.063,96.333,289.063,108.667,289.063,114.833L289.063,121"></path><path marker-end="url(#mermaid-1776332034222_statediagram-barbEnd)" style="fill:none" class="edge-thickness-normal transition" id="edge2" d="M461.187,47L475.153,53.167C489.119,59.333,517.052,71.667,531.018,84C544.984,96.333,544.984,108.667,544.984,114.833L544.984,121"></path><path marker-end="url(#mermaid-1776332034222_statediagram-barbEnd)" style="fill:none" class="edge-thickness-normal transition" id="edge3" d="M553.105,43.943L608.355,50.619C663.605,57.296,774.105,70.648,829.355,83.491C884.605,96.333,884.605,108.667,884.605,114.833L884.605,121"></path><path marker-end="url(#mermaid-1776332034222_statediagram-barbEnd)" style="fill:none" class="edge-thickness-normal transition" id="edge4" d="M83.551,160L83.551,166.167C83.551,172.333,83.551,184.667,83.551,197C83.551,209.333,83.551,221.667,83.551,227.833L83.551,234"></path><path marker-end="url(#mermaid-1776332034222_statediagram-barbEnd)" style="fill:none" class="edge-thickness-normal transition" id="edge5" d="M289.063,160L289.063,166.167C289.063,172.333,289.063,184.667,289.063,197C289.063,209.333,289.063,221.667,289.063,227.833L289.063,234"></path><path marker-end="url(#mermaid-1776332034222_statediagram-barbEnd)" style="fill:none" class="edge-thickness-normal transition" id="edge6" d="M544.984,160L544.984,166.167C544.984,172.333,544.984,184.667,544.984,197C544.984,209.333,544.984,221.667,544.984,227.833L544.984,234"></path><path marker-end="url(#mermaid-1776332034222_statediagram-barbEnd)" style="fill:none" class="edge-thickness-normal transition" id="edge7" d="M884.605,160L884.605,166.167C884.605,172.333,884.605,184.667,884.605,197C884.605,209.333,884.605,221.667,884.605,227.833L884.605,234"></path></g><g class="edgeLabels"><g transform="translate(83.55078125, 84)" class="edgeLabel"><g transform="translate(-32, -12)" class="label"><rect height="24" width="64" ry="0" rx="0"></rect><foreignObject height="24" width="64"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">完美匹配</span></div></foreignObject></g></g><g transform="translate(289.0625, 84)" class="edgeLabel"><g transform="translate(-52.1953125, -12)" class="label"><rect height="24" width="104.390625" ry="0" rx="0"></rect><foreignObject height="24" width="104.390625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">漏写代码/边界</span></div></foreignObject></g></g><g transform="translate(544.984375, 84)" class="edgeLabel"><g transform="translate(-59.140625, -12)" class="label"><rect height="24" width="118.28125" ry="0" rx="0"></rect><foreignObject height="24" width="118.28125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">AI幻觉/过度设计</span></div></foreignObject></g></g><g transform="translate(884.60546875, 84)" class="edgeLabel"><g transform="translate(-64, -12)" class="label"><rect height="24" width="128" ry="0" rx="0"></rect><foreignObject height="24" width="128"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">技术栈或规划失误</span></div></foreignObject></g></g><g transform="translate(83.55078125, 197)" class="edgeLabel"><g transform="translate(-75.55078125, -12)" class="label"><rect height="24" width="151.1015625" ry="0" rx="0"></rect><foreignObject height="24" width="151.1015625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">🟢 绿灯 (进入 Step 8)</span></div></foreignObject></g></g><g transform="translate(289.0625, 197)" class="edgeLabel"><g transform="translate(-109.9609375, -12)" class="label"><rect height="24" width="219.921875" ry="0" rx="0"></rect><foreignObject height="24" width="219.921875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">🟡 黄灯 (回退 Step 4 补充代码)</span></div></foreignObject></g></g><g transform="translate(544.984375, 197)" class="edgeLabel"><g transform="translate(-125.9609375, -12)" class="label"><rect height="24" width="251.921875" ry="0" rx="0"></rect><foreignObject height="24" width="251.921875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">🟡 黄灯 (回退 Step 4 剔除多余逻辑)</span></div></foreignObject></g></g><g transform="translate(884.60546875, 197)" class="edgeLabel"><g transform="translate(-193.66015625, -12)" class="label"><rect height="24" width="387.3203125" ry="0" rx="0"></rect><foreignObject height="24" width="387.3203125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">🔴 红灯 (回退 Step 3 重制执行计划 或 Step 2 更新PRD)</span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(417.0234375, 27.5)" id="state-Engine-3" class="node  statediagram-state undefined"><rect height="39" width="272.1640625" y="-19.5" x="-136.08203125" style="" class="basic label-container"></rect><g transform="translate(-128.58203125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="257.1640625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">语义 Diff 分析引擎 (LLM-as-a-judge)</span></div></foreignObject></g></g><g transform="translate(83.55078125, 140.5)" id="state-场景A_0差异-4" class="node  statediagram-state undefined"><rect height="39" width="105.21875" y="-19.5" x="-52.609375" style="" class="basic label-container"></rect><g transform="translate(-45.109375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="90.21875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">场景A_0差异</span></div></foreignObject></g></g><g transform="translate(289.0625, 140.5)" id="state-场景B_功能遗漏-5" class="node  statediagram-state undefined"><rect height="39" width="128.4453125" y="-19.5" x="-64.22265625" style="" class="basic label-container"></rect><g transform="translate(-56.72265625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="113.4453125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">场景B_功能遗漏</span></div></foreignObject></g></g><g transform="translate(544.984375, 140.5)" id="state-场景C_功能多余-6" class="node  statediagram-state undefined"><rect height="39" width="128.9609375" y="-19.5" x="-64.48046875" style="" class="basic label-container"></rect><g transform="translate(-56.98046875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="113.9609375"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">场景C_功能多余</span></div></foreignObject></g></g><g transform="translate(884.60546875, 140.5)" id="state-场景D_逻辑冲突-7" class="node  statediagram-state undefined"><rect height="39" width="129.203125" y="-19.5" x="-64.6015625" style="" class="basic label-container"></rect><g transform="translate(-57.1015625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="114.203125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">场景D_逻辑冲突</span></div></foreignObject></g></g><g transform="translate(83.55078125, 253.5)" id="state-动作1_验收通过-4" class="node  statediagram-state undefined"><rect height="39" width="127.78125" y="-19.5" x="-63.890625" style="" class="basic label-container"></rect><g transform="translate(-56.390625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="112.78125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">动作1_验收通过</span></div></foreignObject></g></g><g transform="translate(289.0625, 253.5)" id="state-动作2_打回修补-5" class="node  statediagram-state undefined"><rect height="39" width="127.78125" y="-19.5" x="-63.890625" style="" class="basic label-container"></rect><g transform="translate(-56.390625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="112.78125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">动作2_打回修补</span></div></foreignObject></g></g><g transform="translate(544.984375, 253.5)" id="state-动作3_打回删减-6" class="node  statediagram-state undefined"><rect height="39" width="127.78125" y="-19.5" x="-63.890625" style="" class="basic label-container"></rect><g transform="translate(-56.390625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="112.78125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">动作3_打回删减</span></div></foreignObject></g></g><g transform="translate(884.60546875, 253.5)" id="state-动作4_重构计划-7" class="node  statediagram-state undefined"><rect height="39" width="127.78125" y="-19.5" x="-63.890625" style="" class="basic label-container"></rect><g transform="translate(-56.390625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="112.78125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">动作4_重构计划</span></div></foreignObject></g></g></g></g></g></svg></div>
+            </div>
+        </section>
+
+            <!-- TAB 3: Scenarios -->
+        <section id="sec-scenarios" class="tab-content fade-in">
+            <div class="mb-10 text-center mt-16">
+                <h1 class="text-3xl font-extrabold text-slate-900 mb-4">企业级全场景实战指南</h1>
+                <p class="text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto">
+                    无论你是刚刚开完一个需求会，手握一份厚重的外部 PRD，还是需要精准修复深埋于老系统的线上 Bug，OpenSpec 都能提供优雅的解法。
+                </p>
+            </div>
+
+            <!-- 8 大核心场景表 -->
+            <h2 class="text-xl font-bold text-slate-800 mb-4 border-b border-slate-200 pb-2">#### 8 大核心场景</h2>
+            <div class="overflow-x-auto mb-8">
+                <table class="min-w-full bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase">场景</th>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase">类别</th>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase">输入</th>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase">处理</th>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase">输出</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm">
+                        <tr class="hover:bg-blue-50">
+                            <td class="px-4 py-3 font-semibold text-blue-700">业务信息整理</td>
+                            <td class="px-4 py-3"><span class="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded font-medium">认知层</span></td>
+                            <td class="px-4 py-3 text-slate-600">会议纪要/报表/文档</td>
+                            <td class="px-4 py-3 text-slate-600">意图提取+边界定义</td>
+                            <td class="px-4 py-3 text-slate-600">业务目标/约束/价值</td>
+                        </tr>
+                        <tr class="hover:bg-emerald-50">
+                            <td class="px-4 py-3 font-semibold text-emerald-700">业务方案生成</td>
+                            <td class="px-4 py-3"><span class="bg-emerald-100 text-emerald-700 text-xs px-2 py-0.5 rounded font-medium">认知层</span></td>
+                            <td class="px-4 py-3 text-slate-600">业务意图</td>
+                            <td class="px-4 py-3 text-slate-600">流程建模+风险评估</td>
+                            <td class="px-4 py-3 text-slate-600">可行性方案/RACI</td>
+                        </tr>
+                        <tr class="hover:bg-amber-50">
+                            <td class="px-4 py-3 font-semibold text-amber-700">产品 PRD 生成</td>
+                            <td class="px-4 py-3"><span class="bg-amber-100 text-amber-700 text-xs px-2 py-0.5 rounded font-medium">规划层</span></td>
+                            <td class="px-4 py-3 text-slate-600">业务方案</td>
+                            <td class="px-4 py-3 text-slate-600">需求结构化</td>
+                            <td class="px-4 py-3 text-slate-600">PRD 文档/验收标准</td>
+                        </tr>
+                        <tr class="hover:bg-purple-50">
+                            <td class="px-4 py-3 font-semibold text-purple-700">User Story 映射</td>
+                            <td class="px-4 py-3"><span class="bg-purple-100 text-purple-700 text-xs px-2 py-0.5 rounded font-medium">规划层</span></td>
+                            <td class="px-4 py-3 text-slate-600">PRD</td>
+                            <td class="px-4 py-3 text-slate-600">Epic 拆解</td>
+                            <td class="px-4 py-3 text-slate-600">User Story + AC</td>
+                        </tr>
+                        <tr class="hover:bg-rose-50">
+                            <td class="px-4 py-3 font-semibold text-rose-700">开发执行</td>
+                            <td class="px-4 py-3"><span class="bg-rose-100 text-rose-700 text-xs px-2 py-0.5 rounded font-medium">执行层</span></td>
+                            <td class="px-4 py-3 text-slate-600">Tasks</td>
+                            <td class="px-4 py-3 text-slate-600">编码+测试+验证</td>
+                            <td class="px-4 py-3 text-slate-600">代码+测试结果</td>
+                        </tr>
+                        <tr class="hover:bg-cyan-50">
+                            <td class="px-4 py-3 font-semibold text-cyan-700">运营分析</td>
+                            <td class="px-4 py-3"><span class="bg-cyan-100 text-cyan-700 text-xs px-2 py-0.5 rounded font-medium">沉淀层</span></td>
+                            <td class="px-4 py-3 text-slate-600">业务数据</td>
+                            <td class="px-4 py-3 text-slate-600">指标监控+异常诊断</td>
+                            <td class="px-4 py-3 text-slate-600">分析报告/告警</td>
+                        </tr>
+                        <tr class="hover:bg-teal-50">
+                            <td class="px-4 py-3 font-semibold text-teal-700">知识沉淀</td>
+                            <td class="px-4 py-3"><span class="bg-teal-100 text-teal-700 text-xs px-2 py-0.5 rounded font-medium">沉淀层</span></td>
+                            <td class="px-4 py-3 text-slate-600">项目经验</td>
+                            <td class="px-4 py-3 text-slate-600">经验提取+晶体化</td>
+                            <td class="px-4 py-3 text-slate-600">知识晶体/决策记录</td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50">
+                            <td class="px-4 py-3 font-semibold text-indigo-700">多 Agent 协作</td>
+                            <td class="px-4 py-3"><span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded font-medium">贯穿层</span></td>
+                            <td class="px-4 py-3 text-slate-600">场景上下文</td>
+                            <td class="px-4 py-3 text-slate-600">角色分配+上下文传递</td>
+                            <td class="px-4 py-3 text-slate-600">协作结果</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 场景流转图 -->
+            <h2 class="text-xl font-bold text-slate-800 mb-4 border-b border-slate-200 pb-2">场景流转图</h2>
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm mb-8 overflow-x-auto">
+                <div class="mermaid text-center" id="mermaid-scenarios" data-processed="false">
+flowchart LR
+    A["业务信息整理"] --> B["业务方案生成"]
+    B --> C["产品 PRD 生成"]
+    C --> D["User Story 映射"]
+    D --> E["开发执行"]
+    A --> F["运营分析"]
+    B --> F
+    F --> G["知识沉淀"]
+    C --> G
+    E --> H["持续优化"]
+    F --> H
+    G --> H
+    style A fill:#dbeafe,stroke:#3b82f6,stroke-width:2px
+    style B fill:#d1fae5,stroke:#10b981,stroke-width:2px
+    style C fill:#fef3c7,stroke:#d97706,stroke-width:2px
+    style D fill:#f3e8ff,stroke:#9333ea,stroke-width:2px
+    style E fill:#ffe4e6,stroke:#f43f5e,stroke-width:2px
+    style F fill:#cffafe,stroke:#06b6d4,stroke-width:2px
+    style G fill:#ccfbf1,stroke:#0d9488,stroke-width:2px
+    style H fill:#e0e7ff,stroke:#6366f1,stroke-width:2px
+                </div>
+            </div>
+
+            <!-- 场景-角色映射表 -->
+            <h2 class="text-xl font-bold text-slate-800 mb-4 border-b border-slate-200 pb-2">场景-角色映射表</h2>
+            <div class="overflow-x-auto mb-8">
+                <table class="min-w-full bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase">场景</th>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase">主要 Agent</th>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase">协作 Agent</th>
+                            <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase">官方指令</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm">
+                        <tr class="hover:bg-blue-50">
+                            <td class="px-4 py-3 font-medium text-slate-800">业务信息整理</td>
+                            <td class="px-4 py-3 font-mono text-amber-600 text-xs">@business-analyst</td>
+                            <td class="px-4 py-3 font-mono text-slate-500 text-xs">@librarian</td>
+                            <td class="px-4 py-3 font-mono text-xs bg-slate-900 text-green-300 rounded">/opsx:propose</td>
+                        </tr>
+                        <tr class="hover:bg-emerald-50">
+                            <td class="px-4 py-3 font-medium text-slate-800">业务方案生成</td>
+                            <td class="px-4 py-3 font-mono text-amber-600 text-xs">@solution-architect</td>
+                            <td class="px-4 py-3 font-mono text-slate-500 text-xs">@business-analyst</td>
+                            <td class="px-4 py-3 font-mono text-xs bg-slate-900 text-green-300 rounded">/opsx:propose</td>
+                        </tr>
+                        <tr class="hover:bg-amber-50">
+                            <td class="px-4 py-3 font-medium text-slate-800">产品 PRD 生成</td>
+                            <td class="px-4 py-3 font-mono text-amber-600 text-xs">@product-manager</td>
+                            <td class="px-4 py-3 font-mono text-slate-500 text-xs">@ux-writer</td>
+                            <td class="px-4 py-3 font-mono text-xs bg-slate-900 text-green-300 rounded">/opsx:propose</td>
+                        </tr>
+                        <tr class="hover:bg-purple-50">
+                            <td class="px-4 py-3 font-medium text-slate-800">User Story 映射</td>
+                            <td class="px-4 py-3 font-mono text-amber-600 text-xs">@product-manager</td>
+                            <td class="px-4 py-3 font-mono text-slate-500 text-xs">@developer</td>
+                            <td class="px-4 py-3 font-mono text-xs bg-slate-900 text-green-300 rounded">/opsx:propose</td>
+                        </tr>
+                        <tr class="hover:bg-rose-50">
+                            <td class="px-4 py-3 font-medium text-slate-800">开发执行</td>
+                            <td class="px-4 py-3 font-mono text-amber-600 text-xs">@developer</td>
+                            <td class="px-4 py-3 font-mono text-slate-500 text-xs">@qa, @oracle</td>
+                            <td class="px-4 py-3 font-mono text-xs bg-slate-900 text-green-300 rounded">/opsx:apply</td>
+                        </tr>
+                        <tr class="hover:bg-cyan-50">
+                            <td class="px-4 py-3 font-medium text-slate-800">运营分析</td>
+                            <td class="px-4 py-3 font-mono text-amber-600 text-xs">@data-analyst</td>
+                            <td class="px-4 py-3 font-mono text-slate-500 text-xs">@monitor</td>
+                            <td class="px-4 py-3 font-mono text-xs bg-slate-900 text-green-300 rounded">/opsx:propose</td>
+                        </tr>
+                        <tr class="hover:bg-teal-50">
+                            <td class="px-4 py-3 font-medium text-slate-800">知识沉淀</td>
+                            <td class="px-4 py-3 font-mono text-amber-600 text-xs">@knowledge-engineer</td>
+                            <td class="px-4 py-3 font-mono text-slate-500 text-xs">@archivist</td>
+                            <td class="px-4 py-3 font-mono text-xs bg-slate-900 text-green-300 rounded">/opsx:archive</td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50">
+                            <td class="px-4 py-3 font-medium text-slate-800">多 Agent 协作</td>
+                            <td class="px-4 py-3 font-mono text-amber-600 text-xs">@orchestrator</td>
+                            <td class="px-4 py-3 font-mono text-slate-500 text-xs">（根据场景）</td>
+                            <td class="px-4 py-3 font-mono text-xs bg-slate-900 text-green-300 rounded">/opsx:propose</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- TAB 4: Commands & Config -->
+        <section id="sec-commands" class="tab-content hidden fade-in">
+            <div class="mb-8 mt-16">
+                <h1 class="text-3xl font-extrabold text-slate-900 mb-4">指令速查与项目大脑契约</h1>
+                <p class="text-lg text-slate-600">了解核心指令的用法，以及如何通过配置 <code>AGENTS.md</code> 赋予虚拟团队系统级的“肌肉记忆”和“红线机制”。</p>
+            </div>
+
+            <!-- Deep Dive into AGENTS.md -->
+            <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded-r-xl p-6 md:p-8 mb-12 shadow-sm">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-3xl">🧠</span>
+                    <h2 class="text-2xl font-bold text-indigo-900">核心配置：AGENTS.md 项目契约</h2>
+                </div>
+                <p class="text-sm text-indigo-800 mb-4">
+                    <code>AGENTS.md</code> 是整个 SDAIC 体系的“大脑与宪法”。OpenCode 终端在唤醒多 Agent 执行前，会首先生效这份文件里的规则。<strong>如果不写，AI 将自由发挥；写得越严，产出越稳。</strong>
+                </p>
+                <div class="bg-slate-900 rounded-lg p-5 font-mono text-sm text-amber-300 shadow-inner overflow-x-auto relative group">
+                    <button onclick="app.copyText(this)" class="absolute right-3 top-3 bg-slate-700 hover:bg-slate-600 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">复制内容</button>
+                    <pre class="whitespace-pre-wrap"># 项目大脑与核心原则 (AGENTS.md 示例)
+
+## 1. 架构红线 (Forbidden Actions)
+- [禁止] 严禁在生产环境业务代码中出现 TypeScript 的 `any` 类型。
+- [禁止] 严禁越权修改 `infra/` 或 `config/` 目录下的任何基础构建文件。
+
+## 2. 测试验收规范 (Test Standards)
+- 所有 Requirement 规格描述，必须使用业务领域的 BDD 格式书写：
+  `GIVEN &lt;上下文&gt; WHEN &lt;发生动作&gt; THEN &lt;预期结果&gt;`
+
+## 3. 协作铁律 (SDAIC Constraints)
+- [先规范后编码]：遇到任何非 trivial(极微小) 的变更，必须先通过 `/opsx:propose` 创建变更树。
+- [单一变更铁律]：一次 Proposal 只能涉及一个核心链路（如 add-due-date），坚决避免在一次任务中混合多种更新。</pre>
+                </div>
+            </div>
+
+            <!-- Terminal Config -->
+            <h3 class="text-xl font-bold text-slate-800 mb-6 border-b border-slate-200 pb-2">终端 CLI 挂载差异</h3>
+            <div class="grid lg:grid-cols-3 gap-6 mb-12">
+                <div class="bg-slate-800 rounded-xl border border-slate-700 p-5 text-white shadow">
+                    <div class="font-bold text-orange-400 mb-2">🦊 Claude Code</div>
+                    <p class="text-xs text-slate-400 mb-3 h-10">依赖原生 MCP 或 Skills 系统加载全局指令。</p>
+                    <div class="bg-slate-950 p-3 rounded font-mono text-[10px] text-slate-400">
+                        { "skills": ["openspec-cli"], "customPrompts": { "pre_task": "Always run openspec status" } }
+                    </div>
+                </div>
+                <div class="bg-slate-800 rounded-xl border border-slate-700 p-5 text-white shadow">
+                    <div class="font-bold text-blue-400 mb-2">⚡ OpenCode</div>
+                    <p class="text-xs text-slate-400 mb-3 h-10">作为核心 Plugin 挂载，支持工作区强拦截，禁止跳过规划。</p>
+                    <div class="bg-slate-950 p-3 rounded font-mono text-[10px] text-slate-400">
+                        plugins: - name: "@openspec" options: auto_apply: false
+                    </div>
+                </div>
+                <div class="bg-slate-800 rounded-xl border border-slate-700 p-5 text-white shadow">
+                    <div class="font-bold text-teal-400 mb-2">🤖 Droid (多 Agent)</div>
+                    <p class="text-xs text-slate-400 mb-3 h-10">Tasks 直接分发给子 Worker 并发执行。</p>
+                    <div class="bg-slate-950 p-3 rounded font-mono text-[10px] text-slate-400">
+                        "roles": { "planner": "opsx:propose", "executor": "opsx:apply" }
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-800 mb-6 border-b border-slate-200 pb-2">高频指令速查表</h3>
+            <div class="mb-4">
+                <input type="text" id="cmd-search" placeholder="🔍 搜索指令 (如: propose, apply, archive...)" class="w-full md:w-1/2 px-4 py-3 border border-slate-300 rounded-lg shadow-sm focus:ring-2 focus:ring-amber-500 outline-none transition" onkeyup="app.filterCommands()">
+            </div>
+
+            <div class="bg-white rounded-xl shadow overflow-hidden border border-slate-200">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-slate-600 uppercase w-1/4">核心指令</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-slate-600 uppercase w-1/3">触发动作 / 场景</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-slate-600 uppercase">底层原理 / 最佳实践</th>
+                        </tr>
+                    </thead>
+                    <tbody id="command-list" class="bg-white divide-y divide-slate-100">
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-mono font-bold text-amber-600">/opsx:propose</td>
+                                <td class="px-6 py-4 text-sm text-slate-800 font-medium">拿到杂乱需求或 PRD 时</td>
+                                <td class="px-6 py-4 text-sm text-slate-600">禁止直接敲代码，让 AI 强制先输出 proposal、specs 与 tasks 设计树。</td>
+                            </tr>
+                        
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-mono font-bold text-amber-600">/opsx:apply</td>
+                                <td class="px-6 py-4 text-sm text-slate-800 font-medium">PRD/计划 人工审核通过后</td>
+                                <td class="px-6 py-4 text-sm text-slate-600">AI 读取修改后的 tasks.md 启动内循环，执行代码修改与测试自愈。</td>
+                            </tr>
+                        
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-mono font-bold text-amber-600">/opsx:verify</td>
+                                <td class="px-6 py-4 text-sm text-slate-800 font-medium">代码测试全绿准备提交前</td>
+                                <td class="px-6 py-4 text-sm text-slate-600">核心命令。触发外循环：逆向代码逻辑，并与原始 PRD 进行语义 Diff 裁判。</td>
+                            </tr>
+                        
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-mono font-bold text-amber-600">/opsx:archive</td>
+                                <td class="px-6 py-4 text-sm text-slate-800 font-medium">功能闭环，代码验收合并后</td>
+                                <td class="px-6 py-4 text-sm text-slate-600">将变更收尾。AI 会自动提取本次踩坑经验，合并到全局 specs 形成永久活文档。</td>
+                            </tr>
+                        
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-mono font-bold text-amber-600">ulw @oracle</td>
+                                <td class="px-6 py-4 text-sm text-slate-800 font-medium">遇到复杂系统级选型</td>
+                                <td class="px-6 py-4 text-sm text-slate-600">Oh-My-OpenCode 机制。召唤高级架构师 Agent 审查技术方案。</td>
+                            </tr>
+                        
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-mono font-bold text-amber-600">ulw @qa</td>
+                                <td class="px-6 py-4 text-sm text-slate-800 font-medium">需要进行 ATDD 测试驱动开发</td>
+                                <td class="px-6 py-4 text-sm text-slate-600">召唤测试 Agent 提前根据规范写出标红的断言代码。</td>
+                            </tr>
+                        
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-mono font-bold text-amber-600">openspec sync</td>
+                                <td class="px-6 py-4 text-sm text-slate-800 font-medium">每日开始工作前</td>
+                                <td class="px-6 py-4 text-sm text-slate-600">拉取远程仓库中其他同事刚刚用 archive 沉淀的最新规范词典。</td>
+                            </tr>
+                        </tbody>
+                </table>
+                <div id="no-cmd-found" class="hidden p-8 text-center text-slate-500 font-medium">未找到相关指令，请尝试缩短搜索词。</div>
+            </div>
+        </section>
+
+        <!-- TAB 5: Prompt Library & FAQ (NEW) -->
+        <section id="sec-library" class="tab-content hidden fade-in">
+            <div class="mb-10 text-center mt-16">
+                <h1 class="text-3xl font-extrabold text-slate-900 mb-4">💡 Prompt 模板库与避坑指南</h1>
+                <p class="text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto">
+                    无需从零思考如何与 AI 对话。复制以下经过验证的高效 Prompt 模板，直接在终端唤醒 OpenSpec。并在最下方查看实战中容易遇到的“死局”及其破局方案。
+                </p>
+            </div>
+
+            <h2 class="text-xl font-bold text-slate-800 mb-6 border-b border-slate-200 pb-2">场景化 Prompt 模板（搭配官方指令使用）</h2>
+            <div class="bg-indigo-50 border-l-4 border-indigo-400 rounded-r-xl p-4 mb-8 text-sm text-indigo-800">
+                <strong>说明：</strong>以下模板是 <code>/opsx:propose</code> 或 <code>/opsx:apply</code> 指令的场景化 Prompt 示例。每次只使用一个官方指令，将对应模板作为 prompt 内容传入即可。
+            </div>
+
+            <div class="space-y-6 mb-16">
+                <!-- Template 1: 业务信息整理 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="bg-blue-50 px-6 py-3 border-b border-blue-100 flex items-center justify-between">
+                        <h3 class="font-bold text-blue-800">📋 业务信息整理 — Business Review</h3>
+                        <span class="text-xs bg-blue-200 text-blue-800 px-2 py-1 rounded font-medium">需求域 → /opsx:propose</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-sm text-slate-600 mb-3"><strong>适用时机：</strong> 当用户提供会议纪要、报表或非结构化文档，需要提炼业务意图时。</p>
+                        <div class="bg-slate-900 rounded-xl p-4 font-mono text-sm text-green-300 relative group">
+                            <button onclick="app.copyText(this)" class="absolute right-2 top-2 bg-slate-700 hover:bg-slate-600 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">复制 Prompt</button>
+                            <pre class="whitespace-pre-wrap">/opsx:propose
+
+请仔细阅读以下业务文档：@input_file_or_text
+
+请提取并输出：
+## 业务目标
+- 核心业务目标（1-3条）
+- 成功衡量标准
+## 业务边界
+- 内部能力（系统能做什么）
+- 外部依赖（需要什么外部支持）
+- 合规约束（必须遵守的规则）
+## 价值主张
+- 干系人价值 / 业务价值 / 用户价值
+## 关键实体
+- 核心业务实体列表
+- 实体关系描述</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Template 2: 业务方案生成 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="bg-emerald-50 px-6 py-3 border-b border-emerald-100 flex items-center justify-between">
+                        <h3 class="font-bold text-emerald-800">🏗️ 业务方案生成 — Solution Design</h3>
+                        <span class="text-xs bg-emerald-200 text-emerald-800 px-2 py-1 rounded font-medium">需求域 → /opsx:propose</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-sm text-slate-600 mb-3"><strong>适用时机：</strong> 当业务目标明确，需要设计可行方案时。</p>
+                        <div class="bg-slate-900 rounded-xl p-4 font-mono text-sm text-green-300 relative group">
+                            <button onclick="app.copyText(this)" class="absolute right-2 top-2 bg-slate-700 hover:bg-slate-600 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">复制 Prompt</button>
+                            <pre class="whitespace-pre-wrap">/opsx:propose
+
+基于以下业务意图，设计可行的解决方案：@business_intent_document
+
+请输出：
+## 方案概述
+- 方案名称 / 核心思路 / 预期效果
+## 流程设计
+- 主流程（含 Mermaid 流程图）/ 备选流程 / 异常流程
+## 角色权限矩阵 (RACI)
+| 活动 | 角色1 | 角色2 | 角色3 |
+## 数据流转
+- 数据实体定义 / 存储点设计 / 接口契约
+## 风险评估
+- 技术风险 / 业务风险 / 缓解措施
+## 资源需求
+- 人员 / 时间 / 预算（如适用）</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Template 3: 产品 PRD 生成 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="bg-amber-50 px-6 py-3 border-b border-amber-100 flex items-center justify-between">
+                        <h3 class="font-bold text-amber-800">📄 产品 PRD 生成 — PRD Generation</h3>
+                        <span class="text-xs bg-amber-200 text-amber-800 px-2 py-1 rounded font-medium">需求域 → /opsx:propose</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-sm text-slate-600 mb-3"><strong>适用时机：</strong> 当业务方案明确，需要转化为产品需求文档时。</p>
+                        <div class="bg-slate-900 rounded-xl p-4 font-mono text-sm text-green-300 relative group">
+                            <button onclick="app.copyText(this)" class="absolute right-2 top-2 bg-slate-700 hover:bg-slate-600 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">复制 Prompt</button>
+                            <pre class="whitespace-pre-wrap">/opsx:propose
+
+基于以下业务方案，生成完整的产品需求文档：@business_solution_document
+
+# [功能名称] 产品需求文档
+## 1. 概述（背景 / 目标 / 范围）
+## 2. 用户故事
+### Epic 1
+- Story 2.1: [标题] — AC: Given/When/Then
+## 3. 功能需求
+### 3.1 功能点1（描述 / 验收标准 / 优先级）
+## 4. 非功能需求（性能 / 安全 / 可用性）
+## 5. 依赖关系（上游 / 下游）
+## 6. 评审记录</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Template 4: User Story 映射 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="bg-purple-50 px-6 py-3 border-b border-purple-100 flex items-center justify-between">
+                        <h3 class="font-bold text-purple-800">🗺️ User Story 映射 — Story Mapping</h3>
+                        <span class="text-xs bg-purple-200 text-purple-800 px-2 py-1 rounded font-medium">需求域 → /opsx:propose</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-sm text-slate-600 mb-3"><strong>适用时机：</strong> 当 PRD 存在，需要拆解为可执行的 User Story 时。</p>
+                        <div class="bg-slate-900 rounded-xl p-4 font-mono text-sm text-green-300 relative group">
+                            <button onclick="app.copyText(this)" class="absolute right-2 top-2 bg-slate-700 hover:bg-slate-600 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">复制 Prompt</button>
+                            <pre class="whitespace-pre-wrap">/opsx:propose
+
+将以下 PRD 拆解为 User Story：@prd_document
+
+要求：
+1. 每个 Epic 拆解为 3-5 个 Story
+2. 每个 Story 可以在 1 周内完成
+3. 每个 Story 必须有清晰的验收标准（AC）
+
+## Epic: [名称]
+### Story 映射表
+| Story ID | 标题 | 估算 | 优先级 | AC 数量 |
+### Story 详情
+#### Story 1: [标题]
+- 估算: X 人天 | 优先级: P0/P1/P2
+- 验收标准:
+  - AC1: Given [上下文] When [动作] Then [结果]
+  - AC2: Given [上下文] When [动作] Then [结果]</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Template 5: 开发执行 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="bg-rose-50 px-6 py-3 border-b border-rose-100 flex items-center justify-between">
+                        <h3 class="font-bold text-rose-800">⚙️ 开发执行 — Development Execution</h3>
+                        <span class="text-xs bg-rose-200 text-rose-800 px-2 py-1 rounded font-medium">执行域 → /opsx:apply</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-sm text-slate-600 mb-3"><strong>适用时机：</strong> 当 Tasks 明确，需要执行代码开发时。</p>
+                        <div class="bg-slate-900 rounded-xl p-4 font-mono text-sm text-green-300 relative group">
+                            <button onclick="app.copyText(this)" class="absolute right-2 top-2 bg-slate-700 hover:bg-slate-600 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">复制 Prompt</button>
+                            <pre class="whitespace-pre-wrap">/opsx:apply
+
+执行以下开发任务：@tasks_document
+
+执行流程：
+1. 逐个完成任务项
+2. 每完成一个任务，标记 [x]
+3. 如遇错误，提供错误分析和修复建议
+4. 完成后运行测试验证
+
+注意事项：
+- 遵循项目代码规范
+- 保持提交原子性
+- 记录关键决策</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Template 6: 知识沉淀 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="bg-teal-50 px-6 py-3 border-b border-teal-100 flex items-center justify-between">
+                        <h3 class="font-bold text-teal-800">💎 知识沉淀 — Knowledge Crystallization</h3>
+                        <span class="text-xs bg-teal-200 text-teal-800 px-2 py-1 rounded font-medium">归档域 → /opsx:archive</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-sm text-slate-600 mb-3"><strong>适用时机：</strong> 当需要将项目经验、决策记录沉淀为组织知识时。</p>
+                        <div class="bg-slate-900 rounded-xl p-4 font-mono text-sm text-green-300 relative group">
+                            <button onclick="app.copyText(this)" class="absolute right-2 top-2 bg-slate-700 hover:bg-slate-600 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">复制 Prompt</button>
+                            <pre class="whitespace-pre-wrap">/opsx:archive
+
+## 经验类型（请选择）
+- [ ] 技术决策  - [ ] 业务规则
+- [ ] 踩坑记录  - [ ] 最佳实践
+
+## 原始内容 @experience_or_decision_record
+
+请输出：
+## 知识晶体
+### 核心洞察 [1-2句话总结本质]
+### 适用边界
+- 适用场景 / 不适用场景 / 前提条件
+### 关键决策点
+| 决策 | 选项A | 选项B | 最终选择 | 原因 |
+### 实施建议
+1. 如何复用 / 2. 注意事项 / 3. 验证方法
+### 相关知识链接</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                    <div class="p-6">
+                        <p class="text-sm text-slate-600 mb-3"><strong>适用时机：</strong> 当你手头只有产品经理给的一段粗糙文本或会议记录，需要将其转化为严谨的系统词典时。</p>
+                        <div class="bg-slate-900 rounded-xl p-4 font-mono text-sm text-green-300 relative group">
+                            <button onclick="app.copyText(this)" class="absolute right-2 top-2 bg-slate-700 hover:bg-slate-600 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">复制 Prompt</button>
+                            <pre class="whitespace-pre-wrap">/opsx:propose 仔细阅读我提供的上下文或 @notes.txt。请从中提炼出核心的「业务实体(Entities)」、「状态机流转(State Machine)」以及「业务规则(Rules)」。并将结果以清晰的 Markdown 格式输出到 .openspec/specs/domain/ 目录下，作为后续开发的全局领域词典。</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Template 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="bg-amber-50 px-6 py-3 border-b border-amber-100 flex items-center justify-between">
+                        <h3 class="font-bold text-amber-800">🏗️ 场景二：在遗留系统安全叠加新功能 (Brownfield Feature)</h3>
+                        <span class="text-xs bg-amber-200 text-amber-800 px-2 py-1 rounded font-medium">实现域准备</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-sm text-slate-600 mb-3"><strong>适用时机：</strong> 为老项目加功能时，防止 AI 瞎改导致原有功能崩溃（即防御性开发）。</p>
+                        <div class="bg-slate-900 rounded-xl p-4 font-mono text-sm text-amber-300 relative group">
+                            <button onclick="app.copyText(this)" class="absolute right-2 top-2 bg-slate-700 hover:bg-slate-600 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">复制 Prompt</button>
+                            <pre class="whitespace-pre-wrap">/opsx:propose 我需要添加 [XXX功能]。请先使用 /opsx:explore 分析目前相关的代码文件。在生成 proposal 时，必须使用 "Previously: ..." 和 "Currently: ..." 的格式明确描述改动前后的差异，并确保新增逻辑以不破坏现有路由/组件为绝对前提。</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Template 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="bg-rose-50 px-6 py-3 border-b border-rose-100 flex items-center justify-between">
+                        <h3 class="font-bold text-rose-800">🐛 场景三：严格 TDD 缺陷修复 (Bugfix)</h3>
+                        <span class="text-xs bg-rose-200 text-rose-800 px-2 py-1 rounded font-medium">内循环实战</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-sm text-slate-600 mb-3"><strong>适用时机：</strong> 发现线上 Bug。强迫 AI 先写出“能复现这个 Bug”的测试，然后再去改业务代码。</p>
+                        <div class="bg-slate-900 rounded-xl p-4 font-mono text-sm text-rose-300 relative group">
+                            <button onclick="app.copyText(this)" class="absolute right-2 top-2 bg-slate-700 hover:bg-slate-600 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">复制 Prompt</button>
+                            <pre class="whitespace-pre-wrap">/opsx:propose 系统出现 [XXX] 的 Bug。请不要直接去改业务代码。第一步：在 spec 中用 GIVEN/WHEN/THEN 格式写出确切的复现路径。第二步：在 tasks.md 中，将“编写一个会标红的失败验收测试”作为 Task 1，将“修复业务代码直到测试变绿”作为 Task 2。</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ & Troubleshooting -->
+            <h2 class="text-xl font-bold text-slate-800 mb-6 border-b border-slate-200 pb-2">🔥 常见死局与破局方案 (Troubleshooting)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- FAQ 1 -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-rose-500"></div>
+                    <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><span class="text-rose-500">Q:</span> AI 在 TDD 内循环里无限报错、死循环了怎么办？</h4>
+                    <p class="text-sm text-slate-600 mb-3"><strong>场景：</strong> AI 改了代码 -&gt; 测试报错 -&gt; 抓日志再改 -&gt; 报了新的错，陷入循环且改得面目全非。</p>
+                    <div class="bg-slate-50 p-3 rounded text-sm text-slate-700 border border-slate-100">
+                        <strong>🎯 破局：</strong> 立刻按下 <code>Ctrl+C</code> 中断 AI。使用 <code>/undo</code> 撤销最近的疯狂修改。这意味着当前的 <code>tasks.md</code> 粒度太粗了。人工打开 <code>tasks.md</code>，把那个一直失败的 Task 拆解成更小的 3 个子任务，再执行 <code>/opsx:apply</code>。
+                    </div>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-amber-500"></div>
+                    <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><span class="text-amber-500">Q:</span> 导入外部 PRD 后，AI 严重幻觉、拆的任务全乱了？</h4>
+                    <p class="text-sm text-slate-600 mb-3"><strong>场景：</strong> 丢给 AI 一个 50 页的巨型 PDF/Markdown 需求文档，导致上下文窗口爆炸，AI 开始胡言乱语。</p>
+                    <div class="bg-slate-50 p-3 rounded text-sm text-slate-700 border border-slate-100">
+                        <strong>🎯 破局：</strong> 永远不要让 AI 一次吞下整个“大象”。人工将 PRD 拆分为多个 Epic (史诗)。每次提 Proposal 时，<strong>只给局部的 Story 级上下文</strong>。例如：<code>/opsx:propose 仅阅读 @PRD.md 的 2.1 章节（用户登录部分），生成此部分的 tasks。</code>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-indigo-500"></div>
+                    <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><span class="text-indigo-500">Q:</span> 外循环 Diff 裁判一直亮红灯，打回重写？</h4>
+                    <p class="text-sm text-slate-600 mb-3"><strong>场景：</strong> 代码能跑通（内循环正常），但在第 7 步 <code>/opsx:verify</code> 时，语义引擎判定代码实现偏离了 PRD。</p>
+                    <div class="bg-slate-50 p-3 rounded text-sm text-slate-700 border border-slate-100">
+                        <strong>🎯 破局：</strong> 仔细阅读 Gap Report。如果是 AI 漏了边缘情况（如忘记判空），让其修补即可。如果是因为<strong>技术上确实无法实现原始 PRD 的设想</strong>（比如接口不支持），则必须人工介入，回退到 <strong>阶段一 (Step 2)</strong>，手动修改 <code>proposal.md</code> 更新需求以向现实妥协。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-10 text-center border-t border-slate-800 mt-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <p class="mb-2 font-semibold">👨‍🏫 SDAIC 核心研发规范编委会 出品</p>
+            <p class="text-sm mb-4">"将团队的研发智慧，变成 AI 的永久肌肉记忆。"</p>
+            <div class="flex justify-center space-x-4 text-xs">
+                <span class="bg-slate-800 px-2 py-1 rounded">OpenSpec v1.2</span>
+                <span class="bg-slate-800 px-2 py-1 rounded">SDAIC 双循环防腐架构</span>
+            </div>
+        </div>
+    </footer>
+
+    <button id="download-btn" class="fixed bottom-8 right-8 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-full shadow-2xl flex items-center transition-transform hover:scale-105 z-50 ring-4 ring-indigo-300/50" style="display: none;">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+        下载此白皮书 (HTML)
+    </button>
+
+    <script>
+        // Setup Mermaid Configuration before initialization
+        mermaid.initialize({ 
+            startOnLoad: false, 
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#f1f5f9',
+                primaryTextColor: '#1e293b',
+                primaryBorderColor: '#cbd5e1',
+                lineColor: '#64748b',
+                secondaryColor: '#f8fafc',
+                tertiaryColor: '#fff'
+            }
+        });
+
+        const app = {
+            state: { activeTab: 'dashboard', activeStep: 0, chartsInitialized: false, mermaidInitialized: false },
+            
+            data: {
+                steps: [
+                    {
+                        badge: "Steps 1~3 | Intent Space (需求域)",
+                        title: "阶段一：意图对齐与设计降维",
+                        desc: "构筑 SDAIC 的“大前提”。在此阶段，所有操作都处于需求域，严禁编写业务代码，只做逻辑澄清。",
+                        points: [
+                            "<strong>1. 注入原始规约：</strong> 输入一句话需求或长篇外部 PRD 文档（作为原始基准）。",
+                            "<strong>2. AI 生成结构化 PRD：</strong> 补全边界、场景，输出 <code>proposal.md</code>。✋ 触发<strong class='text-red-600'>第一次人工审批门禁 (HITL)</strong>。",
+                            "<strong>3. 制定工程执行计划：</strong> AI 架构师将 PRD 翻译为 <code>tasks.md</code>。✋ 触发<strong class='text-red-600'>第二次人工审批</strong>，审查技术栈与接口契约。"
+                        ],
+                        code: "openspec init --tools opencode\n/opsx:propose 阅读 @docs/V2_需求文档.pdf，梳理核心实体并拆解研发 Tasks"
+                    },
+                    {
+                        badge: "Steps 4~5 | Implementation Space (实现域)",
+                        title: "阶段二：TDD 内循环与构建自愈",
+                        desc: "进入“内循环 (Inner-Loop)”。这是保证代码“高可用性 (Usability)”的高频迭代圈。",
+                        points: [
+                            "<strong>4. AI 编码执行：</strong> 多 Agent 团队（如 <code>@backend-engineer</code>）按计划同步编写业务代码与 ATDD 测试脚手架。",
+                            "<strong>5. 自动化测试与自我修复：</strong> CI/CD 触发测试。若红灯报错，AI 会<strong>自动提取错误堆栈 (Error Logs)</strong>，带入上下文自我修补代码，反复尝试直到全量 Pass。",
+                            "<strong class='text-emerald-600'>规则：代码必须 100% 绿灯跑通，才能获准流转到下一领域的验证。</strong>"
+                        ],
+                        code: "# 召唤测试专员生成带断言的 ATDD 测试文件\nulw @qa 根据刚生成的模块 Specs 生成 Jest 测试用例\n\n# AI 自动进入“跑测试-抓Log-改代码”的内循环\n/opsx:apply"
+                    },
+                    {
+                        badge: "Steps 6~7 | Verification Space (验证域)",
+                        title: "阶段三：宏观校验与 LLM 语义裁判",
+                        desc: "核心护城河：进入“外循环 (Outer-Loop)”。跑通代码不代表做对了需求，系统将进行严格的语义防腐。",
+                        points: [
+                            "<strong>6. 源码逆向解析：</strong> AI 扫描 AST (抽象语法树)，<strong>反向提取</strong>真实的业务逻辑，生成《现状事实文档 (Actual Docs)》。",
+                            "<strong>7. 语义 Diff 裁判引擎：</strong> 将 [Step 2 的产品初衷 PRD] 与 [Step 6 的现状事实 Docs] 投喂给 LLM 裁判。裁判将基于智能路由矩阵决定打回重做还是放行。",
+                            "如果 AI 偷偷漏写了功能，或过度设计了无用逻辑，将在这里被无情拦截。"
+                        ],
+                        code: "# OpenSpec 引擎内置的终极验证器，自动触发逆向与语义比对\n/opsx:verify --semantic-diff"
+                    },
+                    {
+                        badge: "Step 8 | Delivery",
+                        title: "阶段四：合并交付与知识沉淀",
+                        desc: "当双循环（内保可用，外保意图）皆验证无误后，系统回到人工控制节点。",
+                        points: [
+                            "<strong>8. 归档合并与规范沉淀：</strong> 开发者进行 Final Code Review，完成 PR 合并。",
+                            "调用 <code>archive</code> 指令，系统将抽取本次开发中的坑（如：金额精度问题、特殊库的引入），将其凝练为 Markdown 并存入 <code>.openspec/specs/</code> 全局知识库。",
+                            "<strong class='text-amber-600'>飞轮效应：随着项目迭代，AGENTS.md 与 Specs 会越来越厚，AI 犯同样错误的概率将降至 0。</strong>"
+                        ],
+                        code: "# 将经过实战检验的业务知识持久化到全局库\n/opsx:archive"
+                    }
+                ],
+                commands: [
+                    { cmd: '/opsx:propose', context: '拿到杂乱需求或 PRD 时', desc: '禁止直接敲代码。AI 先输出 proposal、specs 与 tasks 设计树（需求域）。' },
+                    { cmd: '/opsx:apply', context: 'PRD/计划 人工审核通过后', desc: 'AI 读取修改后的 tasks.md 启动内循环，执行代码修改与测试自愈，直至全量 Pass。' },
+                    { cmd: '/opsx:verify', context: '代码测试全绿准备提交前', desc: '触发外循环：逆向代码逻辑，与原始 PRD 进行语义 Diff 裁判，决定打回或放行。' },
+                    { cmd: '/opsx:archive', context: '功能闭环，代码验收合并后', desc: 'AI 自动提取本次踩坑经验，合并到全局 specs 形成永久活文档，实现知识沉淀。' }
+                ]
+            },
+
+            init() {
+                this.renderStep(0);
+                this.renderCommands();
+                this.initCharts(); 
+            },
+
+            switchTab(tabId) {
+                this.state.activeTab = tabId;
+                document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+                const targetSec = document.getElementById('sec-' + tabId);
+                if (targetSec) {
+                    targetSec.classList.remove('hidden');
+                }
+                
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('tab-active', 'text-white', 'border-amber-500');
+                    btn.classList.add('text-indigo-300', 'border-transparent');
+                });
+                const activeBtn = document.getElementById('tab-' + tabId);
+                if(activeBtn) {
+                    activeBtn.classList.add('tab-active', 'text-white', 'border-amber-500');
+                    activeBtn.classList.remove('text-indigo-300', 'border-transparent');
+                    // 新增：移动端点击 Tab 时，平滑滚动使其居中，防止屏幕截断
+                    activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+
+                // Init charts if Dashboard is active
+                if (tabId === 'dashboard' && !this.state.chartsInitialized) {
+                    this.initCharts();
+                }
+                // Run Mermaid rendering only when the workflow tab is shown so bounding boxes compute correctly
+                if (tabId === 'workflow' && !this.state.mermaidInitialized) {
+                    setTimeout(() => {
+                        mermaid.init(undefined, document.querySelectorAll('.mermaid'));
+                        this.state.mermaidInitialized = true;
+                    }, 50);
+                }
+            },
+
+            selectStep(index) {
+                this.state.activeStep = index;
+                document.querySelectorAll('.step-card').forEach((btn, i) => {
+                    if (i === index) { 
+                        btn.classList.add('step-active'); 
+                        btn.classList.remove('hover:border-amber-300'); 
+                    } else { 
+                        btn.classList.remove('step-active'); 
+                        btn.classList.add('hover:border-amber-300'); 
+                    }
+                });
+                this.renderStep(index);
+            },
+
+            renderStep(index) {
+                const step = this.data.steps[index];
+                let pointsHtml = step.points.map(p => `<li class="mb-3">${p}</li>`).join('');
+                
+                const html = `
+                    <div class="mb-2"><span class="bg-amber-200 text-amber-900 text-xs font-bold px-2 py-1 rounded">${step.badge}</span></div>
+                    <h2 class="text-2xl font-bold text-slate-800 mb-3">${step.title}</h2>
+                    <p class="text-slate-600 mb-6 font-medium">${step.desc}</p>
+                    <ul class="text-sm text-slate-700 list-disc pl-5 mb-6">${pointsHtml}</ul>
+                    <div class="bg-slate-900 rounded-xl p-4 font-mono text-sm text-green-400 shadow-inner relative group">
+                        <button onclick="app.copyText(this)" class="absolute right-2 top-2 bg-slate-700 hover:bg-slate-600 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition">复制</button>
+                        <pre class="whitespace-pre-wrap">${step.code}</pre>
+                    </div>
+                `;
+                document.getElementById('step-content-container').innerHTML = html;
+            },
+
+            renderCommands(filterText = '') {
+                const tbody = document.getElementById('command-list');
+                const noResult = document.getElementById('no-cmd-found');
+                tbody.innerHTML = '';
+                
+                const filtered = this.data.commands.filter(cmd => 
+                    (cmd.cmd + cmd.context + cmd.desc).toLowerCase().includes(filterText.toLowerCase())
+                );
+
+                if (filtered.length === 0) {
+                    tbody.classList.add('hidden'); 
+                    noResult.classList.remove('hidden');
+                } else {
+                    tbody.classList.remove('hidden'); 
+                    noResult.classList.add('hidden');
+                    filtered.forEach(item => {
+                        tbody.innerHTML += `
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-mono font-bold text-amber-600">${item.cmd}</td>
+                                <td class="px-6 py-4 text-sm text-slate-800 font-medium">${item.context}</td>
+                                <td class="px-6 py-4 text-sm text-slate-600">${item.desc}</td>
+                            </tr>
+                        `;
+                    });
+                }
+            },
+
+            filterCommands() {
+                const val = document.getElementById('cmd-search').value;
+                this.renderCommands(val);
+            },
+
+            copyText(btn) {
+                const pre = btn.nextElementSibling;
+                navigator.clipboard.writeText(pre.innerText).then(() => {
+                    const orig = btn.innerText; 
+                    btn.innerText = '已复制'; 
+                    btn.classList.add('bg-emerald-600', 'text-white');
+                    setTimeout(() => { 
+                        btn.innerText = orig; 
+                        btn.classList.remove('bg-emerald-600', 'text-white'); 
+                    }, 2000);
+                });
+            },
+
+            initCharts() {
+                const ctxDefect = document.getElementById('defectChart');
+                const ctxTime = document.getElementById('timeChart');
+                if (!ctxDefect || !ctxTime) return;
+
+                new Chart(ctxDefect, {
+                    type: 'bar',
+                    data: {
+                        labels: ['传统对话式 AI 编程', 'SDAIC 规范驱动模式'],
+                        datasets: [{
+                            label: '需求偏离与返工率 (%)',
+                            data: [65, 8],
+                            backgroundColor: [
+                                'rgba(148, 163, 184, 0.6)', 
+                                'rgba(217, 119, 6, 0.8)' 
+                            ],
+                            borderColor: [
+                                'rgba(148, 163, 184, 1)',
+                                'rgba(217, 119, 6, 1)'
+                            ],
+                            borderWidth: 1,
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.parsed.y + '% 预估返工率';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: { stepSize: 20 }
+                            }
+                        }
+                    }
+                });
+
+                new Chart(ctxTime, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['编写与审核 Spec', 'AI 自动编码与自愈', '外循环验证与裁判', '环境部署'],
+                        datasets: [{
+                            data: [35, 45, 15, 5],
+                            backgroundColor: [
+                                '#F59E0B', 
+                                '#3B82F6', 
+                                '#10B981', 
+                                '#94A3B8'  
+                            ],
+                            borderWidth: 0,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    boxWidth: 12,
+                                    font: { size: 12 }
+                                }
+                            }
+                        },
+                        cutout: '65%'
+                    }
+                });
+
+                this.state.chartsInitialized = true;
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+
+        document.getElementById('download-btn').addEventListener('click', function() {
+            const btn = this;
+            const originalDisplay = btn.style.display;
+            btn.style.display = 'none';
+
+            const htmlContent = document.documentElement.outerHTML;
+            btn.style.display = originalDisplay;
+
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            
+            a.href = url;
+            a.download = 'OpenSpec_SDAIC_Architecture_Whitepaper.html';
+            document.body.appendChild(a);
+            a.click();
+            
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+    </script>
+
+<div class="mermaidTooltip" style="opacity: 0;"></div></body></html>

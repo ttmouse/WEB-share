@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI互动资讯文章 Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #eef2f7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+      color: #1f2937;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .phone {
+      width: 100%;
+      max-width: 430px;
+      height: min(920px, calc(100vh - 48px));
+      background: #fff;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(15,23,42,.14);
+      overflow: hidden;
+      border-radius: 28px;
+      border: 1px solid rgba(15,23,42,.06);
+    }
+
+    .article-view {
+      height: 100%;
+      background: #fff;
+      display: block;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .article-wrap {
+      padding: 18px 18px 28px;
+    }
+
+    .meta { font-size: 12px; color: #6b7280; margin-bottom: 10px; }
+    h1 { font-size: 28px; line-height: 1.35; margin: 0 0 14px; font-weight: 800; }
+
+    .ai-inline {
+      margin: 16px 0 18px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #f5f8ff;
+      border: 1px solid #dbe7ff;
+    }
+    .ai-inline .label { font-size: 12px; font-weight: 800; color: #2563eb; margin-bottom: 6px; }
+    .ai-inline .text { font-size: 14px; line-height: 1.8; color: #334155; }
+
+    .article-body {
+      font-size: 17px;
+      line-height: 2;
+      color: #374151;
+    }
+    .article-body p { margin: 18px 0; }
+
+    .entry-tip-title {
+      margin: 28px 0 8px;
+      font-size: 14px;
+      color: #6b7280;
+      font-weight: 700;
+    }
+    .entry-tip {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.7;
+    }
+
+    .enter-feed-trigger {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+      color: #fff;
+      cursor: pointer;
+    }
+    .enter-feed-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+    .enter-feed-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(255,255,255,.78);
+    }
+    .enter-feed-arrow {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .feed-overlay {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      transition: .26s ease;
+      z-index: 40;
+      border-radius: inherit;
+      overflow: hidden;
+    }
+    .feed-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .feed-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 14px 10px;
+      color: #fff;
+      background: linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.18) 100%);
+    }
+    .feed-back {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,.12);
+      cursor: pointer;
+      position: relative;
+    }
+    .feed-header-title {
+      font-size: 14px;
+      font-weight: 700;
+      opacity: .92;
+    }
+
+    .feed-shell {
+      height: 100%;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      background: #000;
+      scrollbar-width: none;
+    }
+    .feed-shell::-webkit-scrollbar { display: none; }
+
+    .feed-card {
+      position: relative;
+      height: 100%;
+      scroll-snap-align: start;
+      padding: 78px 18px 108px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+      background: radial-gradient(circle at top left, rgba(96,165,250,.22), transparent 34%), linear-gradient(180deg, #0f172a 0%, #111827 48%, #030712 100%);
+    }
+    .feed-card.alt {
+      background: radial-gradient(circle at top left, rgba(16,185,129,.20), transparent 34%), linear-gradient(180deg, #082f49 0%, #0f172a 46%, #020617 100%);
+    }
+    .feed-card.third {
+      background: radial-gradient(circle at top left, rgba(168,85,247,.18), transparent 34%), linear-gradient(180deg, #1f1135 0%, #111827 46%, #020617 100%);
+    }
+
+    .feed-top .meta {
+      color: rgba(255,255,255,.68);
+      margin-bottom: 8px;
+    }
+    .feed-title {
+      font-size: 30px;
+      line-height: 1.34;
+      margin: 0 0 14px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+    .feed-summary {
+      font-size: 16px;
+      line-height: 1.9;
+      color: rgba(255,255,255,.84);
+      margin: 0 0 14px;
+      max-width: 320px;
+    }
+
+    .feed-side {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+    }
+    .side-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,.88);
+      font-size: 11px;
+    }
+    .side-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      position: relative;
+    }
+
+    .feed-bottom {
+      padding-right: 64px;
+    }
+    .feed-note {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      font-size: 13px;
+      color: rgba(255,255,255,.86);
+      line-height: 1.7;
+      backdrop-filter: blur(8px);
+    }
+    .feed-note strong {
+      font-weight: 700;
+      color: #fff;
+    }
+    .feed-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .feed-btn {
+      flex: 1;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: #fff;
+      color: #111827;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .feed-btn.light {
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.16);
+    }
+    .swipe-tip {
+      margin-top: 14px;
+      color: rgba(255,255,255,.0);
+      font-size: 12px;
+      text-align: center;
+      transition: opacity .25s ease;
+      opacity: 0;
+    }
+    .feed-card:first-child .swipe-tip {
+      opacity: 1;
+      color: rgba(255,255,255,.62);
+    }
+
+    .float-ai {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(37,99,235,.35);
+      z-index: 30;
+      user-select: none;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .float-ai.hidden { opacity: 0; pointer-events: none; }
+
+    .feed-global-ai {
+      position: absolute;
+      right: 18px;
+      top: 84px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.14);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      z-index: 45;
+      opacity: 0;
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.18);
+      transition: .22s ease;
+    }
+    .feed-global-ai.show { opacity: 1; pointer-events: auto; }
+
+    .float-tip {
+      position: absolute;
+      right: 88px;
+      bottom: 34px;
+      background: #111827;
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      max-width: 170px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: .2s;
+      pointer-events: none;
+      z-index: 31;
+    }
+    .float-tip.show { opacity: 1; transform: translateY(0); }
+
+    .sheet-mask {
+      position: absolute;
+      inset: 0;
+      background: rgba(15,23,42,.26);
+      opacity: 0;
+      pointer-events: none;
+      transition: .22s;
+      z-index: 19;
+    }
+    .sheet-mask.show { opacity: 1; pointer-events: auto; }
+    .sheet {
+      display: flex;
+      flex-direction: column;
+      max-height: min(78vh, 760px);
+      overflow: hidden;
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: auto;
+      background: #fff;
+      border-radius: 22px;
+      padding: 14px 14px 16px;
+      box-shadow: 0 16px 40px rgba(0,0,0,.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: .24s;
+      z-index: 50;
+      border: 1px solid #e5e7eb;
+      transform: translateY(20px);
+    }
+    .sheet.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .sheet-body { flex: 1; overflow-y: auto; padding-right: 2px; }
+    .sheet-footer { padding-top: 12px; border-top: 1px solid #e5e7eb; margin-top: 12px; }
+    .sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .sheet-title { font-size: 15px; font-weight: 800; }
+    .close {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f3f4f6;
+      color: #6b7280;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .input-row { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+    .input { flex: 1; background: #f3f4f6; border-radius: 16px; padding: 12px 14px; color: #6b7280; font-size: 14px; line-height: 1.5; }
+    .mic {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: #111827;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .sub { font-size: 12px; color: #6b7280; margin-bottom: 8px; line-height: 1.6; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { padding: 10px 12px; border-radius: 999px; background: #f8fafc; border: 1px solid #e5e7eb; font-size: 13px; line-height: 1.5; color: #111827; }
+    .advisor-primary { padding: 16px; border-radius: 18px; background: linear-gradient(180deg,#2563eb 0%,#1d4ed8 100%); color: #fff; cursor: pointer; box-shadow: 0 8px 20px rgba(37,99,235,.18); }
+    .advisor-primary:hover { transform: translateY(-1px); }
+    .advisor-grid { display: grid; gap: 10px; margin: 12px 0; }
+    .advisor-item { padding: 12px 14px; border-radius: 14px; background: #fff; border: 1px solid #dbe7ff; color: #334155; cursor: pointer; transition: .18s ease; box-shadow: 0 2px 8px rgba(15,23,42,.04); }
+    .advisor-item:hover { border-color: #93c5fd; background: #f8fbff; }
+    .advisor-insight { padding: 14px; border-radius: 16px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; cursor: pointer; }
+
+    .voice-bar {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      bottom: 92px;
+      width: min(250px, calc(100% - 80px));
+      background: #111827;
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s;
+      z-index: 52;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.6;
+      box-shadow: 0 12px 30px rgba(0,0,0,.24);
+    }
+    .voice-bar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (max-width: 520px) {
+      body {
+        padding: 0;
+        display: block;
+      }
+
+      .phone {
+        max-width: none;
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="article-view">
+      <div class="article-wrap">
+        <div class="meta">融易算财税观察 · 今天 08:30 · 来自企微服务群</div>
+        <h1>连续零申报 6 个月，会不会触发税务异常？</h1>
+
+        <div class="ai-inline">
+          <div class="label">AI 已为你标出重点（结合你的企业）</div>
+          <div class="text">基于你当前“跨境电商 + Stripe 收款 + 最近开始招聘运营”的企业上下文，这篇文章和你当前经营阶段高度相关。建议重点关注：① Stripe 收款是否已构成真实经营；② 招人后工资与社保链路是否同步形成风险；③ 是否该从零申报切换到轻量申报。</div>
+        </div>
+
+        <div class="article-body">
+          <p>很多老板会误以为，只要公司暂时没有开票，就可以一直零申报。这个理解只对了一半。税务系统现在看的，早就不只是发票本身，而是企业是否已经进入真实经营状态。</p>
+          <p>例如你已经开始有平台流水、Stripe 收款、员工工资、合同履约，哪怕收入还不稳定，持续零申报都会让系统判断出现明显偏差。</p>
+          <p>真正的风险不在“报零”，而在于多个经营信号已经出现，但税务侧长期没有收入、成本、工资和票据的匹配关系。</p>
+          <p>一旦这种不一致持续累积，后续不仅可能触发税务异常，还可能顺着资金和人员轨迹延伸到社保、合同和跨境合规问题。</p>
+          <p>所以，对老板来说，这不是一个“财税知识点”，而是一个经营状态已经变化、但系统认知还没同步更新的问题。</p>
+        </div>
+
+        <div class="entry-tip-title">继续探索相关问题</div>
+        <div class="entry-tip">读完这篇后，不需要点按钮。继续向上多滑一次，就会从详情阅读自然切换到连续阅读模式。</div>
+
+        <div class="enter-feed-trigger" id="enterFeedTrigger">
+          <div>
+            <div class="enter-feed-title">继续上滑进入连续阅读</div>
+            <div class="enter-feed-desc">这里不是按钮，而是一个过渡区。用户在文章底部继续向上滑动时，进入全屏连续阅读 Feed。</div>
+          </div>
+          <div class="enter-feed-arrow"><i data-lucide="arrow-up-right" style="width:18px;height:18px"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feed-overlay" id="feedOverlay">
+    
+    <div class="feed-header">
+      <div class="feed-back" id="feedBack"><i data-lucide="arrow-left" style="width:18px;height:18px"></i></div>
+      <div class="feed-header-title"></div>
+      <div style="width:34px"></div>
+    </div>
+
+    <div class="feed-shell" id="feedShell">
+      <section class="feed-card third clone-card" aria-hidden="true">
+        <div class="feed-top">
+          <div class="meta">继续延展到跨境与合规协同</div>
+          <h2 class="feed-title">跨境收款、合同和税务申报，三条链路为什么要一起看？</h2>
+          <p class="feed-summary">很多老板会把这三件事分开处理，但一旦业务开始增长，这三条链路其实会共同定义你的经营状态。单看税务，往往会漏掉真正的问题。</p>
+          <p class="feed-summary">系统会把你继续引到这一层，是因为你已经不再只是“一个税务问题”，而是开始进入经营结构问题。</p>
+        </div>
+
+        <div class="feed-side">
+          <div class="side-item"><div class="side-icon"><i data-lucide="heart" style="width:18px;height:18px"></i></div><div>184</div></div>
+          <div class="side-item"><div class="side-icon"><i data-lucide="bookmark" style="width:18px;height:18px"></i></div><div>61</div></div>
+          <div class="side-item"><div class="side-icon"><i data-lucide="share-2" style="width:18px;height:18px"></i></div><div>分享</div></div>
+        </div>
+
+        <div class="feed-bottom">
+          <div class="feed-note"><strong>与你企业相关</strong> · 当前阅读已延展到跨境收款与合规协同问题</div>
+          <div class="feed-actions">
+            <div class="feed-btn">阅读全文</div>
+          </div>
+          <div class="swipe-tip"></div>
+        </div>
+      </section>
+
+      <section class="feed-card real-card" data-index="1">
+        <div class="feed-top">
+          <div class="meta">与你当前经营阶段持续相关</div>
+          <h2 class="feed-title">开始有收入后，如何从零申报切换到轻量申报？</h2>
+          <p class="feed-summary">当企业已经开始出现稳定平台流水、对公收款或人员工资时，继续按零申报处理，风险就不再只是税务本身，而是经营状态与申报状态的不一致。</p>
+          <p class="feed-summary">这一屏不是详情页，而是全屏摘要卡。你可以上滑切下一篇，也可以点开进入完整详情深读。</p>
+        </div>
+
+        <div class="feed-side">
+          <div class="side-item"><div class="side-icon"><i data-lucide="heart" style="width:18px;height:18px"></i></div><div>328</div></div>
+          <div class="side-item"><div class="side-icon"><i data-lucide="bookmark" style="width:18px;height:18px"></i></div><div>92</div></div>
+          <div class="side-item"><div class="side-icon"><i data-lucide="share-2" style="width:18px;height:18px"></i></div><div>分享</div></div>
+        </div>
+
+        <div class="feed-bottom">
+          <div class="feed-note"><strong>与你企业相关</strong> · 当前经营状态已接近申报切换阶段</div>
+          <div class="feed-actions">
+            <div class="feed-btn">阅读全文</div>
+          </div>
+          <div class="swipe-tip">继续上滑，看下一篇</div>
+        </div>
+      </section>
+
+      <section class="feed-card alt real-card" data-index="2">
+        <div class="feed-top">
+          <div class="meta">从申报问题延展到用工问题</div>
+          <h2 class="feed-title">开始招人后，社保和工资链路会不会同步形成风险？</h2>
+          <p class="feed-summary">如果企业已经开始招聘运营、销售或客服，即使收入规模还不大，也不应该只从税务视角看问题。工资、社保、劳动合同会一起决定你的合规状态。</p>
+          <p class="feed-summary">这一篇会从“零申报问题”自然延展到“用工风险问题”，帮助老板看到经营状态变化带来的第二层影响。</p>
+        </div>
+
+        <div class="feed-side">
+          <div class="side-item"><div class="side-icon"><i data-lucide="heart" style="width:18px;height:18px"></i></div><div>216</div></div>
+          <div class="side-item"><div class="side-icon"><i data-lucide="bookmark" style="width:18px;height:18px"></i></div><div>74</div></div>
+          <div class="side-item"><div class="side-icon"><i data-lucide="share-2" style="width:18px;height:18px"></i></div><div>分享</div></div>
+        </div>
+
+        <div class="feed-bottom">
+          <div class="feed-note"><strong>与你企业相关</strong> · 最近出现人员扩张信号，用工链路值得继续看</div>
+          <div class="feed-actions">
+            <div class="feed-btn">阅读全文</div>
+          </div>
+          <div class="swipe-tip"></div>
+        </div>
+      </section>
+
+      <section class="feed-card third real-card" data-index="3">
+        <div class="feed-top">
+          <div class="meta">继续延展到跨境与合规协同</div>
+          <h2 class="feed-title">跨境收款、合同和税务申报，三条链路为什么要一起看？</h2>
+          <p class="feed-summary">很多老板会把这三件事分开处理，但一旦业务开始增长，这三条链路其实会共同定义你的经营状态。单看税务，往往会漏掉真正的问题。</p>
+          <p class="feed-summary">系统会把你继续引到这一层，是因为你已经不再只是“一个税务问题”，而是开始进入经营结构问题。</p>
+        </div>
+
+        <div class="feed-side">
+          <div class="side-item"><div class="side-icon"><i data-lucide="heart" style="width:18px;height:18px"></i></div><div>184</div></div>
+          <div class="side-item"><div class="side-icon"><i data-lucide="bookmark" style="width:18px;height:18px"></i></div><div>61</div></div>
+          <div class="side-item"><div class="side-icon"><i data-lucide="share-2" style="width:18px;height:18px"></i></div><div>分享</div></div>
+        </div>
+
+        <div class="feed-bottom">
+          <div class="feed-note"><strong>与你企业相关</strong> · 当前阅读已延展到跨境收款与合规协同问题</div>
+          <div class="feed-actions">
+            <div class="feed-btn">阅读全文</div>
+          </div>
+          <div class="swipe-tip"></div>
+        </div>
+      </section>
+
+      <section class="feed-card clone-card" aria-hidden="true">
+        <div class="feed-top">
+          <div class="meta">与你当前经营阶段持续相关</div>
+          <h2 class="feed-title">开始有收入后，如何从零申报切换到轻量申报？</h2>
+          <p class="feed-summary">当企业已经开始出现稳定平台流水、对公收款或人员工资时，继续按零申报处理，风险就不再只是税务本身，而是经营状态与申报状态的不一致。</p>
+          <p class="feed-summary">这一屏不是详情页，而是全屏摘要卡。你可以上滑切下一篇，也可以点开进入完整详情深读。</p>
+        </div>
+
+        <div class="feed-side">
+          <div class="side-item"><div class="side-icon"><i data-lucide="heart" style="width:18px;height:18px"></i></div><div>328</div></div>
+          <div class="side-item"><div class="side-icon"><i data-lucide="bookmark" style="width:18px;height:18px"></i></div><div>92</div></div>
+          <div class="side-item"><div class="side-icon"><i data-lucide="share-2" style="width:18px;height:18px"></i></div><div>分享</div></div>
+        </div>
+
+        <div class="feed-bottom">
+          <div class="feed-note"><strong>与你企业相关</strong> · 当前经营状态已接近申报切换阶段</div>
+          <div class="feed-actions">
+            <div class="feed-btn">阅读全文</div>
+          </div>
+          <div class="swipe-tip">继续上滑，看下一篇</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="float-tip" id="floatTip">点击提问<br>长按语音输入</div>
+  <div class="float-ai" id="floatAi" title="点击提问，长按语音输入"><i data-lucide="sparkles" style="width:22px;height:22px"></i></div>
+  <div class="feed-global-ai" id="feedGlobalAi"><i data-lucide="bot" style="width:18px;height:18px"></i></div>
+
+  <div class="sheet-mask" id="sheetMask"></div>
+  <div class="sheet" id="sheet">
+    <div class="sheet-top">
+      <div class="sheet-title" id="sheetTitle">AI 追问</div>
+      <div class="close" id="closeBtn"><i data-lucide="x" style="width:16px;height:16px"></i></div>
+    </div>
+    <div class="sheet-body">
+    <div class="sub" id="sheetSub">已结合当前文章内容与企业上下文，系统猜你大概率会继续问这些问题：</div>
+    <div class="chips" id="sheetChips">
+      <div class="chip">我现在这种情况算真实经营吗？</div>
+      <div class="chip">Stripe 收款要怎么申报？</div>
+      <div class="chip">开始招人后风险会变大吗？</div>
+      <div class="chip">如果继续零申报，会触发什么异常？</div>
+    </div>
+    </div>
+    <div class="sheet-footer">
+      <div class="input-row">
+        <div class="input" id="sheetInput">继续追问：我现在应该先处理哪一步？</div>
+        <div class="mic"><i data-lucide="mic" style="width:18px;height:18px"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="voice-bar" id="voiceBar">正在语音输入…<br>松开后自动转成问题</div>
+
+  <script>
+    const floatAi = document.getElementById('floatAi');
+    const floatTip = document.getElementById('floatTip');
+    const sheet = document.getElementById('sheet');
+    const sheetMask = document.getElementById('sheetMask');
+    const closeBtn = document.getElementById('closeBtn');
+    const voiceBar = document.getElementById('voiceBar');
+    const feedOverlay = document.getElementById('feedOverlay');
+    const enterFeedTrigger = document.getElementById('enterFeedTrigger');
+    const feedBack = document.getElementById('feedBack');
+    const feedGlobalAi = document.getElementById('feedGlobalAi');
+    const sheetTitle = document.getElementById('sheetTitle');
+    const sheetInput = document.getElementById('sheetInput');
+    const sheetSub = document.getElementById('sheetSub');
+    const sheetChips = document.getElementById('sheetChips');
+    const feedShell = document.getElementById('feedShell');
+
+    let pressTimer = null;
+    let longPressed = false;
+    let mode = 'article';
+
+    function fillSheetForArticle() {
+      sheetTitle.textContent = 'AI 阅读顾问';
+      sheetSub.innerHTML = '<div style="font-size:12px;color:#2563eb;font-weight:800;margin-bottom:8px">最值得先问</div><div class="advisor-primary"><div style="font-size:17px;line-height:1.7;font-weight:800">你当前 Stripe 收款 + 已开始招人，是否已经不适合继续零申报？</div><div style="margin-top:8px;font-size:12px;opacity:.9">点击立即展开顾问分析</div></div><div class="advisor-grid"><div class="advisor-item">风险判断：当前真实经营风险等级处于哪一层？</div><div class="advisor-item">下一步动作：优先切换申报，还是先补工资与社保链路？</div><div class="advisor-item">服务建议：这一步适合自助处理，还是直接发起顾问服务？</div></div><div class="advisor-insight">交叉洞察：你当前的问题已经不是单一税务风险，而是收入增长、人员扩张、跨境收款三条链路同时变化，但当前服务模式仍停留在基础申报阶段。点击展开完整分析。</div>';
+      sheetChips.innerHTML = '';
+      sheetInput.textContent = '继续追问：我现在应该先处理哪一步？';
+    }
+
+    function fillSheetForArticle_legacy() {
+      sheetTitle.textContent = 'AI 追问';
+      sheetInput.textContent = '继续问：我现在这种情况算真实经营吗？';
+      sheetSub.textContent = '已结合当前文章内容与企业上下文，系统猜你大概率会继续问这些问题：';
+      sheetChips.innerHTML = `
+        <div class="chip">我现在这种情况算真实经营吗？</div>
+        <div class="chip">Stripe 收款要怎么申报？</div>
+        <div class="chip">开始招人后风险会变大吗？</div>
+        <div class="chip">如果继续零申报，会触发什么异常？</div>`;
+    }
+
+    function fillSheetForFeed() {
+      sheetTitle.textContent = '全局 AI';
+      sheetInput.textContent = '继续问：接下来还有哪些内容更适合我？';
+      sheetSub.textContent = '结合你当前连续阅读轨迹与企业画像，你可以继续从这些方向往下看：';
+      sheetChips.innerHTML = `
+        <div class="chip">继续推荐和我当前阶段最相关的内容</div>
+        <div class="chip">我现在最优先要处理哪一个风险？</div>
+        <div class="chip">把税务、用工、跨境问题串起来解释一下</div>
+        <div class="chip">直接推荐下一步适合我的服务方案</div>`;
+    }
+
+    function openSheet() {
+      if (mode === 'article') fillSheetForArticle();
+      else fillSheetForFeed();
+      sheet.classList.add('show');
+      sheetMask.classList.add('show');
+      floatTip.classList.remove('show');
+    }
+
+    function closeSheet() {
+      sheet.classList.remove('show');
+      sheetMask.classList.remove('show');
+    }
+
+    function startPress() {
+      longPressed = false;
+      pressTimer = setTimeout(() => {
+        longPressed = true;
+        voiceBar.classList.add('show');
+        floatTip.classList.remove('show');
+      }, 420);
+    }
+
+    function endPress() {
+      clearTimeout(pressTimer);
+      if (longPressed) {
+        setTimeout(() => {
+          voiceBar.classList.remove('show');
+          openSheet();
+        }, 320);
+      }
+    }
+
+    function bindAi(el) {
+      el.addEventListener('click', () => { if (!longPressed) openSheet(); });
+      el.addEventListener('mousedown', startPress);
+      el.addEventListener('mouseup', endPress);
+      el.addEventListener('mouseleave', endPress);
+      el.addEventListener('touchstart', startPress, { passive: true });
+      el.addEventListener('touchend', endPress);
+    }
+
+    bindAi(floatAi);
+    bindAi(feedGlobalAi);
+
+    function enterFeedMode() {
+      mode = 'feed';
+      feedOverlay.classList.add('show');
+      floatAi.classList.add('hidden');
+      floatTip.classList.remove('show');
+      feedGlobalAi.classList.add('show');
+      requestAnimationFrame(() => {
+        feedShell.scrollTop = feedShell.clientHeight;
+      });
+    }
+
+    let wheelAccum = 0;
+    let touchStartY = null;
+    const triggerTop = () => enterFeedTrigger.getBoundingClientRect().top;
+
+    window.addEventListener('wheel', (e) => {
+      if (mode !== 'article') return;
+      const nearBottom = triggerTop() < window.innerHeight - 120;
+      if (!nearBottom) {
+        wheelAccum = 0;
+        return;
+      }
+      if (e.deltaY > 0) {
+        wheelAccum += e.deltaY;
+        if (wheelAccum > 120) {
+          wheelAccum = 0;
+          enterFeedMode();
+        }
+      } else {
+        wheelAccum = 0;
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchstart', (e) => {
+      if (mode !== 'article') return;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      if (mode !== 'article' || touchStartY === null) return;
+      const nearBottom = triggerTop() < window.innerHeight - 120;
+      const endY = e.changedTouches[0].clientY;
+      const diff = touchStartY - endY;
+      touchStartY = null;
+      if (nearBottom && diff > 60) enterFeedMode();
+    }, { passive: true });
+
+    let isLoopAdjusting = false;
+
+    function maintainFeedLoop() {
+      if (!feedOverlay.classList.contains('show') || isLoopAdjusting) return;
+      const page = feedShell.clientHeight;
+      const max = page * 4;
+      if (feedShell.scrollTop <= page * 0.35) {
+        isLoopAdjusting = true;
+        feedShell.scrollTop = page * 3;
+        requestAnimationFrame(() => { isLoopAdjusting = false; });
+      } else if (feedShell.scrollTop >= max - page * 0.35) {
+        isLoopAdjusting = true;
+        feedShell.scrollTop = page;
+        requestAnimationFrame(() => { isLoopAdjusting = false; });
+      }
+    }
+
+    feedShell.addEventListener('scroll', maintainFeedLoop, { passive: true });
+
+    feedBack.addEventListener('click', () => {
+      mode = 'article';
+      feedOverlay.classList.remove('show');
+      floatAi.classList.remove('hidden');
+      feedGlobalAi.classList.remove('show');
+      closeSheet();
+    });
+
+    closeBtn.addEventListener('click', closeSheet);
+    sheetMask.addEventListener('click', closeSheet);
+
+    setTimeout(() => floatTip.classList.add('show'), 500);
+    setTimeout(() => floatTip.classList.remove('show'), 2800);
+  lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenSpec + Oh-My-OpenCode 实战指南</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #2D3748;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .tab-active {
+            border-bottom-width: 4px;
+            border-color: #D97706;
+            color: #D97706;
+            font-weight: 700;
+        }
+        .step-active {
+            background-color: #FEF3C7;
+            border-color: #D97706;
+            transform: scale(1.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .step-card {
+            transition: all 0.3s ease;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Chosen Palette: Warm Neutrals (Amber Accent, Slate Text, Off-white Background) -->
+    <!-- Application Structure Plan: A Single Page Application (SPA) utilizing a top-level tabbed navigation system. The structure is broken down into four logical areas based on the report: 1) Core Philosophy (Dashboard/Metrics), 2) The 5-Step Process (Interactive Stepper), 3) Use Case Scenarios (Cards), 4) Command Reference (Searchable List). This approach allows users to understand the 'Why' (metrics) before exploring the 'How' (steps & scenarios), providing a non-linear but highly logical learning path. -->
+    <!-- Visualization & Content Choices: 1. Bar Chart (Chart.js): Compares Traditional AI Coding vs OpenSpec SDD error rates to visually justify the methodology. 2. Doughnut Chart (Chart.js): Shows time distribution in SDD to set expectations. 3. Interactive Stepper: Replaces static lists to make the 5-stage pipeline explorable step-by-step. 4. Filterable List: Used for commands to ensure quick reference capability. Canvas is used strictly without SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <span class="text-2xl">📘</span>
+                    <span class="font-bold text-xl tracking-tight text-slate-800">OpenSpec <span class="text-amber-600">SDD</span> 指南</span>
+                </div>
+                <nav class="hidden md:flex space-x-8 h-full">
+                    <button onclick="app.switchTab('dashboard')" id="tab-dashboard" class="tab-btn tab-active text-slate-600 hover:text-amber-600 inline-flex items-center px-1 pt-1 border-b-4 border-transparent text-sm font-medium h-full transition-colors">核心理念</button>
+                    <button onclick="app.switchTab('workflow')" id="tab-workflow" class="tab-btn text-slate-600 hover:text-amber-600 inline-flex items-center px-1 pt-1 border-b-4 border-transparent text-sm font-medium h-full transition-colors">五步标准流</button>
+                    <button onclick="app.switchTab('scenarios')" id="tab-scenarios" class="tab-btn text-slate-600 hover:text-amber-600 inline-flex items-center px-1 pt-1 border-b-4 border-transparent text-sm font-medium h-full transition-colors">实战场景</button>
+                    <button onclick="app.switchTab('commands')" id="tab-commands" class="tab-btn text-slate-600 hover:text-amber-600 inline-flex items-center px-1 pt-1 border-b-4 border-transparent text-sm font-medium h-full transition-colors">命令速查</button>
+                </nav>
+                <div class="md:hidden">
+                    <select onchange="app.switchTab(this.value)" class="block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-amber-500 focus:border-amber-500 sm:text-sm rounded-md">
+                        <option value="dashboard">核心理念</option>
+                        <option value="workflow">五步标准流</option>
+                        <option value="scenarios">实战场景</option>
+                        <option value="commands">命令速查</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        <section id="sec-dashboard" class="tab-content block animate-fade-in">
+            <div class="mb-8">
+                <h1 class="text-3xl font-extrabold text-slate-900 mb-4">规范驱动开发 (SDD)：重新定义 AI 协作</h1>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    本区域展示了为什么我们需要引入 OpenSpec 和 Oh-My-OpenCode。传统的 AI 辅助编程往往缺乏约束，导致大量返工。通过“先规范，后编码”的心智模型，OpenSpec 充当项目的“真理之源”与合同，而 OpenCode 及多 Agent 团队则负责精准落地。以下数据可视化展示了 SDD 模式带来的效能转变。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="glass-panel rounded-xl p-6 shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2"><span>📊</span> 缺陷率对比预估</h3>
+                    <p class="text-sm text-slate-500 mb-4">规范驱动显著降低了需求偏离和代码返工的概率。</p>
+                    <div class="w-full flex justify-center items-center">
+                        <div class="chart-container">
+                            <canvas id="defectChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel rounded-xl p-6 shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2"><span>⏱️</span> SDD 时间精力分配</h3>
+                    <p class="text-sm text-slate-500 mb-4">前期规划投入增加，换来极其顺畅的 AI 自动编码与测试阶段。</p>
+                    <div class="w-full flex justify-center items-center">
+                        <div class="chart-container">
+                            <canvas id="timeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-md">
+                <div class="flex">
+                    <div class="flex-shrink-0 text-amber-500 text-xl">💡</div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-medium text-amber-800">核心三角模型</h3>
+                        <div class="mt-2 text-sm text-amber-700">
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>OpenSpec:</strong> 负责“说清楚要干啥”，产出 proposal、specs、tasks。</li>
+                                <li><strong>OpenCode:</strong> 开发者的 IDE 交互总入口。</li>
+                                <li><strong>Oh-My-OpenCode:</strong> 多 Agent 执行团队（@oracle 架构师、@backend-engineer 后端、@qa 测试）。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-workflow" class="tab-content hidden animate-fade-in">
+            <div class="mb-8">
+                <h1 class="text-3xl font-extrabold text-slate-900 mb-4">五步标准落地闭环</h1>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    本区域提供了一个交互式的工作流导航。SDD 的精髓在于严谨的步骤化执行。请点击下方的时间线节点，探索从项目初始化、规范提出，到多 Agent 协作执行，直至最终验证和归档的每一个关键动作。这种结构化的指引将帮助您建立规范化的 AI 研发肌肉记忆。
+                </p>
+            </div>
+
+            <div class="mb-10">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 md:space-x-4 relative">
+                    <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-slate-200 -z-10 transform -translate-y-1/2 rounded"></div>
+                    
+                    <button onclick="app.selectStep(0)" id="step-0" class="step-card step-active w-full md:w-1/5 bg-white border-2 border-slate-200 rounded-lg p-4 text-center z-10 cursor-pointer">
+                        <div class="text-2xl mb-2">⚙️</div>
+                        <div class="font-bold text-slate-800">1. 环境与配置</div>
+                    </button>
+                    <button onclick="app.selectStep(1)" id="step-1" class="step-card w-full md:w-1/5 bg-white border-2 border-slate-200 rounded-lg p-4 text-center z-10 cursor-pointer hover:border-amber-300">
+                        <div class="text-2xl mb-2">📝</div>
+                        <div class="font-bold text-slate-800">2. 创建变更</div>
+                    </button>
+                    <button onclick="app.selectStep(2)" id="step-2" class="step-card w-full md:w-1/5 bg-white border-2 border-slate-200 rounded-lg p-4 text-center z-10 cursor-pointer hover:border-amber-300">
+                        <div class="text-2xl mb-2">🤖</div>
+                        <div class="font-bold text-slate-800">3. 协作实现</div>
+                    </button>
+                    <button onclick="app.selectStep(3)" id="step-3" class="step-card w-full md:w-1/5 bg-white border-2 border-slate-200 rounded-lg p-4 text-center z-10 cursor-pointer hover:border-amber-300">
+                        <div class="text-2xl mb-2">✅</div>
+                        <div class="font-bold text-slate-800">4. 验收验证</div>
+                    </button>
+                    <button onclick="app.selectStep(4)" id="step-4" class="step-card w-full md:w-1/5 bg-white border-2 border-slate-200 rounded-lg p-4 text-center z-10 cursor-pointer hover:border-amber-300">
+                        <div class="text-2xl mb-2">📦</div>
+                        <div class="font-bold text-slate-800">5. 归档入库</div>
+                    </button>
+                </div>
+            </div>
+
+            <div id="step-content-container" class="glass-panel rounded-xl p-8 shadow-md border-t-4 border-t-amber-500">
+                <div id="step-title" class="text-2xl font-bold text-slate-800 mb-4"></div>
+                <div id="step-desc" class="text-slate-600 mb-6 leading-relaxed"></div>
+                <div class="bg-slate-800 rounded-lg p-4 font-mono text-sm text-green-400 overflow-x-auto shadow-inner">
+                    <pre id="step-code" class="whitespace-pre-wrap"></pre>
+                </div>
+                <div id="step-tips" class="mt-6 text-sm text-slate-500 bg-slate-50 p-4 rounded border border-slate-200"></div>
+            </div>
+        </section>
+
+        <section id="sec-scenarios" class="tab-content hidden animate-fade-in">
+            <div class="mb-8">
+                <h1 class="text-3xl font-extrabold text-slate-900 mb-4">三大实战场景</h1>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    本区域展示了 OpenSpec 在不同项目阶段的具体应用模式。无论是从零搭建的全新项目、在庞大遗留系统中安全地添加新功能，还是精准定位并修复复杂 Bug，SDD 都提供了针对性的最佳实践路径。请浏览下方卡片以获取不同场景下的核心策略。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <div class="bg-white rounded-xl shadow border border-slate-100 overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="bg-emerald-500 px-6 py-4">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">🌱 Greenfield 新项目</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 mb-4 text-sm h-16">目标：用 OpenSpec + OpenCode 从无到有搭一个应用（如电商 MVP 或 Todo 应用）。</p>
+                        <h4 class="font-bold text-slate-800 mb-2">关键路径：</h4>
+                        <ol class="list-decimal pl-5 text-sm text-slate-700 space-y-2 mb-4">
+                            <li><code>openspec init --tools opencode</code></li>
+                            <li><code>/opsx:new add-todo-crud</code></li>
+                            <li><code>/opsx:ff add-todo-crud</code> (生成设计文档)</li>
+                            <li>人工检查 proposal, spec, design, tasks</li>
+                            <li><code>/opsx:apply add-todo-crud</code></li>
+                            <li><code>/opsx:archive add-todo-crud</code></li>
+                        </ol>
+                        <div class="bg-slate-50 p-3 rounded text-xs text-slate-500 border border-slate-100">
+                            <strong>要点：</strong> 规划先行。tasks.md 是非常好的思考模板，一定要保证测试任务在 tasks 列表中。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow border border-slate-100 overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="bg-blue-500 px-6 py-4">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">🏗️ Brownfield 加新功能</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 mb-4 text-sm h-16">目标：为现有系统增加独立模块（如添加“暗黑模式”或“国际化”）。</p>
+                        <h4 class="font-bold text-slate-800 mb-2">关键路径：</h4>
+                        <ol class="list-decimal pl-5 text-sm text-slate-700 space-y-2 mb-4">
+                            <li><code>/opsx:explore</code> (探索现状, 梳理问题)</li>
+                            <li><code>/opsx:new add-dark-mode</code></li>
+                            <li>编写 <strong>Delta Spec</strong></li>
+                            <li><code>/opsx:apply add-dark-mode</code></li>
+                            <li><code>/opsx:verify</code> 手工回归</li>
+                            <li><code>/opsx:archive</code></li>
+                        </ol>
+                        <div class="bg-slate-50 p-3 rounded text-xs text-slate-500 border border-slate-100">
+                            <strong>要点：</strong> 强调 ADDED / MODIFIED 结构。对已有需求的修改一定要写 <code>Previously: ...</code> 标明改前状态。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow border border-slate-100 overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="bg-rose-500 px-6 py-4">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">🐛 Bug Fix 修缺陷</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 mb-4 text-sm h-16">目标：老项目精准修 Bug，避免引发新坑（如登录后偶发跳错页）。</p>
+                        <h4 class="font-bold text-slate-800 mb-2">关键路径：</h4>
+                        <ol class="list-decimal pl-5 text-sm text-slate-700 space-y-2 mb-4">
+                            <li>使用 explore 让 AI 定位本质</li>
+                            <li><code>/opsx:new fix-login-redirect</code></li>
+                            <li>编写包含 AC (验收条件) 的 Spec</li>
+                            <li>生成 ATDD 测试用例并确认标红失败</li>
+                            <li><code>/opsx:apply</code> 实施修复直到测试变绿</li>
+                            <li><code>/opsx:archive</code> 合并修复规范</li>
+                        </ol>
+                        <div class="bg-slate-50 p-3 rounded text-xs text-slate-500 border border-slate-100">
+                            <strong>要点：</strong> 测试驱动。先把 Bug 转化为 Spec 里的 GIVEN/WHEN/THEN，然后修复它。
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="sec-commands" class="tab-content hidden animate-fade-in">
+            <div class="mb-8">
+                <h1 class="text-3xl font-extrabold text-slate-900 mb-4">命令与规则速查</h1>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    本区域提供了一个支持实时检索的 OpenCode/OpenSpec 核心指令清单，以及关键配置指南。您可以在此快速查找各种操作所需的具体指令，从而提高与 AI Agent 团队协作的效率。利用下方输入框快速过滤所需信息。
+                </p>
+            </div>
+
+            <div class="mb-6">
+                <input type="text" id="cmd-search" placeholder="🔍 搜索指令 (如: apply, new, ulw...)" class="w-full md:w-1/2 px-4 py-3 border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent text-slate-800" onkeyup="app.filterCommands()">
+            </div>
+
+            <div class="bg-white rounded-xl shadow overflow-hidden">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider w-1/3">命令</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider w-1/3">作用与场景</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">最佳实践</th>
+                        </tr>
+                    </thead>
+                    <tbody id="command-list" class="bg-white divide-y divide-slate-200">
+                    </tbody>
+                </table>
+                <div id="no-cmd-found" class="hidden p-8 text-center text-slate-500">未找到匹配的命令。</div>
+            </div>
+
+            <div class="mt-8 bg-slate-800 rounded-xl p-6 text-white shadow-lg">
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><span>🧠</span> 关于 AGENTS.md 的必填规则</h3>
+                <p class="text-sm text-slate-300 mb-4">AGENTS.md 是项目的“大脑”，OpenCode 在执行前会读取它。务必包含以下结构：</p>
+                <div class="bg-slate-900 p-4 rounded font-mono text-xs text-amber-300 whitespace-pre-wrap">
+# 核心原则
+1. **先规范，后编码**：遇到非 trivial 变更，必须先通过 OpenSpec 创建变更。
+2. **单一变更，单一核心**：如 add-due-date，避免混合更新。
+3. **严格格式**：Requirement 下必须有 Scenario (GIVEN/WHEN/THEN)。
+4. **禁止事项**：禁止在生产代码出现 any，禁止越权修改 infra/。
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm text-slate-500">
+            <p>基于 OpenSpec & OpenCode 官方与社区实践指南构建。实践出真知，建议从修复小缺陷开始您的 SDD 之旅。</p>
+        </div>
+    </footer>
+
+    <script>
+        const app = {
+            state: {
+                activeTab: 'dashboard',
+                activeStep: 0,
+                chartsInitialized: false
+            },
+            
+            data: {
+                workflowSteps: [
+                    {
+                        title: "第一阶段：项目初始化与 Agent 配置",
+                        desc: "在项目根目录下，我们需要将 AI 助手“调教”成符合本项目规范的成员。确保安装了 Node.js (20.19+)、Bun 以及最新的 OpenSpec CLI。配置 .openspec/AGENTS.md 作为项目的核心规则库。",
+                        code: "# 初始化 OpenSpec 目录并自动绑定工具\nopenspec init --tools opencode\nopenspec update\n\n# 启动 OpenCode 并在交互界面执行初始化\nopencode\n/init",
+                        tips: "💡 提示：AGENTS.md 是灵魂，建议写明诸如“必须使用GIVEN/WHEN/THEN”、“禁止使用any类型”等硬性团队规范。"
+                    },
+                    {
+                        title: "第二阶段：创建变更 (The Spec Stage)",
+                        desc: "切忌直接对 AI 说“帮我写个登录页”。相反，将这个意图封装为一个 Change。这一步的核心是生成并审核四个关键文档：proposal.md (背景/范围), spec.md (验收条件 AC), design.md (技术方案), tasks.md (任务拆解)。",
+                        code: "# 创建变更脚手架\n/opsx:new add-user-auth\n\n# 一键快速生成所有规划文档 (若需求明确)\n/opsx:ff add-user-auth",
+                        tips: "💡 提示：在进行下一步之前，人类开发者必须花几分钟 Review 生成的 tasks.md，确保任务粒度在 15-30 分钟左右。"
+                    },
+                    {
+                        title: "第三阶段：多 Agent 协作实现 (Execution)",
+                        desc: "利用 Oh-My-OpenCode 的多角色机制。不要让一个模型干完所有事。可以先让 @oracle 架构师审查计划，再让 @backend-engineer 后端工程师按 tasks.md 一步步执行。",
+                        code: "# 引导架构师审查设计\nulw @oracle 请根据 openspec/changes/add-user-auth/ 制定实施计划\n\n# 自动化任务实施\n/opsx:apply add-user-auth\n\n# 或指定 Agent 执行单点任务\nulw @backend-engineer 按照 tasks.md 的第一阶段，实现用户注册 API",
+                        tips: "💡 提示：保持小步提交。如果 AI 走偏了，使用 Git 回滚或 OpenCode 的 /undo 命令及时纠正。"
+                    },
+                    {
+                        title: "第四阶段：ATDD 验收与验证 (Verify)",
+                        desc: "验收测试驱动开发（ATDD）。根据在 Spec 阶段编写的 GIVEN/WHEN/THEN 场景，要求 AI 首先生成验收测试脚手架，然后再跑自动化验证确保一切符合规范。",
+                        code: "# 让 QA 角色生成测试骨架\nulw @qa 根据 spec.md 为 add-user-auth 生成 Jest 验收测试脚本\n\n# 执行 OpenSpec 自动化验证机制\n/opsx:verify add-user-auth",
+                        tips: "💡 提示：验证阶段会检查：1. 任务是否全部勾选 2. 场景是否均已覆盖 3. 单元测试是否通过。"
+                    },
+                    {
+                        title: "第五阶段：归档与规范入库 (Archive)",
+                        desc: "当功能开发完成、测试通过并经过人工最终确认后，执行归档操作。这标志着变更的结束，并将增量规范正式沉淀为系统的全局事实。",
+                        code: "# 将本次变更合并至主规范并归档\n/opsx:archive add-user-auth\n\n# 批量归档并行完成的多个变更（仅限扩展模式）\n/opsx:bulk-archive",
+                        tips: "💡 提示：归档后，openspec/specs/ 目录将更新。之后无论谁加入项目，这里就是“最新权威说明书”。"
+                    }
+                ],
+                commands: [
+                    { cmd: '/opsx:explore', target: '探索现状 / 梳理问题 / 思考方案', desc: '用于老项目改造或修复杂 Bug 前，让 AI 先分析代码现状。' },
+                    { cmd: '/opsx:new <name>', target: '创建变更脚手架', desc: '新功能或修复的起点。生成 proposal/design/tasks/specs 目录。' },
+                    { cmd: '/opsx:ff <name>', target: '一键生成所有规划文档', desc: 'Fast-Forward。适用于需求明确、中小型规模的变更。' },
+                    { cmd: '/opsx:continue', target: '逐步生成下一个工件', desc: '适用于需求模糊，需要边探索边定方案，分步生成 spec -> design -> tasks。' },
+                    { cmd: '/opsx:apply <name>', target: '按 tasks 执行代码修改', desc: '真正的实施阶段。AI 读 task.md 开始改代码。' },
+                    { cmd: '/opsx:verify <name>', target: '一致性/完整性检查', desc: '对照 spec.md 检查逻辑是否覆盖，任务是否全勾。归档前必跑。' },
+                    { cmd: '/opsx:archive <name>', target: '合并增量规范，归档变更', desc: 'Change 收尾。规范并入主干，历史移入 archive 目录。' },
+                    { cmd: 'ulw @oracle <prompt>', target: '调用指定 Agent 解决架构问题', desc: '利用 Oh-My-OpenCode 功能，指定高推理模型做设计或 Review。' },
+                    { cmd: 'ulw @qa <prompt>', target: '生成/检查测试用例', desc: '指定 QA Agent 根据规范生成 ATDD 验收测试。' },
+                    { cmd: '/clear', target: '清空上下文', desc: '每次开始大任务前执行，防止旧对话污染当前任务推理。' },
+                    { cmd: '/undo', target: '撤销上一步 AI 修改', desc: '发现 AI 代码改崩了，立刻回退，并补充新的规范要求。' }
+                ]
+            },
+
+            init() {
+                this.renderStep(0);
+                this.renderCommands();
+                // Ensure correct initial tab styling
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('tab-active', 'text-amber-600');
+                    btn.classList.add('text-slate-600');
+                    if(btn.id === 'tab-dashboard') {
+                        btn.classList.add('tab-active', 'text-amber-600');
+                        btn.classList.remove('text-slate-600');
+                    }
+                });
+                // Initialize charts on first load since Dashboard is default
+                this.initCharts();
+            },
+
+            switchTab(tabId) {
+                this.state.activeTab = tabId;
+                
+                // Hide all sections
+                document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+                
+                // Show target section
+                const targetSec = document.getElementById('sec-' + tabId);
+                if(targetSec) {
+                    targetSec.classList.remove('hidden');
+                }
+
+                // Update tab styles
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('tab-active', 'text-amber-600');
+                    btn.classList.add('text-slate-600');
+                });
+                
+                const activeBtn = document.getElementById('tab-' + tabId);
+                if(activeBtn) {
+                    activeBtn.classList.add('tab-active', 'text-amber-600');
+                    activeBtn.classList.remove('text-slate-600');
+                }
+
+                // Init charts if navigating to dashboard
+                if (tabId === 'dashboard' && !this.state.chartsInitialized) {
+                    this.initCharts();
+                }
+            },
+
+            selectStep(index) {
+                this.state.activeStep = index;
+                
+                // Update button styles
+                document.querySelectorAll('.step-card').forEach((btn, i) => {
+                    if (i === index) {
+                        btn.classList.add('step-active');
+                        btn.classList.remove('hover:border-amber-300');
+                    } else {
+                        btn.classList.remove('step-active');
+                        btn.classList.add('hover:border-amber-300');
+                    }
+                });
+
+                this.renderStep(index);
+            },
+
+            renderStep(index) {
+                const step = this.data.workflowSteps[index];
+                document.getElementById('step-title').innerText = step.title;
+                document.getElementById('step-desc').innerText = step.desc;
+                document.getElementById('step-code').innerText = step.code;
+                document.getElementById('step-tips').innerText = step.tips;
+            },
+
+            renderCommands(filterText = '') {
+                const tbody = document.getElementById('command-list');
+                const noResult = document.getElementById('no-cmd-found');
+                tbody.innerHTML = '';
+                
+                const filtered = this.data.commands.filter(cmd => {
+                    const text = (cmd.cmd + cmd.target + cmd.desc).toLowerCase();
+                    return text.includes(filterText.toLowerCase());
+                });
+
+                if (filtered.length === 0) {
+                    tbody.classList.add('hidden');
+                    noResult.classList.remove('hidden');
+                } else {
+                    tbody.classList.remove('hidden');
+                    noResult.classList.add('hidden');
+                    filtered.forEach(item => {
+                        const tr = document.createElement('tr');
+                        tr.className = "hover:bg-amber-50 transition-colors";
+                        tr.innerHTML = `
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-mono font-bold text-amber-700">${item.cmd}</td>
+                            <td class="px-6 py-4 text-sm text-slate-900 font-medium">${item.target}</td>
+                            <td class="px-6 py-4 text-sm text-slate-500">${item.desc}</td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                }
+            },
+
+            filterCommands() {
+                const val = document.getElementById('cmd-search').value;
+                this.renderCommands(val);
+            },
+
+            initCharts() {
+                const ctxDefect = document.getElementById('defectChart');
+                const ctxTime = document.getElementById('timeChart');
+
+                if (!ctxDefect || !ctxTime) return;
+
+                // Chart 1: Bar Chart comparing traditional vs SDD
+                new Chart(ctxDefect, {
+                    type: 'bar',
+                    data: {
+                        labels: ['传统提示词编程', '规范驱动 (SDD)'],
+                        datasets: [
+                            {
+                                label: '需求偏离与返工率 (%)',
+                                data: [65, 15],
+                                backgroundColor: [
+                                    'rgba(148, 163, 184, 0.6)', 
+                                    'rgba(217, 119, 6, 0.8)' 
+                                ],
+                                borderColor: [
+                                    'rgba(148, 163, 184, 1)',
+                                    'rgba(217, 119, 6, 1)'
+                                ],
+                                borderWidth: 1,
+                                borderRadius: 4
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.parsed.y + '% 预估返工率';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: { stepSize: 20 }
+                            }
+                        }
+                    }
+                });
+
+                // Chart 2: Doughnut Chart for Time Allocation
+                new Chart(ctxTime, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['编写与审核 Spec', 'AI 自动编码执行', '验收与回归测试', '环境/配置部署'],
+                        datasets: [{
+                            data: [35, 45, 15, 5],
+                            backgroundColor: [
+                                '#F59E0B', 
+                                '#3B82F6', 
+                                '#10B981', 
+                                '#94A3B8'  
+                            ],
+                            borderWidth: 0,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    boxWidth: 12,
+                                    font: { size: 12 }
+                                }
+                            }
+                        },
+                        cutout: '65%'
+                    }
+                });
+
+                this.state.chartsInitialized = true;
+            }
+        };
+
+        // Initialize App on DOM Content Loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+    </script>
+</body>
+</html>

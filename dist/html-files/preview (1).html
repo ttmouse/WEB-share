@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>应急管理业务场景：属性、标签与字段分层</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --line-strong: #d1d5db;
+      --brand: #111827;
+      --accent: #eef2ff;
+      --accent-2: #ecfeff;
+      --good: #ecfdf5;
+      --warn: #fff7ed;
+      --bad: #fef2f2;
+      --purple: #f5f3ff;
+      --sky: #eff6ff;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+      --radius-lg: 28px;
+      --max: 1220px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(99,102,241,.08), transparent 26%),
+        radial-gradient(circle at top right, rgba(6,182,212,.08), transparent 22%),
+        var(--bg);
+      line-height: 1.65;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(99,102,241,.14), transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #3730a3;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
+
+    h1 {
+      font-size: 40px;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 18px 0 14px;
+    }
+
+    .lead {
+      max-width: 920px;
+      font-size: 17px;
+      color: #374151;
+      margin: 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .95fr;
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .panel p {
+      margin: 0 0 10px;
+      color: #374151;
+    }
+
+    .panel p:last-child { margin-bottom: 0; }
+
+    .section {
+      margin-top: 26px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .section h2 {
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+
+    .section-intro {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .grid-2, .grid-3, .grid-4 {
+      display: grid;
+      gap: 16px;
+    }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card h3, .card h4 {
+      margin: 0 0 10px;
+      line-height: 1.3;
+    }
+    .card h3 { font-size: 18px; }
+    .card h4 { font-size: 16px; }
+
+    .card p { margin: 0; color: #4b5563; }
+
+    .meta-line {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .pill.attr { background: var(--accent); color: #3730a3; }
+    .pill.tag { background: var(--accent-2); color: #155e75; }
+    .pill.state { background: #f1f5f9; color: #334155; }
+    .pill.device { background: #ecfccb; color: #3f6212; }
+    .pill.role { background: #fff7ed; color: #9a3412; }
+    .pill.risk { background: #fef2f2; color: #b91c1c; }
+
+    .compare {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .compare th, .compare td {
+      text-align: left;
+      vertical-align: top;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .compare th {
+      background: #f8fafc;
+      font-size: 14px;
+      color: #334155;
+      font-weight: 800;
+    }
+    .compare tr:last-child td { border-bottom: none; }
+
+    .list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: #374151;
+    }
+    .list li { margin: 6px 0; }
+
+    .formula {
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border: 1px dashed var(--line-strong);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-top: 16px;
+    }
+
+    .formula strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: start;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .step-no {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      background: #111827;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .bad-box, .good-box, .warn-box {
+      border-radius: 18px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+    }
+    .bad-box { background: var(--bad); }
+    .good-box { background: var(--good); }
+    .warn-box { background: var(--warn); }
+
+    .example-table {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    .example-table table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 880px;
+    }
+
+    .example-table th, .example-table td {
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .example-table th {
+      background: #f8fafc;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .example-table tr:last-child td { border-bottom: none; }
+
+    .case-stack {
+      display: grid;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .enterprise-case {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .case-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .case-title { margin: 0; font-size: 22px; line-height: 1.2; }
+    .case-sub { margin: 8px 0 0; color: #4b5563; font-size: 14px; }
+
+    .case-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-content: flex-start;
+      justify-content: flex-end;
+    }
+
+    .case-body {
+      display: grid;
+      grid-template-columns: 1.35fr .85fr;
+      gap: 0;
+    }
+
+    .case-main { padding: 20px 24px 24px; }
+    .case-side {
+      border-left: 1px solid var(--line);
+      background: #fafcff;
+      padding: 20px 20px 24px;
+    }
+
+    .field-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field-group {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .field-group h4 {
+      margin: 0;
+      padding: 14px 16px;
+      font-size: 15px;
+      border-bottom: 1px solid var(--line);
+      background: #f8fafc;
+    }
+
+    .field-list { padding: 0 16px; }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 100px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .field-row:last-child { border-bottom: none; }
+
+    .field-name {
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .field-value {
+      color: #111827;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .tags-box {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fff;
+      margin-top: 16px;
+    }
+
+    .tags-box h4,
+    .side-block h4,
+    .judge-box h4 { margin: 0 0 10px; font-size: 16px; }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .side-block {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fff;
+      margin-bottom: 14px;
+    }
+
+    .side-block:last-child { margin-bottom: 0; }
+
+    .mini-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #374151;
+      font-size: 14px;
+    }
+
+    .judge-box {
+      border: 1px dashed var(--line-strong);
+      border-radius: 18px;
+      padding: 16px;
+      background: #f8fafc;
+      margin-top: 14px;
+    }
+
+    .judge-box p { margin: 0; color: #475569; font-size: 14px; }
+
+    .footer-note {
+      margin-top: 20px;
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    @media (max-width: 1080px) {
+      .case-body { grid-template-columns: 1fr; }
+      .case-side { border-left: none; border-top: 1px solid var(--line); }
+      .field-groups { grid-template-columns: 1fr; }
+      .field-row { grid-template-columns: 92px 1fr; }
+      .field-row .pill { justify-self: start; }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      h1 { font-size: 32px; }
+      .wrap { padding: 18px 14px 56px; }
+      .hero, .section { padding: 22px; }
+      .case-head { flex-direction: column; }
+      .case-badges { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">应急管理业务场景版</div>
+      <h1>属性、标签与字段分层<br>在应急管理里到底怎么区分</h1>
+      <p class="lead">
+        真正的问题不是“这些词看起来像不像标签”，而是它们在业务里承担什么角色。涉粉尘、燃气、有限空间、房东、机械臂，这些大多不是运营标签，
+        而是监管事实层的输入。先分清事实、状态、判断、动作，后面的检查计划、风险评估、专家分派、看板口径才不会一起乱掉。
+      </p>
+      <div class="hero-grid">
+        <div class="panel">
+          <h3>先把结论说死</h3>
+          <p>描述企业客观有什么、现场存在什么、主体承担什么责任的，优先归为属性。</p>
+          <p>只有当系统要基于这些信息做出管理判断、分群、排序、提醒、督办时，才进入标签层。</p>
+          <div class="formula">
+            <strong>一句话公式</strong>
+            <div>属性回答：它是什么、有什么、处于什么状态。</div>
+            <div>标签回答：接下来该怎么管、优先管谁、需要触发什么动作。</div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>应急业务里最容易犯的错</h3>
+          <p>把监管对象分类、风险场景、设备设施，全都粗暴塞进“标签体系”。</p>
+          <p>结果是口径飘、规则写不出来、看板无法统一、AI 只能猜词，最后连专项检查名单都不可信。</p>
+          <div class="formula">
+            <strong>最关键的判断</strong>
+            <div>越靠近客观监管事实，越不要先做标签。</div>
+            <div>越靠近管理动作与优先级，越适合做标签。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>一、应急场景下，字段至少要拆成 5 层</h2>
+      <p class="section-intro">你现在缺的不是一个名词解释，而是一套不会把业务做歪的数据骨架。</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="meta-line">第 1 层</div>
+          <h3>主体基础属性</h3>
+          <p>企业是谁。名称、行业、片区、规模、地址、统一社会信用代码、主体角色，这些是企业身份底座。</p>
+        </div>
+        <div class="card">
+          <div class="meta-line">第 2 层</div>
+          <h3>监管对象属性</h3>
+          <p>企业在监管上属于哪类对象。工业企业、仓储物流、九小场所、出租房、沿街店铺、危化使用、房东主体等。</p>
+        </div>
+        <div class="card">
+          <div class="meta-line">第 3 层</div>
+          <h3>风险场景 / 作业属性</h3>
+          <p>现场客观存在什么危险工艺或危险场景。涉粉尘、有限空间、动火、燃气、高处作业、外包施工等。</p>
+        </div>
+        <div class="card">
+          <div class="meta-line">第 4 层</div>
+          <h3>设备设施属性</h3>
+          <p>现场到底有什么设备设施。机械臂、压力容器、除尘系统、报警器、喷淋、配电房、特种设备等。</p>
+        </div>
+        <div class="card">
+          <div class="meta-line">第 5 层</div>
+          <h3>管理结果 / 监管动作标签</h3>
+          <p>系统基于前四层算出的结论。重点监管对象、专项检查对象、整改滞后企业、夜查重点对象、专家复核对象等。</p>
+        </div>
+        <div class="card">
+          <div class="meta-line">关键原则</div>
+          <h3>先事实，后判断</h3>
+          <p>属性是输入，标签是输出。把输出层的东西提前做成输入，会让整个治理逻辑倒挂。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>二、你举的这些，到底属于什么</h2>
+      <p class="section-intro">别再笼统说“这是不是标签”。直接按业务角色落位。</p>
+      <div class="example-table">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 15%;">信息</th>
+              <th style="width: 17%;">优先归类</th>
+              <th style="width: 28%;">为什么</th>
+              <th style="width: 20%;">推荐字段形态</th>
+              <th style="width: 20%;">不要这么做</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>涉粉尘企业</strong></td>
+              <td><span class="pill risk">风险场景属性</span></td>
+              <td>它描述的是企业是否存在某类危险工艺或危险场景，不是主观判断，也不是管理动作。</td>
+              <td>是否涉粉尘、粉尘类型、是否可燃粉尘、是否有除尘系统</td>
+              <td>不要只存一个模糊标签“涉粉尘企业”就结束</td>
+            </tr>
+            <tr>
+              <td><strong>燃气企业</strong></td>
+              <td><span class="pill risk">风险场景属性</span> / <span class="pill attr">监管对象属性</span></td>
+              <td>这个词本身有歧义。可能是经营燃气，也可能只是使用燃气。监管逻辑完全不同。</td>
+              <td>是否使用燃气、是否经营燃气、燃气类型、用途、是否瓶装气</td>
+              <td>不要把“燃气企业”当成单一标准口径</td>
+            </tr>
+            <tr>
+              <td><strong>有限空间企业</strong></td>
+              <td><span class="pill risk">风险场景属性</span></td>
+              <td>不是企业这个法人本身“有限空间”，而是其场所、设备、工艺存在有限空间作业场景。</td>
+              <td>是否存在有限空间、有限空间类型、是否涉及审批作业、是否有监护制度</td>
+              <td>不要让表达替代结构化字段</td>
+            </tr>
+            <tr>
+              <td><strong>房东企业</strong></td>
+              <td><span class="pill role">主体角色属性</span></td>
+              <td>它描述的是主体在治理关系中的角色，核心是责任归属，不是危险工艺属性。</td>
+              <td>主体角色、是否出租、租户数量、是否多租户共场地、是否承担消防责任</td>
+              <td>不要把角色属性混进工艺风险标签</td>
+            </tr>
+            <tr>
+              <td><strong>有机械臂</strong></td>
+              <td><span class="pill device">设备设施属性</span></td>
+              <td>它描述的是现场设备条件。会影响检查项与风险计算，但本身不是最终结论。</td>
+              <td>是否有机械臂、数量、用途、是否人机协作、是否有围栏联锁</td>
+              <td>不要直接把它当作“高风险标签”</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>三、属性 vs 标签，在应急管理里最本质的区别</h2>
+      <p class="section-intro">不是“固定不固定”的区别，而是“描述对象”与“驱动动作”的区别。</p>
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th>属性</th>
+            <th>标签</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>本质</td>
+            <td>对监管对象、风险场景、设备设施、主体角色的事实描述</td>
+            <td>基于属性和行为做出的业务判断，用来驱动监管动作</td>
+          </tr>
+          <tr>
+            <td>回答的问题</td>
+            <td>它是什么？有什么？现场存在什么？谁负责？</td>
+            <td>谁该优先查？谁该夜查？谁该进专项？谁该督办？</td>
+          </tr>
+          <tr>
+            <td>来源</td>
+            <td>工商信息、企业填报、专家核查、设备清单、现场检查、制度资料</td>
+            <td>规则引擎、评分模型、隐患记录、整改记录、平台使用记录</td>
+          </tr>
+          <tr>
+            <td>是否能直接触发动作</td>
+            <td>通常不能直接，需要结合其他信息判断</td>
+            <td>应该可以直接触发动作，否则就是废标签</td>
+          </tr>
+          <tr>
+            <td>应急场景示例</td>
+            <td>涉粉尘、有限空间、房东主体、机械臂、燃气使用、物流片区</td>
+            <td>重点监管对象、整改滞后企业、屡改屡犯企业、专项检查对象、平台使用差企业</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>四、为什么这些不能先被叫作“标签”</h2>
+      <p class="section-intro">因为它们不是最后的判断，而是判断所依赖的输入。如果你把输入层叫成标签，后面所有逻辑都容易倒挂。</p>
+      <div class="grid-2">
+        <div class="bad-box">
+          <h3>错法</h3>
+          <p>系统里只留一串词：涉粉尘企业、有限空间企业、房东企业、机械臂企业。</p>
+          <ul class="list">
+            <li>口径不清，不知道谁定义的</li>
+            <li>无法继续拆规则，检查模板挂不上</li>
+            <li>专项行动时无法精确筛选</li>
+            <li>AI 只能靠词面猜，判断不稳定</li>
+          </ul>
+        </div>
+        <div class="good-box">
+          <h3>对法</h3>
+          <p>把“客观存在的事实”拆成结构化属性，再由系统基于这些属性生成监管标签。</p>
+          <ul class="list">
+            <li>是否涉粉尘 = 是</li>
+            <li>粉尘类型 = 金属粉尘</li>
+            <li>是否有除尘系统 = 否</li>
+            <li>近 90 天重大隐患 = 2</li>
+            <li>由此生成标签：粉尘专项重点检查对象</li>
+          </ul>
+        </div>
+      </div>
+      <div class="formula">
+        <strong>真正该记住的链路</strong>
+        <div>属性 / 现场事实 → 风险评估 → 管理判断 → 标签 → 任务分派 / 检查计划 / 督办动作</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>五、应急场景下，一套更可落地的字段框架</h2>
+      <p class="section-intro">不是给你做数据库 ER 图，而是给产品、运营、专家、算法都能共用的字段层级。</p>
+      <div class="grid-4">
+        <div class="card">
+          <h4>主体基础类</h4>
+          <ul class="list">
+            <li>企业名称</li>
+            <li>统一社会信用代码</li>
+            <li>所属街道 / 片区</li>
+            <li>行业</li>
+            <li>企业规模</li>
+            <li>主体角色</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>监管对象类</h4>
+          <ul class="list">
+            <li>工业企业</li>
+            <li>仓储物流</li>
+            <li>九小场所</li>
+            <li>出租房</li>
+            <li>沿街店铺</li>
+            <li>危化使用</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>风险场景类</h4>
+          <ul class="list">
+            <li>涉粉尘</li>
+            <li>燃气使用</li>
+            <li>有限空间</li>
+            <li>动火作业</li>
+            <li>外包施工</li>
+            <li>高处作业</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>设备设施类</h4>
+          <ul class="list">
+            <li>机械臂</li>
+            <li>压力容器</li>
+            <li>除尘系统</li>
+            <li>报警装置</li>
+            <li>喷淋系统</li>
+            <li>特种设备</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>管理状态类</h4>
+          <ul class="list">
+            <li>风险等级</li>
+            <li>ABC 分类</li>
+            <li>平台活跃度</li>
+            <li>隐患整改状态</li>
+            <li>复查状态</li>
+            <li>专家服务进度</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>监管动作标签类</h4>
+          <ul class="list">
+            <li>重点监管对象</li>
+            <li>专项检查对象</li>
+            <li>夜查重点对象</li>
+            <li>整改督办对象</li>
+            <li>专家复核对象</li>
+            <li>执法建议对象</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>平台使用类</h4>
+          <ul class="list">
+            <li>是否登录</li>
+            <li>是否上报</li>
+            <li>数据完整度</li>
+            <li>连续零活动天数</li>
+            <li>培训参与情况</li>
+            <li>资料更新及时性</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>衍生判断类</h4>
+          <ul class="list">
+            <li>风险上升趋势</li>
+            <li>整改拖延概率</li>
+            <li>平台使用差</li>
+            <li>责任落实薄弱</li>
+            <li>事故倒查重点</li>
+            <li>高频复发对象</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>六、模拟真实企业信息面板：哪些是属性，哪些是标签</h2>
+      <p class="section-intro">下面不是抽象概念，而是接近真实业务里的企业面板。你可以直接看出：同一个企业，信息面板里会同时出现属性、状态字段、标签，但它们绝对不是一回事。</p>
+      <div class="case-stack">
+        <article class="enterprise-case">
+          <div class="case-head">
+            <div>
+              <h3 class="case-title">案例 A｜杭州良虎机械制造有限公司</h3>
+              <p class="case-sub">制造业 / 金属加工 / 良渚片区 / 典型工业企业。这个案例故意放了粉尘、机械臂、动火、外包施工，方便你看“事实层”和“动作层”是怎么分开的。</p>
+            </div>
+            <div class="case-badges">
+              <span class="pill attr">工业企业</span>
+              <span class="pill risk">涉粉尘</span>
+              <span class="pill device">有机械臂</span>
+              <span class="pill state">较大风险</span>
+              <span class="pill tag">专项检查对象</span>
+            </div>
+          </div>
+          <div class="case-body">
+            <div class="case-main">
+              <div class="field-groups">
+                <div class="field-group">
+                  <h4>主体基础属性</h4>
+                  <div class="field-list">
+                    <div class="field-row"><div class="field-name">企业名称</div><div class="field-value">杭州良虎机械制造有限公司</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">统一代码</div><div class="field-value">91330110MA2KX8XX1A</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">所属街道</div><div class="field-value">良渚街道</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">所属片区</div><div class="field-value">良渚片区</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">行业</div><div class="field-value">金属制品制造</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">企业规模</div><div class="field-value">员工 86 人，厂房 4200㎡</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">主体角色</div><div class="field-value">生产经营单位</div><span class="pill role">属性</span></div>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <h4>监管对象与风险场景属性</h4>
+                  <div class="field-list">
+                    <div class="field-row"><div class="field-name">监管对象</div><div class="field-value">工业企业</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">涉粉尘</div><div class="field-value">是，金属打磨粉尘</div><span class="pill risk">属性</span></div>
+                    <div class="field-row"><div class="field-name">燃气使用</div><div class="field-value">是，天然气加热炉 2 台</div><span class="pill risk">属性</span></div>
+                    <div class="field-row"><div class="field-name">有限空间</div><div class="field-value">否</div><span class="pill risk">属性</span></div>
+                    <div class="field-row"><div class="field-name">动火作业</div><div class="field-value">是，焊接工位常态化作业</div><span class="pill risk">属性</span></div>
+                    <div class="field-row"><div class="field-name">外包施工</div><div class="field-value">近 30 天有设备维护外包</div><span class="pill risk">属性</span></div>
+                    <div class="field-row"><div class="field-name">夜间生产</div><div class="field-value">有夜班，22:00 后持续生产</div><span class="pill risk">属性</span></div>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <h4>设备设施属性</h4>
+                  <div class="field-list">
+                    <div class="field-row"><div class="field-name">机械臂</div><div class="field-value">有，6 台焊接机械臂</div><span class="pill device">属性</span></div>
+                    <div class="field-row"><div class="field-name">人机协作</div><div class="field-value">2 条线存在协作工位</div><span class="pill device">属性</span></div>
+                    <div class="field-row"><div class="field-name">围栏联锁</div><div class="field-value">4 台完整，2 台待整改</div><span class="pill device">属性</span></div>
+                    <div class="field-row"><div class="field-name">除尘系统</div><div class="field-value">集中式 1 套，支路负压不足</div><span class="pill device">属性</span></div>
+                    <div class="field-row"><div class="field-name">消防设施</div><div class="field-value">喷淋、灭火器、消火栓齐备</div><span class="pill device">属性</span></div>
+                    <div class="field-row"><div class="field-name">特种设备</div><div class="field-value">叉车 3 台，空压机 2 台</div><span class="pill device">属性</span></div>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <h4>管理状态字段</h4>
+                  <div class="field-list">
+                    <div class="field-row"><div class="field-name">风险等级</div><div class="field-value">较大风险</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">ABC 分类</div><div class="field-value">B 类（合格）</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">本月检查</div><div class="field-value">2 次，最近一次为 2026-04-11</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">隐患情况</div><div class="field-value">近 90 天发现隐患 14 条，其中重大隐患 1 条</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">整改状态</div><div class="field-value">已整改 10 条，待复查 4 条</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">平台活跃</div><div class="field-value">最近 30 天登录 9 次，自查上报 3 次</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">专家服务</div><div class="field-value">已会诊 1 次，待复核 1 次</div><span class="pill state">状态</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tags-box">
+                <h4>系统给出的监管标签</h4>
+                <div class="tag-cloud">
+                  <span class="pill tag">粉尘专项重点检查对象</span>
+                  <span class="pill tag">夜查重点对象</span>
+                  <span class="pill tag">机械伤害重点关注对象</span>
+                  <span class="pill tag">整改督办对象</span>
+                  <span class="pill tag">专家复核对象</span>
+                </div>
+              </div>
+            </div>
+            <aside class="case-side">
+              <div class="side-block">
+                <h4>这个面板里，哪些最容易被误当成标签</h4>
+                <ul class="mini-list">
+                  <li>涉粉尘</li>
+                  <li>有机械臂</li>
+                  <li>燃气使用</li>
+                  <li>夜间生产</li>
+                </ul>
+              </div>
+              <div class="judge-box">
+                <h4>正确理解</h4>
+                <p>这些都还是属性。真正的标签是“粉尘专项重点检查对象”“整改督办对象”。属性是监管输入，标签是监管动作。</p>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <article class="enterprise-case">
+          <div class="case-head">
+            <div>
+              <h3 class="case-title">案例 B｜良渚鲜配中央厨房有限公司</h3>
+              <p class="case-sub">餐饮加工 / 燃气使用 / 人员密集 / 有冷库。这个案例适合说明：同样一个企业，燃气、有限空间、冷库、从业人数这些是属性；“重点巡查”“节假日保障对象”才是标签。</p>
+            </div>
+            <div class="case-badges">
+              <span class="pill attr">食品生产经营</span>
+              <span class="pill risk">燃气使用</span>
+              <span class="pill risk">有限空间</span>
+              <span class="pill state">A/B 类待评估</span>
+              <span class="pill tag">节假日重点巡查对象</span>
+            </div>
+          </div>
+          <div class="case-body">
+            <div class="case-main">
+              <div class="field-groups">
+                <div class="field-group">
+                  <h4>主体基础属性</h4>
+                  <div class="field-list">
+                    <div class="field-row"><div class="field-name">企业名称</div><div class="field-value">良渚鲜配中央厨房有限公司</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">统一代码</div><div class="field-value">91330110MA2LJ6XX8P</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">行业</div><div class="field-value">餐饮服务 / 中央厨房</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">所属片区</div><div class="field-value">勾庄片区</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">从业人数</div><div class="field-value">52 人</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">营业面积</div><div class="field-value">1850㎡</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">主体角色</div><div class="field-value">生产经营单位</div><span class="pill role">属性</span></div>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <h4>监管对象与风险场景属性</h4>
+                  <div class="field-list">
+                    <div class="field-row"><div class="field-name">监管对象</div><div class="field-value">餐饮加工场所 / 人员集中作业</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">燃气使用</div><div class="field-value">是，天然气灶台 12 组</div><span class="pill risk">属性</span></div>
+                    <div class="field-row"><div class="field-name">有限空间</div><div class="field-value">有，污水处理井 1 处</div><span class="pill risk">属性</span></div>
+                    <div class="field-row"><div class="field-name">冷库场景</div><div class="field-value">有，低温冷库 2 间</div><span class="pill risk">属性</span></div>
+                    <div class="field-row"><div class="field-name">动火作业</div><div class="field-value">非常态，仅设备维修时发生</div><span class="pill risk">属性</span></div>
+                    <div class="field-row"><div class="field-name">外包施工</div><div class="field-value">油烟管道清洗外包，每月 1 次</div><span class="pill risk">属性</span></div>
+                    <div class="field-row"><div class="field-name">节假日波动</div><div class="field-value">高峰期人员与订单量显著增加</div><span class="pill risk">属性</span></div>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <h4>设备设施属性</h4>
+                  <div class="field-list">
+                    <div class="field-row"><div class="field-name">燃气设施</div><div class="field-value">总阀 1 套，分区阀 4 套，报警器 6 组</div><span class="pill device">属性</span></div>
+                    <div class="field-row"><div class="field-name">排烟系统</div><div class="field-value">集中排烟，定期清洗</div><span class="pill device">属性</span></div>
+                    <div class="field-row"><div class="field-name">冷库设备</div><div class="field-value">冷库 2 间，温控报警接入平台</div><span class="pill device">属性</span></div>
+                    <div class="field-row"><div class="field-name">消防设施</div><div class="field-value">喷淋、燃气联动切断、灭火毯齐备</div><span class="pill device">属性</span></div>
+                    <div class="field-row"><div class="field-name">监控覆盖</div><div class="field-value">后厨、气瓶区、冷库出入口全覆盖</div><span class="pill device">属性</span></div>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <h4>管理状态字段</h4>
+                  <div class="field-list">
+                    <div class="field-row"><div class="field-name">风险等级</div><div class="field-value">一般风险</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">ABC 分类</div><div class="field-value">A 类（优秀）</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">最近检查</div><div class="field-value">2026-04-09，节前专项检查</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">隐患情况</div><div class="field-value">近 90 天发现隐患 5 条，均为一般隐患</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">整改状态</div><div class="field-value">5 条已全部销号</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">平台活跃</div><div class="field-value">每周自查 1 次，连续 12 周正常上报</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">培训记录</div><div class="field-value">近半年燃气与消防培训 3 次</div><span class="pill state">状态</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tags-box">
+                <h4>系统给出的监管标签</h4>
+                <div class="tag-cloud">
+                  <span class="pill tag">节假日重点巡查对象</span>
+                  <span class="pill tag">燃气安全重点提醒对象</span>
+                  <span class="pill tag">有限空间作业审批核查对象</span>
+                  <span class="pill tag">平台使用良好企业</span>
+                  <span class="pill tag">可作为示范样板企业</span>
+                </div>
+              </div>
+            </div>
+            <aside class="case-side">
+              <div class="side-block">
+                <h4>这个案例的坑</h4>
+                <ul class="mini-list">
+                  <li>“燃气企业”这个词太粗</li>
+                  <li>“中央厨房”既是对象分类，也牵出特殊场景</li>
+                  <li>平台使用好，不是属性，是系统判断结果</li>
+                </ul>
+              </div>
+              <div class="judge-box">
+                <h4>正确理解</h4>
+                <p>“使用天然气灶台 12 组”是属性；“燃气安全重点提醒对象”是标签。前者是客观存在，后者是基于风险与时点生成的管理动作。</p>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <article class="enterprise-case">
+          <div class="case-head">
+            <div>
+              <h3 class="case-title">案例 C｜良运仓储园区运营管理有限公司</h3>
+              <p class="case-sub">园区管理方 / 房东主体 / 多租户 / 物流片区。这个案例专门用来说明：房东、园区方、出租行为这些是责任角色属性，不是工艺风险标签。</p>
+            </div>
+            <div class="case-badges">
+              <span class="pill attr">仓储物流</span>
+              <span class="pill role">房东主体</span>
+              <span class="pill risk">多租户共场地</span>
+              <span class="pill state">红橙混合风险点</span>
+              <span class="pill tag">厂中厂重点整治对象</span>
+            </div>
+          </div>
+          <div class="case-body">
+            <div class="case-main">
+              <div class="field-groups">
+                <div class="field-group">
+                  <h4>主体基础属性</h4>
+                  <div class="field-list">
+                    <div class="field-row"><div class="field-name">企业名称</div><div class="field-value">良运仓储园区运营管理有限公司</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">统一代码</div><div class="field-value">91330110MA27X9XX2M</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">所属片区</div><div class="field-value">物流片区</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">行业</div><div class="field-value">园区运营 / 仓储物业管理</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">主体角色</div><div class="field-value">房东主体 / 园区管理方</div><span class="pill role">属性</span></div>
+                    <div class="field-row"><div class="field-name">场地规模</div><div class="field-value">园区面积 2.8 万㎡，仓库 9 栋</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">租户数量</div><div class="field-value">现有租户 37 家</div><span class="pill attr">属性</span></div>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <h4>监管对象与风险场景属性</h4>
+                  <div class="field-list">
+                    <div class="field-row"><div class="field-name">监管对象</div><div class="field-value">仓储物流 / 厂中厂 / 园中园</div><span class="pill attr">属性</span></div>
+                    <div class="field-row"><div class="field-name">出租行为</div><div class="field-value">是，多租户分栋分层出租</div><span class="pill role">属性</span></div>
+                    <div class="field-row"><div class="field-name">多租户共场地</div><div class="field-value">是，共用装卸区与消防通道</div><span class="pill risk">属性</span></div>
+                    <div class="field-row"><div class="field-name">电动车充电</div><div class="field-value">存在集中充电棚 2 处</div><span class="pill risk">属性</span></div>
+                    <div class="field-row"><div class="field-name">有限空间</div><div class="field-value">有，地下消防水池与集水井</div><span class="pill risk">属性</span></div>
+                    <div class="field-row"><div class="field-name">外包施工</div><div class="field-value">园区维修与改造工程持续存在</div><span class="pill risk">属性</span></div>
+                    <div class="field-row"><div class="field-name">高风险租户</div><div class="field-value">其中 6 家涉及危化使用或夜间作业</div><span class="pill risk">属性</span></div>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <h4>设备设施属性</h4>
+                  <div class="field-list">
+                    <div class="field-row"><div class="field-name">消防系统</div><div class="field-value">消防主机 1 套，喷淋覆盖 7 栋，2 栋待改造</div><span class="pill device">属性</span></div>
+                    <div class="field-row"><div class="field-name">监控系统</div><div class="field-value">公共区域监控 68 路</div><span class="pill device">属性</span></div>
+                    <div class="field-row"><div class="field-name">充电设施</div><div class="field-value">集中充电桩 32 口</div><span class="pill device">属性</span></div>
+                    <div class="field-row"><div class="field-name">有限空间设施</div><div class="field-value">水池 1、集水井 3、污水井 2</div><span class="pill device">属性</span></div>
+                    <div class="field-row"><div class="field-name">应急广播</div><div class="field-value">园区广播与告警系统已接入</div><span class="pill device">属性</span></div>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <h4>管理状态字段</h4>
+                  <div class="field-list">
+                    <div class="field-row"><div class="field-name">风险等级</div><div class="field-value">园区综合评估为较大风险</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">ABC 分类</div><div class="field-value">C 类（不合格）</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">巡查频次</div><div class="field-value">每月 4 次，重大节点临时加查</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">隐患情况</div><div class="field-value">近 90 天隐患 28 条，重大隐患 2 条</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">整改状态</div><div class="field-value">逾期未改 5 条，复查中 6 条</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">平台活跃</div><div class="field-value">园区方登录正常，但租户整体上报率仅 48%</div><span class="pill state">状态</span></div>
+                    <div class="field-row"><div class="field-name">责任落实</div><div class="field-value">租户消防责任边界不清，台账不完整</div><span class="pill state">状态</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tags-box">
+                <h4>系统给出的监管标签</h4>
+                <div class="tag-cloud">
+                  <span class="pill tag">厂中厂重点整治对象</span>
+                  <span class="pill tag">房东责任压实对象</span>
+                  <span class="pill tag">逾期未改督办对象</span>
+                  <span class="pill tag">租户平台使用差园区</span>
+                  <span class="pill tag">节假日联合巡查对象</span>
+                </div>
+              </div>
+            </div>
+            <aside class="case-side">
+              <div class="side-block">
+                <h4>这个案例最该记住的点</h4>
+                <ul class="mini-list">
+                  <li>房东主体是角色属性</li>
+                  <li>多租户共场地是风险场景属性</li>
+                  <li>C 类、不上报、逾期未改，才是状态或标签</li>
+                </ul>
+              </div>
+              <div class="judge-box">
+                <h4>正确理解</h4>
+                <p>“房东企业”不是标签，它决定的是责任链。真正的标签是“房东责任压实对象”“厂中厂重点整治对象”。如果你不分这层，执法与督办对象都会乱。</p>
+              </div>
+            </aside>
+          </div>
+        </article>
+      </div>
+      <div class="formula">
+        <strong>看完这三个面板后，应该形成的判断</strong>
+        <div>企业面板里可以同时存在属性、状态、标签，但它们必须分栏展示、分层存储、分逻辑使用。否则一切看起来都像“企业画像”，实际什么都无法驱动。</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>七、给这类词做判断时，别再凭感觉</h2>
+      <p class="section-intro">直接按这个顺序问，基本不会偏。</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-no">1</div>
+          <div>
+            <strong>它是在描述客观事实，还是在表达管理结论？</strong>
+            <div>客观事实优先归属性。管理结论才考虑归标签。</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-no">2</div>
+          <div>
+            <strong>它描述的是企业身份、责任角色、风险场景，还是设备设施？</strong>
+            <div>这一步决定你把它放在哪个层级，而不是都扔进一个“标签池”。</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-no">3</div>
+          <div>
+            <strong>它能不能拆成更结构化的字段？</strong>
+            <div>“燃气企业”能拆成是否使用、是否经营、类型、用途；“有限空间企业”能拆成场景、审批、监护制度等。</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-no">4</div>
+          <div>
+            <strong>这个词如果作为标签，它能触发什么动作？</strong>
+            <div>如果没有明确动作，它大概率还不该是标签，只是一个没拆开的属性。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>八、哪些才是更像“标签”的东西</h2>
+      <p class="section-intro">这部分才是系统最终拿来排优先级、派任务、做提醒、看成效的。</p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill tag">监管优先级标签</span>
+          <ul class="list">
+            <li>重点监管对象</li>
+            <li>夜查重点对象</li>
+            <li>高频复查对象</li>
+            <li>专项检查对象</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="pill tag">问题闭环标签</span>
+          <ul class="list">
+            <li>整改滞后企业</li>
+            <li>逾期未改企业</li>
+            <li>虚假整改风险企业</li>
+            <li>屡改屡犯企业</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="pill tag">平台治理标签</span>
+          <ul class="list">
+            <li>平台使用差企业</li>
+            <li>长期不登录企业</li>
+            <li>不上报企业</li>
+            <li>需培训帮扶企业</li>
+          </ul>
+        </div>
+      </div>
+      <div class="warn-box" style="margin-top:16px;">
+        <h3>记住这一句</h3>
+        <p>“有有限空间”是属性，“有限空间重点监管对象”才是标签。前者是事实，后者是动作视角下的结论。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>九、和当前应急业务口径如何对齐</h2>
+      <p class="section-intro">你上传的监管模板本身已经给出了一个很明确的信号：它天然不是按“通用标签池”在组织，而是按监管对象、风险、履职、整改、平台使用、分类结果在组织。</p>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>模板里已经在用的“对象层”</h3>
+          <p>工业企业、仓储物流、小微企业、危化使用、九小场所、出租房、沿街店铺，这些本质上都是监管对象分类，不是随手打的标签。</p>
+        </div>
+        <div class="panel">
+          <h3>模板里已经在用的“动作层”</h3>
+          <p>ABC 分类、重点监管、平台使用好/差、屡改屡犯、重大隐患闭环、专项检查，这些更接近管理判断和监管动作标签。</p>
+        </div>
+      </div>
+      <div class="formula">
+        <strong>也就是说</strong>
+        <div>模板天然已经把“对象事实”和“管理判断”分开了。你现在要做的不是重新发明一套词，而是把这层结构在产品字段里落干净。</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>十、最后一句话</h2>
+      <p class="section-intro">别再用“标签”这个大筐把一切都装进去。</p>
+      <div class="good-box">
+        <h3>真正该定下来的判断</h3>
+        <p>涉粉尘、燃气、有限空间，是风险场景属性。</p>
+        <p>房东，是主体角色属性。</p>
+        <p>机械臂，是设备设施属性。</p>
+        <p>重点监管、专项检查、整改督办、平台使用差，才更像标签。</p>
+      </div>
+      <p class="footer-note">这个页面的目标不是把概念讲漂亮，而是让字段设计、检查逻辑、看板口径、AI 判断站在同一套骨架上。</p>
+    </section>
+  </div>
+</body>
+</html>
