@@ -1304718,3 +1304718,35 @@ Did you mean this?
 2026-05-11 08:58:36: 8:58:36 AM [vite] hmr update /src/components/HTMLPreviewManager.tsx, /src/index.css
 2026-05-11 08:58:36: 8:58:36 AM [vite] page reload src/vite-env.d.ts
 2026-05-11 08:59:08: 8:59:08 AM [vite] hmr update /src/components/HTMLPreviewManager.tsx, /src/index.css
+2026-05-11 10:18:20: 10:18:20 AM [vite] hmr update /src/components/HTMLPreviewManager.tsx, /src/index.css
+2026-05-11 10:37:24: 10:37:24 AM [vite] page reload public/html-files/skills_learning_doc_v2.html
+2026-05-11 10:37:24: 10:37:24 AM [vite] page reload public/html-files/skills_learning_doc_v2.html
+2026-05-11 10:38:44: 
+2026-05-11 10:38:44:   VITE v5.4.21  ready in 526 ms
+2026-05-11 10:38:44: 
+2026-05-11 10:38:44:   ➜  Local:   http://localhost:42069/
+2026-05-11 10:38:44:   ➜  Network: use --host to expose
+2026-05-11 10:38:59: 
+2026-05-11 10:38:59:   VITE v5.4.21  ready in 382 ms
+2026-05-11 10:38:59: 
+2026-05-11 10:38:59:   ➜  Local:   http://localhost:42069/
+2026-05-11 10:38:59:   ➜  Network: use --host to expose
+2026-05-11 10:41:03: 10:41:03 AM [vite] page reload public/html-files/test_dynamic_load.html
+2026-05-11 10:41:03: 10:41:03 AM [vite] page reload public/html-files/test_dynamic_load.html
+2026-05-11 10:45:05: 10:45:05 AM [vite] vite.config.mjs changed, restarting server...
+2026-05-11 10:45:05: Re-optimizing dependencies because vite config has changed
+2026-05-11 10:45:05: 10:45:05 AM [vite] server restarted.
+2026-05-11 10:45:05: 
+2026-05-11 10:45:05:   ➜  Local:   http://localhost:8888/
+2026-05-11 10:45:05:   ➜  Network: use --host to expose
+2026-05-11 10:45:29: 10:45:29 AM [vite] page reload public/html-files/live_test_2.html
+2026-05-11 10:45:29: 10:45:29 AM [vite] page reload public/html-files/live_test_2.html
+2026-05-11 10:45:34: 10:45:34 AM [vite] page reload public/html-files/test_dynamic_load.html
+2026-05-11 10:45:34: 10:45:34 AM [vite] page reload public/html-files/live_test_2.html
+2026-05-11 10:46:24: 10:46:24 AM [vite] vite.config.ts changed, restarting server...
+2026-05-11 10:46:24: 10:46:24 AM [vite] server restarted.
+2026-05-11 10:46:24: 
+2026-05-11 10:46:24:   ➜  Local:   http://localhost:42069/
+2026-05-11 10:46:24:   ➜  Network: use --host to expose
+2026-05-11 14:45:23: 2:45:23 PM [vite] vite.config.ts changed, restarting server...
+2026-05-11 14:45:23: 2:45:23 PM [vite] server restarted.

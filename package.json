@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node scripts/generate-file-list.js && vite",
+    "dev": "vite",
     "build": "node scripts/generate-file-list.js && tsc && vite build",
     "preview": "vite preview"
   },

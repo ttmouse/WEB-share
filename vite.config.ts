@@ -11,9 +11,7 @@ function dynamicFileList(): Plugin {
   return {
     name: 'dynamic-file-list',
     configureServer(server) {
-      server.middlewares.use((req, res, next) => {
-        if (req.url !== '/fileList.json') return next()
-
+      server.middlewares.use('/fileList.json', (_req, res) => {
         const dir = path.resolve('public/html-files')
         try {
           const files = fs.readdirSync(dir)
@@ -38,7 +36,7 @@ function dynamicFileList(): Plugin {
 export default defineConfig({
   plugins: [react(), dynamicFileList()],
   server: {
-    port: 8888,
+    port: 42069,
     open: true
   }
 })
