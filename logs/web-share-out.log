@@ -1304700,3 +1304700,21 @@ Did you mean this?
 2026-05-11 08:35:08: 8:35:08 AM [vite] page reload public/html-files/skills_learning_doc.html
 2026-05-11 08:35:08: 8:35:08 AM [vite] page reload public/html-files/skills_learning_doc.html
 2026-05-11 08:39:17: 8:39:17 AM [vite] hmr update /src/components/HTMLPreviewManager.tsx, /src/index.css
+2026-05-11 08:41:40: 8:41:40 AM [vite] hmr update /src/components/HTMLPreviewManager.tsx, /src/index.css
+2026-05-11 08:41:50: 8:41:50 AM [vite] hmr update /src/components/HTMLPreviewManager.tsx, /src/index.css
+2026-05-11 08:41:56: 8:41:56 AM [vite] hmr update /src/components/HTMLPreviewManager.tsx, /src/index.css
+2026-05-11 08:46:42: 8:46:42 AM [vite] hmr update /src/App.tsx, /src/index.css
+2026-05-11 08:46:42: 8:46:42 AM [vite] page reload src/data/cognitionItems.ts
+2026-05-11 08:46:42: 8:46:42 AM [vite] page reload src/components/MobileCognitionApp.tsx
+2026-05-11 08:46:55: 8:46:55 AM [vite] page reload src/main.tsx
+2026-05-11 08:47:42: 8:47:42 AM [vite] hmr update /src/components/HTMLPreviewManager.tsx, /src/index.css
+2026-05-11 08:47:42: 8:47:42 AM [vite] hmr update /src/components/HTMLPreviewManager.tsx, /src/index.css
+2026-05-11 08:47:58: 8:47:58 AM [vite] hmr update /src/components/HTMLPreviewManager.tsx, /src/index.css
+2026-05-11 08:48:15: 8:48:15 AM [vite] hmr update /src/components/HTMLPreviewManager.tsx, /src/index.css
+2026-05-11 08:48:46: 8:48:46 AM [vite] hmr update /src/components/HTMLPreviewManager.tsx, /src/index.css
+2026-05-11 08:49:17: 8:49:17 AM [vite] hmr update /src/components/HTMLPreviewManager.tsx, /src/index.css
+2026-05-11 08:50:02: 8:50:02 AM [vite] hmr update /src/components/HTMLPreviewManager.tsx, /src/index.css
+2026-05-11 08:58:36: 8:58:36 AM [vite] page reload src/main.tsx
+2026-05-11 08:58:36: 8:58:36 AM [vite] hmr update /src/components/HTMLPreviewManager.tsx, /src/index.css
+2026-05-11 08:58:36: 8:58:36 AM [vite] page reload src/vite-env.d.ts
+2026-05-11 08:59:08: 8:59:08 AM [vite] hmr update /src/components/HTMLPreviewManager.tsx, /src/index.css

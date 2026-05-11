@@ -58179,3 +58179,397 @@
 2026-05-08 18:02:51:     at _createServer (file:///Users/douba/Projects/XM/project/WEB-share/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:63015:24)
 2026-05-08 18:02:51:     at createServer (file:///Users/douba/Projects/XM/project/WEB-share/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:63012:10)
 2026-05-08 18:02:51:     at CAC.<anonymous> (file:///Users/douba/Projects/XM/project/WEB-share/node_modules/vite/dist/node/cli.js:736:26)
+2026-05-11 08:46:42: 8:46:42 AM [vite] Pre-transform error: Failed to load url /src/App.tsx (resolved id: /Users/douba/Projects/XM/project/WEB-share/src/App.tsx) in /Users/douba/Projects/XM/project/WEB-share/src/main.tsx. Does the file exist?
+2026-05-11 08:48:15: 8:48:15 AM [vite] Internal server error: /Users/douba/Projects/XM/project/WEB-share/src/components/HTMLPreviewManager.tsx: Unexpected token, expected "," (220:14)
+2026-05-11 08:48:15: 
+2026-05-11 08:48:15:   218 |                 </div>
+2026-05-11 08:48:15:   219 |               )
+2026-05-11 08:48:15: > 220 |             })}
+2026-05-11 08:48:15:       |               ^
+2026-05-11 08:48:15:   221 |           </div>
+2026-05-11 08:48:15:   222 |         </div>
+2026-05-11 08:48:15:   223 |       )}
+2026-05-11 08:48:15:   Plugin: vite:react-babel
+2026-05-11 08:48:15:   File: /Users/douba/Projects/XM/project/WEB-share/src/components/HTMLPreviewManager.tsx:220:14
+2026-05-11 08:48:15:   218|                  </div>
+2026-05-11 08:48:15:   219|                )
+2026-05-11 08:48:15:   220|              })}
+2026-05-11 08:48:15:      |                ^
+2026-05-11 08:48:15:   221|            </div>
+2026-05-11 08:48:15:   222|          </div>
+2026-05-11 08:48:15:       at constructor (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:365:19)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.raise (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6599:19)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.unexpected (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6619:16)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.expect (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6899:12)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseParenAndDistinguishExpression (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11661:14)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11331:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4764:20)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExprSubscripts (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11081:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseUpdate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11066:21)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11046:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9837:18)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10899:61)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExprOps (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10904:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10881:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9786:20)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10893:29)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9603:18)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10885:17)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9786:20)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10893:29)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9603:18)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10885:17)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9786:20)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10893:29)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9603:18)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10885:17)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9786:20)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExpressionBase (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10784:23)
+2026-05-11 08:48:15:       at /Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10780:39
+2026-05-11 08:48:15:       at TypeScriptParserMixin.allowInAnd (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12426:12)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExpression (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10780:17)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.jsxParseExpressionContainer (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4632:31)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.jsxParseElementAt (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4711:36)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.jsxParseElementAt (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4698:32)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.jsxParseElement (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4749:17)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4759:19)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExprSubscripts (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11081:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseUpdate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11066:21)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11046:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9837:18)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10899:61)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExprOps (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10904:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10881:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:15:       at /Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9775:39
+2026-05-11 08:48:15:       at TypeScriptParserMixin.tryParse (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6907:20)
+2026-05-11 08:48:15: 8:48:15 AM [vite] Internal server error: /Users/douba/Projects/XM/project/WEB-share/src/components/HTMLPreviewManager.tsx: Unexpected token, expected "," (220:14)
+2026-05-11 08:48:15: 
+2026-05-11 08:48:15:   218 |                 </div>
+2026-05-11 08:48:15:   219 |               )
+2026-05-11 08:48:15: > 220 |             })}
+2026-05-11 08:48:15:       |               ^
+2026-05-11 08:48:15:   221 |           </div>
+2026-05-11 08:48:15:   222 |         </div>
+2026-05-11 08:48:15:   223 |       )}
+2026-05-11 08:48:15:   Plugin: vite:react-babel
+2026-05-11 08:48:15:   File: /Users/douba/Projects/XM/project/WEB-share/src/components/HTMLPreviewManager.tsx:220:14
+2026-05-11 08:48:15:   218|                  </div>
+2026-05-11 08:48:15:   219|                )
+2026-05-11 08:48:15:   220|              })}
+2026-05-11 08:48:15:      |                ^
+2026-05-11 08:48:15:   221|            </div>
+2026-05-11 08:48:15:   222|          </div>
+2026-05-11 08:48:15:       at constructor (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:365:19)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.raise (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6599:19)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.unexpected (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6619:16)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.expect (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6899:12)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseParenAndDistinguishExpression (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11661:14)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11331:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4764:20)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExprSubscripts (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11081:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseUpdate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11066:21)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11046:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9837:18)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10899:61)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExprOps (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10904:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10881:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9786:20)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10893:29)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9603:18)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10885:17)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9786:20)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10893:29)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9603:18)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10885:17)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9786:20)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10893:29)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9603:18)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10885:17)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9786:20)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExpressionBase (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10784:23)
+2026-05-11 08:48:15:       at /Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10780:39
+2026-05-11 08:48:15:       at TypeScriptParserMixin.allowInAnd (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12426:12)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExpression (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10780:17)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.jsxParseExpressionContainer (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4632:31)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.jsxParseElementAt (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4711:36)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.jsxParseElementAt (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4698:32)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.jsxParseElement (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4749:17)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4759:19)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExprSubscripts (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11081:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseUpdate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11066:21)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11046:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9837:18)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10899:61)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseExprOps (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10904:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10881:23)
+2026-05-11 08:48:15:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:15:       at /Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9775:39
+2026-05-11 08:48:15:       at TypeScriptParserMixin.tryParse (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6907:20)
+2026-05-11 08:48:16: 8:48:16 AM [vite] Internal server error: /Users/douba/Projects/XM/project/WEB-share/src/components/HTMLPreviewManager.tsx: Unexpected token, expected "," (220:14)
+2026-05-11 08:48:16: 
+2026-05-11 08:48:16:   218 |                 </div>
+2026-05-11 08:48:16:   219 |               )
+2026-05-11 08:48:16: > 220 |             })}
+2026-05-11 08:48:16:       |               ^
+2026-05-11 08:48:16:   221 |           </div>
+2026-05-11 08:48:16:   222 |         </div>
+2026-05-11 08:48:16:   223 |       )}
+2026-05-11 08:48:16:   Plugin: vite:react-babel
+2026-05-11 08:48:16:   File: /Users/douba/Projects/XM/project/WEB-share/src/components/HTMLPreviewManager.tsx:220:14
+2026-05-11 08:48:16:   218|                  </div>
+2026-05-11 08:48:16:   219|                )
+2026-05-11 08:48:16:   220|              })}
+2026-05-11 08:48:16:      |                ^
+2026-05-11 08:48:16:   221|            </div>
+2026-05-11 08:48:16:   222|          </div>
+2026-05-11 08:48:16:       at constructor (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:365:19)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.raise (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6599:19)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.unexpected (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6619:16)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.expect (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6899:12)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseParenAndDistinguishExpression (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11661:14)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11331:23)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4764:20)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseExprSubscripts (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11081:23)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseUpdate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11066:21)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11046:23)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9837:18)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10899:61)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseExprOps (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10904:23)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10881:23)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9786:20)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10893:29)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9603:18)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10885:17)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9786:20)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10893:29)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9603:18)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10885:17)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9786:20)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10893:29)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9603:18)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10885:17)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9786:20)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseExpressionBase (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10784:23)
+2026-05-11 08:48:16:       at /Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10780:39
+2026-05-11 08:48:16:       at TypeScriptParserMixin.allowInAnd (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12426:12)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseExpression (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10780:17)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.jsxParseExpressionContainer (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4632:31)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.jsxParseElementAt (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4711:36)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.jsxParseElementAt (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4698:32)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.jsxParseElement (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4749:17)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4759:19)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseExprSubscripts (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11081:23)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseUpdate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11066:21)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11046:23)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9837:18)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10899:61)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseExprOps (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10904:23)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10881:23)
+2026-05-11 08:48:16:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:16:       at /Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9775:39
+2026-05-11 08:48:16:       at TypeScriptParserMixin.tryParse (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6907:20)
+2026-05-11 08:48:46: 8:48:46 AM [vite] Internal server error: /Users/douba/Projects/XM/project/WEB-share/src/components/HTMLPreviewManager.tsx: Unterminated JSX contents. (283:1)
+2026-05-11 08:48:46: 
+2026-05-11 08:48:46:   281 |     </div>
+2026-05-11 08:48:46:   282 |   )
+2026-05-11 08:48:46: > 283 | }
+2026-05-11 08:48:46:       |  ^
+2026-05-11 08:48:46:   284 |
+2026-05-11 08:48:46:   Plugin: vite:react-babel
+2026-05-11 08:48:46:   File: /Users/douba/Projects/XM/project/WEB-share/src/components/HTMLPreviewManager.tsx:283:1
+2026-05-11 08:48:46:   281|      </div>
+2026-05-11 08:48:46:   282|    )
+2026-05-11 08:48:46:   283|  }
+2026-05-11 08:48:46:      |   ^
+2026-05-11 08:48:46:   284|  
+2026-05-11 08:48:46:       at constructor (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:365:19)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.raise (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6599:19)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.jsxReadToken (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4448:20)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.getTokenFromCode (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4774:12)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.getTokenFromCode (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9987:11)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.nextToken (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:5782:10)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.next (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:5692:10)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.eat (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:5696:12)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.expect (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6898:15)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.jsxParseExpressionContainer (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4637:10)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.jsxParseElementAt (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4711:36)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.jsxParseElement (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4749:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4759:19)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprSubscripts (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11081:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseUpdate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11066:21)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11046:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9837:18)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10899:61)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprOps (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10904:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10881:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:46:       at /Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9775:39
+2026-05-11 08:48:46:       at TypeScriptParserMixin.tryParse (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6907:20)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9775:18)
+2026-05-11 08:48:46:       at /Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10800:39
+2026-05-11 08:48:46:       at TypeScriptParserMixin.allowInAnd (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12426:12)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssignAllowIn (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10800:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12493:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseParenAndDistinguishExpression (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11675:28)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11331:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4764:20)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprSubscripts (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11081:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseUpdate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11066:21)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11046:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9837:18)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10899:61)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprOps (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10904:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10881:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9786:20)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExpressionBase (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10784:23)
+2026-05-11 08:48:46:       at /Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10780:39
+2026-05-11 08:48:46:       at TypeScriptParserMixin.allowInAnd (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12421:16)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExpression (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10780:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseReturnStatement (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:13142:28)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseStatementContent (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12798:21)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseStatementContent (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9508:18)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseStatementLike (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12767:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseStatementListItem (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12747:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:13316:61)
+2026-05-11 08:48:46: 8:48:46 AM [vite] Internal server error: /Users/douba/Projects/XM/project/WEB-share/src/components/HTMLPreviewManager.tsx: Unterminated JSX contents. (283:1)
+2026-05-11 08:48:46: 
+2026-05-11 08:48:46:   281 |     </div>
+2026-05-11 08:48:46:   282 |   )
+2026-05-11 08:48:46: > 283 | }
+2026-05-11 08:48:46:       |  ^
+2026-05-11 08:48:46:   284 |
+2026-05-11 08:48:46:   Plugin: vite:react-babel
+2026-05-11 08:48:46:   File: /Users/douba/Projects/XM/project/WEB-share/src/components/HTMLPreviewManager.tsx:283:1
+2026-05-11 08:48:46:   281|      </div>
+2026-05-11 08:48:46:   282|    )
+2026-05-11 08:48:46:   283|  }
+2026-05-11 08:48:46:      |   ^
+2026-05-11 08:48:46:   284|  
+2026-05-11 08:48:46:       at constructor (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:365:19)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.raise (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6599:19)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.jsxReadToken (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4448:20)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.getTokenFromCode (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4774:12)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.getTokenFromCode (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9987:11)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.nextToken (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:5782:10)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.next (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:5692:10)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.eat (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:5696:12)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.expect (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6898:15)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.jsxParseExpressionContainer (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4637:10)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.jsxParseElementAt (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4711:36)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.jsxParseElement (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4749:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4759:19)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprSubscripts (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11081:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseUpdate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11066:21)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11046:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9837:18)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10899:61)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprOps (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10904:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10881:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:46:       at /Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9775:39
+2026-05-11 08:48:46:       at TypeScriptParserMixin.tryParse (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6907:20)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9775:18)
+2026-05-11 08:48:46:       at /Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10800:39
+2026-05-11 08:48:46:       at TypeScriptParserMixin.allowInAnd (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12426:12)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssignAllowIn (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10800:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12493:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseParenAndDistinguishExpression (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11675:28)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11331:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4764:20)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprSubscripts (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11081:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseUpdate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11066:21)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11046:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9837:18)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10899:61)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprOps (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10904:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10881:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9786:20)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExpressionBase (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10784:23)
+2026-05-11 08:48:46:       at /Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10780:39
+2026-05-11 08:48:46:       at TypeScriptParserMixin.allowInAnd (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12421:16)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExpression (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10780:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseReturnStatement (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:13142:28)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseStatementContent (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12798:21)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseStatementContent (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9508:18)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseStatementLike (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12767:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseStatementListItem (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12747:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:13316:61)
+2026-05-11 08:48:46: 8:48:46 AM [vite] Internal server error: /Users/douba/Projects/XM/project/WEB-share/src/components/HTMLPreviewManager.tsx: Unterminated JSX contents. (283:1)
+2026-05-11 08:48:46: 
+2026-05-11 08:48:46:   281 |     </div>
+2026-05-11 08:48:46:   282 |   )
+2026-05-11 08:48:46: > 283 | }
+2026-05-11 08:48:46:       |  ^
+2026-05-11 08:48:46:   284 |
+2026-05-11 08:48:46:   Plugin: vite:react-babel
+2026-05-11 08:48:46:   File: /Users/douba/Projects/XM/project/WEB-share/src/components/HTMLPreviewManager.tsx:283:1
+2026-05-11 08:48:46:   281|      </div>
+2026-05-11 08:48:46:   282|    )
+2026-05-11 08:48:46:   283|  }
+2026-05-11 08:48:46:      |   ^
+2026-05-11 08:48:46:   284|  
+2026-05-11 08:48:46:       at constructor (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:365:19)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.raise (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6599:19)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.jsxReadToken (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4448:20)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.getTokenFromCode (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4774:12)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.getTokenFromCode (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9987:11)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.nextToken (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:5782:10)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.next (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:5692:10)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.eat (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:5696:12)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.expect (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6898:15)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.jsxParseExpressionContainer (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4637:10)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.jsxParseElementAt (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4711:36)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.jsxParseElement (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4749:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4759:19)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprSubscripts (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11081:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseUpdate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11066:21)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11046:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9837:18)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10899:61)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprOps (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10904:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10881:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:46:       at /Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9775:39
+2026-05-11 08:48:46:       at TypeScriptParserMixin.tryParse (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:6907:20)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9775:18)
+2026-05-11 08:48:46:       at /Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10800:39
+2026-05-11 08:48:46:       at TypeScriptParserMixin.allowInAnd (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12426:12)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssignAllowIn (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10800:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12493:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseParenAndDistinguishExpression (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11675:28)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11331:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprAtom (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:4764:20)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprSubscripts (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11081:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseUpdate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11066:21)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:11046:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnary (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9837:18)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10899:61)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExprOps (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10904:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeConditional (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10881:23)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10831:21)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseMaybeAssign (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9786:20)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExpressionBase (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10784:23)
+2026-05-11 08:48:46:       at /Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10780:39
+2026-05-11 08:48:46:       at TypeScriptParserMixin.allowInAnd (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12421:16)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseExpression (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:10780:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseReturnStatement (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:13142:28)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseStatementContent (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12798:21)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseStatementContent (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:9508:18)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseStatementLike (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12767:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseStatementListItem (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:12747:17)
+2026-05-11 08:48:46:       at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/Users/douba/Projects/XM/project/WEB-share/node_modules/@babel/parser/lib/index.js:13316:61)
