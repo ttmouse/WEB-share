@@ -1,0 +1,9 @@
+node_modules
+.factory/commands/opsx-apply.md
+.factory/commands/opsx-archive.md
+.factory/commands/opsx-explore.md
+.factory/commands/opsx-propose.md
+.factory/skills/openspec-apply-change/SKILL.md
+.factory/skills/openspec-archive-change/SKILL.md
+.factory/skills/openspec-explore/SKILL.md
+.factory/skills/openspec-propose/SKILL.md

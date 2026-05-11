@@ -33,6 +33,7 @@ src/
 - `src/main.tsx` — React 挂载点
 - `src/App.tsx` — 根组件
 - `src/components/HTMLPreviewManager.tsx` — 唯一业务组件（文件列表+预览）
+- `public/fileList.json` — 构建产物（build 时生成，存放 HTML 文件列表）
 
 ## 高风险文件
 

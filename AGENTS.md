@@ -25,10 +25,7 @@ src/
 ├── App.tsx               # 根组件
 ├── components/
 │   └── HTMLPreviewManager.tsx   # 核心组件（文件列表 + 预览）
-├── jsx-components/       # 页面级组件（产品架构示意图等）
-│   ├── ai_product_paradigm_shift_principles.tsx
-│   ├── 应急管理产品架构交互示意图.tsx
-│   └── 应急管理业务层级关系与运营角色页面.tsx
+├── jsx-components/       # 外部预览用 JSX 文件（不需要改）
 └── data/
     └── cognitionItems.ts
 ```

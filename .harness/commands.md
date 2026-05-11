@@ -23,13 +23,8 @@ npm run preview
 # 预览生产构建（先运行 build）
 ```
 
-## TypeCheck
-
-```bash
-npx tsc --noEmit
-```
-
 ## 来源
 
 - generated_by_hermes
 - source: package.json scripts
+- note: TypeCheck 已整合进 build（`tsc` 在 build 时执行）
