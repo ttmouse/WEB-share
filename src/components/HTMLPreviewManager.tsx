@@ -3,6 +3,7 @@ import { useState, useMemo, useEffect } from 'react'
 interface HtmlFile {
   name: string
   ctime: string
+  tags: string[]
 }
 
 export default function HTMLPreviewManager() {
@@ -15,6 +16,8 @@ export default function HTMLPreviewManager() {
   const [editValue, setEditValue] = useState('')
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [selectedTags, setSelectedTags] = useState<string[]>([])
+  const [showTagFilter, setShowTagFilter] = useState(false)
 
   useEffect(() => {
     const stored = localStorage.getItem('fileCustomNames')
@@ -84,13 +87,37 @@ export default function HTMLPreviewManager() {
     }
   }, [])
 
+  const allTags = useMemo(() => {
+    const tagSet = new Set<string>()
+    allFiles.forEach(file => {
+      if (file.tags) {
+        file.tags.forEach(tag => tagSet.add(tag))
+      }
+    })
+    return Array.from(tagSet).sort()
+  }, [allFiles])
+
   const filteredFiles = useMemo(() => {
     const term = searchTerm.toLowerCase()
-    return allFiles.filter(file => 
-      file.name.toLowerCase().includes(term) ||
-      (customNames[file.name]?.toLowerCase().includes(term))
+    return allFiles.filter(file => {
+      const matchesSearch = 
+        file.name.toLowerCase().includes(term) ||
+        (customNames[file.name]?.toLowerCase().includes(term))
+      const matchesTags = selectedTags.length === 0 || 
+        (file.tags && selectedTags.some(tag => file.tags.includes(tag)))
+      return matchesSearch && matchesTags
+    })
+  }, [searchTerm, allFiles, customNames, selectedTags])
+
+  const toggleTag = (tag: string) => {
+    setSelectedTags(prev => 
+      prev.includes(tag) 
+        ? prev.filter(t => t !== tag)
+        : [...prev, tag]
     )
-  }, [searchTerm, allFiles, customNames])
+  }
+
+  const clearTags = () => setSelectedTags([])
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString)
@@ -142,9 +169,55 @@ export default function HTMLPreviewManager() {
             />
           </div>
 
+          {/* 标签筛选 */}
+          <div className="px-4 py-2 border-b border-gray-200">
+            <button
+              onClick={() => setShowTagFilter(!showTagFilter)}
+              className="flex items-center justify-between w-full text-sm text-gray-700 hover:text-gray-900"
+            >
+              <span>标签筛选</span>
+              <svg 
+                className={`w-4 h-4 transition-transform ${showTagFilter ? 'rotate-180' : ''}`} 
+                fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            {showTagFilter && (
+              <div className="mt-2">
+                {selectedTags.length > 0 && (
+                  <button
+                    onClick={clearTags}
+                    className="text-xs text-blue-500 hover:text-blue-700 mb-2"
+                  >
+                    清除筛选
+                  </button>
+                )}
+                <div className="flex flex-wrap gap-1">
+                  {allTags.map(tag => (
+                    <button
+                      key={tag}
+                      onClick={() => toggleTag(tag)}
+                      className={`px-2 py-0.5 text-xs rounded-full transition-colors ${
+                        selectedTags.includes(tag)
+                          ? 'bg-blue-500 text-white'
+                          : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      }`}
+                    >
+                      {tag}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
           {/* 文件计数 */}
           <div className="px-4 py-2 text-xs text-gray-500 border-b border-gray-200">
-            共 {filteredFiles.length} 个文件
+            {selectedTags.length > 0 
+              ? `筛选: ${filteredFiles.length} / ${allFiles.length} 个文件`
+              : `共 ${filteredFiles.length} 个文件`
+            }
           </div>
 
           {/* 文件列表 */}
@@ -211,9 +284,21 @@ export default function HTMLPreviewManager() {
                           </svg>
                         </button>
                       </div>
-                      <div className="flex items-center gap-2 text-xs text-gray-500">
+                      <div className="flex items-center gap-2 text-xs text-gray-500 flex-wrap">
                         <span>{formatDate(file.ctime)}</span>
                         <span>{fileType}</span>
+                        {file.tags && file.tags.length > 0 && (
+                          <div className="flex gap-1">
+                            {file.tags.slice(0, 2).map(tag => (
+                              <span key={tag} className="px-1 py-0.5 bg-gray-100 text-gray-500 rounded text-xs">
+                                {tag}
+                              </span>
+                            ))}
+                            {file.tags.length > 2 && (
+                              <span className="text-gray-400">+{file.tags.length - 2}</span>
+                            )}
+                          </div>
+                        )}
                       </div>
                     </>
                   )}

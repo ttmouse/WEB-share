@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta fbp / fbc 与 CAPI 上报质量诊断手册</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --paper: #ffffff;
+      --ink: #111827;
+      --muted: #64748b;
+      --line: #e5e7eb;
+      --blue: #2563eb;
+      --blue-2: #1e40af;
+      --blue-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --slate-soft: #f8fafc;
+      --purple-soft: #f5f3ff;
+      --purple: #7c3aed;
+      --code: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.68;
+    }
+    .shell { max-width: 1180px; margin: 0 auto; padding: 36px 22px 88px; }
+    .hero {
+      background: radial-gradient(circle at top left, rgba(59,130,246,.45), transparent 34%), linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #2563eb 100%);
+      color: #fff;
+      border-radius: 30px;
+      padding: 44px 48px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+    }
+    .eyebrow { opacity: .82; font-size: 13px; letter-spacing: .09em; text-transform: uppercase; }
+    h1 { margin: 10px 0 18px; font-size: 40px; line-height: 1.16; letter-spacing: -0.035em; }
+    .hero p { max-width: 940px; margin: 0; font-size: 18px; opacity: .92; }
+    .meta { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; font-size: 13px; border: 1px solid rgba(255,255,255,.18); }
+    .toc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+    .toc a { text-decoration: none; color: #fff; border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.12); border-radius: 15px; padding: 13px 14px; display: block; font-size: 14px; }
+    .toc a span { display: block; color: #bfdbfe; font-size: 12px; margin-bottom: 3px; }
+    .section { margin-top: 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 30px; box-shadow: 0 10px 30px rgba(15,23,42,.04); }
+    h2 { margin: 0 0 16px; font-size: 27px; line-height: 1.24; letter-spacing: -0.025em; }
+    h3 { margin: 0 0 10px; font-size: 19px; line-height: 1.3; }
+    h4 { margin: 0 0 8px; font-size: 16px; }
+    p { margin: 0 0 12px; }
+    ul, ol { margin-top: 8px; padding-left: 22px; }
+    li { margin: 5px 0; }
+    .lead { font-size: 17px; color: #374151; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .grid { display: grid; gap: 18px; }
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: var(--slate-soft); }
+    .card.white { background: #fff; }
+    .card.blue { background: var(--blue-soft); border-color: #bfdbfe; }
+    .card.green { background: var(--green-soft); border-color: #bbf7d0; }
+    .card.amber { background: var(--amber-soft); border-color: #fde68a; }
+    .card.red { background: var(--red-soft); border-color: #fecaca; }
+    .card.purple { background: var(--purple-soft); border-color: #ddd6fe; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #e0e7ff; color: #3730a3; margin-bottom: 10px; }
+    .tag.green { background: #d1fae5; color: #065f46; }
+    .tag.amber { background: #fef3c7; color: #92400e; }
+    .tag.red { background: #fee2e2; color: #991b1b; }
+    .tag.gray { background: #e5e7eb; color: #374151; }
+    .tag.purple { background: #ede9fe; color: #5b21b6; }
+    table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 16px; font-size: 14px; }
+    th, td { padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+    th { background: #f3f4f6; font-weight: 700; color: #374151; }
+    tr:last-child td { border-bottom: 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; background: #eef2ff; color: #3730a3; padding: 2px 5px; border-radius: 6px; font-size: .92em; }
+    pre { background: var(--code); color: #dbeafe; border-radius: 18px; padding: 18px; overflow: auto; font-size: 13px; line-height: 1.55; }
+    pre code { background: transparent; color: inherit; padding: 0; border-radius: 0; }
+    .flow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+    .step { position: relative; min-height: 126px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+    .step::after { content: "→"; position: absolute; right: -11px; top: 42%; color: #9ca3af; font-weight: 700; }
+    .step:last-child::after { content: ""; }
+    .num { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #2563eb; color: #fff; font-weight: 700; font-size: 13px; margin-bottom: 9px; }
+    .warning { border-left: 5px solid var(--red); padding: 14px 16px; border-radius: 12px; background: var(--red-soft); }
+    .ok { border-left: 5px solid var(--green); padding: 14px 16px; border-radius: 12px; background: var(--green-soft); }
+    .note { border-left: 5px solid var(--blue); padding: 14px 16px; border-radius: 12px; background: var(--blue-soft); }
+    .quote { border-left: 5px solid #94a3b8; padding: 14px 16px; border-radius: 12px; background: #f8fafc; }
+    .split-title { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .checklist { display: grid; gap: 12px; }
+    .check { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; }
+    .box { width: 22px; height: 22px; border: 2px solid #94a3b8; border-radius: 6px; margin-top: 2px; background: #fff; }
+    .role { display: inline-block; padding: 2px 7px; border-radius: 7px; font-size: 12px; font-weight: 700; background:#f1f5f9; color:#334155; margin-right: 4px; }
+    .high { color: var(--red); font-weight: 700; }
+    .mid { color: var(--amber); font-weight: 700; }
+    .low { color: var(--green); font-weight: 700; }
+    .kbd { display: inline-block; padding: 2px 8px; border-radius: 7px; background: #f1f5f9; border: 1px solid #cbd5e1; color:#334155; font-size:12px; font-weight:700; }
+    .matrix { display: grid; grid-template-columns: 220px 1fr; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+    .matrix .left { background: #f8fafc; border-right: 1px solid var(--line); padding: 18px; font-weight: 700; }
+    .matrix .right { padding: 18px; }
+    a { color: #1d4ed8; }
+    .footer { color: #64748b; font-size: 13px; margin-top: 24px; text-align: center; }
+    @media print {
+      body { background: #fff; }
+      .shell { padding: 0; max-width: none; }
+      .hero, .section { box-shadow: none; border-radius: 0; }
+      .toc { display: none; }
+    }
+    @media (max-width: 980px) {
+      .grid.two, .grid.three, .grid.four, .toc { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      .step::after { content: "↓"; right: 50%; transform: translateX(50%); top: auto; bottom: -18px; }
+      .matrix { grid-template-columns: 1fr; }
+      .matrix .left { border-right: 0; border-bottom: 1px solid var(--line); }
+      .hero { padding: 30px 24px; }
+      h1 { font-size: 30px; }
+      .section { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="eyebrow">Meta Pixel / Conversions API / Signal Quality</div>
+      <h1>fbp / fbc 参数上报问题，不是两个字段问题，而是整条广告事件链路问题</h1>
+      <p>这份页面用于回答一个常见但含糊的问题：“你晓得 fbp / fbc 参数相关的上报问题么？”真正专业的回答不是背定义，而是能判断：到底是点击 ID 丢了、cookie 没生成、前端没传、后端 payload 错、去重失败、EMQ 低、归因配置错，还是浏览器和合规策略限制。</p>
+      <div class="meta">
+        <span class="pill">适用：Meta Ads / Pixel / CAPI / GTM / Server-side GTM</span>
+        <span class="pill">目标：诊断、排查、验收、分工</span>
+        <span class="pill">版本：增强版问题分类手册</span>
+      </div>
+      <nav class="toc">
+        <a href="#answer"><span>01</span>先给结论</a>
+        <a href="#map"><span>02</span>完整问题地图</a>
+        <a href="#concept"><span>03</span>核心参数和标准格式</a>
+        <a href="#flow"><span>04</span>上报链路</a>
+        <a href="#diagnosis"><span>05</span>诊断路径</a>
+        <a href="#payload"><span>06</span>Payload 标准</a>
+        <a href="#acceptance"><span>07</span>验收标准</a>
+        <a href="#questions"><span>08</span>问朋友的问题</a>
+      </nav>
+    </header>
+
+    <section class="section" id="answer">
+      <h2>01｜先给结论：什么样才算覆盖完善</h2>
+      <div class="warning">
+        <strong>直说：</strong>如果只解释 <code>fbp</code> 和 <code>fbc</code> 是什么，这个回答最多算 30 分。因为朋友问“相关的上报问题”，真实问题通常不是参数本身，而是 Meta 广告从点击到转化的信号链路是否可靠。
+      </div>
+      <div class="grid three" style="margin-top:18px;">
+        <div class="card red">
+          <span class="tag red">低水平回答</span>
+          <h3>只讲字段定义</h3>
+          <p>fbp 是浏览器 ID，fbc 是点击 ID。这个回答不够，因为它不能解决“为什么后台还是差”。</p>
+        </div>
+        <div class="card amber">
+          <span class="tag amber">中等回答</span>
+          <h3>能排查字段有没有传</h3>
+          <p>能看 cookie、前端、后端、CAPI payload，但仍容易漏掉去重、EMQ、合规和归因配置。</p>
+        </div>
+        <div class="card green">
+          <span class="tag green">完善回答</span>
+          <h3>能覆盖广告数据链路</h3>
+          <p>从点击、Cookie、事件、身份、服务端、去重、匹配质量、浏览器限制、第三方工具、监控验收全部拆清楚。</p>
+        </div>
+      </div>
+      <div class="note" style="margin-top:18px;">
+        <strong>判断标准：</strong>一份完善的 fbp / fbc 上报问题文档，至少要能回答四件事：第一，参数是否存在；第二，参数是否正确；第三，参数是否被正确用于 CAPI 和去重；第四，即使参数正确，为什么归因、EMQ、优化效果仍然可能不好。
+      </div>
+    </section>
+
+    <section class="section" id="map">
+      <h2>02｜完整问题地图：不是 2 个参数，而是 12 类问题</h2>
+      <p class="lead">把这个主题拆完整，应该按“链路节点”而不是按“字段名”分类。否则很容易把所有锅都甩给研发，或者把所有现象都误判成 fbp / fbc 没传。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:150px;">问题类别</th>
+            <th>典型现象</th>
+            <th>核心原因</th>
+            <th style="width:120px;">主责角色</th>
+            <th>验证方法</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 流量入口</strong></td>
+            <td>广告点击后 URL 没有 <code>fbclid</code>；落地页打开后参数没了。</td>
+            <td>广告不是 Meta 点击流量；中间跳转、短链、追踪链接、落地页重定向把 query 参数丢掉。</td>
+            <td><span class="role">投放</span><span class="role">前端</span></td>
+            <td>复制广告预览链接，记录每次跳转 URL，确认 <code>fbclid</code> 是否从第一跳保留到最终页。</td>
+          </tr>
+          <tr>
+            <td><strong>2. Cookie 生成</strong></td>
+            <td>浏览器里没有 <code>_fbp</code> 或 <code>_fbc</code>。</td>
+            <td>Pixel 未加载、加载顺序错误、同意管理拦截、浏览器/插件限制、fbclid 不存在。</td>
+            <td><span class="role">前端</span></td>
+            <td>DevTools Application / Cookies 查看当前域名下是否有 <code>_fbp</code>、<code>_fbc</code>。</td>
+          </tr>
+          <tr>
+            <td><strong>3. 参数读取</strong></td>
+            <td>浏览器 cookie 有值，但后端日志没有。</td>
+            <td>前端没有读取 cookie；表单提交、注册、支付请求没有带上；SPA 页面状态丢失。</td>
+            <td><span class="role">前端</span><span class="role">后端</span></td>
+            <td>检查前端请求 payload、header、local/session storage、后端 access log。</td>
+          </tr>
+          <tr>
+            <td><strong>4. 身份贯通</strong></td>
+            <td>落地页有 fbp/fbc，但表单、订单、CRM 里查不到。</td>
+            <td>没有统一的 <code>anonymous_id</code>、<code>session_id</code>、<code>lead_id</code>、<code>order_id</code> 映射。</td>
+            <td><span class="role">产品</span><span class="role">后端</span></td>
+            <td>随机抽一条线索，从广告点击到 CRM 记录反查完整上下文。</td>
+          </tr>
+          <tr>
+            <td><strong>5. CAPI 格式</strong></td>
+            <td>Meta 接收失败、Diagnostics 报错、部分字段被忽略。</td>
+            <td><code>fbc</code> 格式错、字段位置错、缺少 <code>event_time</code>、<code>action_source</code>、<code>event_source_url</code> 等。</td>
+            <td><span class="role">后端</span></td>
+            <td>保存发送给 Meta 的原始 payload 和 Meta response，逐字段校验。</td>
+          </tr>
+          <tr>
+            <td><strong>6. 去重失败</strong></td>
+            <td>Pixel 和 CAPI 双发后事件数量异常偏高或偏低。</td>
+            <td>前后端没有使用同一个 <code>event_id</code>；<code>event_name</code> 不一致；重试机制导致重复发送。</td>
+            <td><span class="role">前端</span><span class="role">后端</span></td>
+            <td>同一业务动作的 Pixel 和 CAPI 事件必须能查到同一个 <code>event_id</code>。</td>
+          </tr>
+          <tr>
+            <td><strong>7. 事件定义</strong></td>
+            <td>参数都传了，但优化效果差；Lead/Purchase 数据不可信。</td>
+            <td>事件触发时机错。表单失败也上报 Lead，支付未完成就上报 Purchase，或者按钮点击被当成高价值转化。</td>
+            <td><span class="role">产品</span><span class="role">投放</span></td>
+            <td>逐个事件定义“业务完成条件”，不是按页面按钮随便埋点。</td>
+          </tr>
+          <tr>
+            <td><strong>8. 匹配质量</strong></td>
+            <td>fbp/fbc 有，但 Event Match Quality 仍低。</td>
+            <td>email、phone、external_id、IP、UA、地理字段不足或格式处理错误。</td>
+            <td><span class="role">数据</span><span class="role">后端</span></td>
+            <td>检查 <code>user_data</code> 覆盖率、hash 前清洗规则、IP/UA 是否来自真实请求。</td>
+          </tr>
+          <tr>
+            <td><strong>9. 浏览器限制</strong></td>
+            <td>Safari、iOS、内置浏览器、隐私插件场景下数据明显少。</td>
+            <td>ITP、ETP、广告拦截、无痕模式、App WebView、企业网络限制。</td>
+            <td><span class="role">技术</span><span class="role">数据</span></td>
+            <td>按浏览器、设备、来源拆分上报率，不要用整体平均值掩盖问题。</td>
+          </tr>
+          <tr>
+            <td><strong>10. Consent 合规</strong></td>
+            <td>某些地区或用户未同意时没有 fbp/fbc；同意后仍没有补发。</td>
+            <td>CMP 策略不清；Pixel 加载顺序和同意状态处理不一致；拒绝同意后的 CAPI 策略未定义。</td>
+            <td><span class="role">产品</span><span class="role">法务</span><span class="role">前端</span></td>
+            <td>明确同意前、同意后、拒绝同意三种状态的事件发送规则。</td>
+          </tr>
+          <tr>
+            <td><strong>11. 第三方工具</strong></td>
+            <td>事件重复、字段缺失、配置看起来对但 Meta 后台异常。</td>
+            <td>GTM、Server-side GTM、Shopify、WordPress 插件、CAPI Gateway、CRM webhook 多套系统重复或互相覆盖。</td>
+            <td><span class="role">技术</span><span class="role">运营</span></td>
+            <td>画出所有上报源，禁止 Pixel、插件、自建 CAPI 对同一事件无序重复上报。</td>
+          </tr>
+          <tr>
+            <td><strong>12. 监控验收</strong></td>
+            <td>问题修了但没人知道是否真的改善。</td>
+            <td>没有事件日志、没有链路追踪、没有字段覆盖率、没有分浏览器/渠道监控。</td>
+            <td><span class="role">数据</span><span class="role">后端</span></td>
+            <td>建立 dashboard：字段覆盖率、CAPI 成功率、去重率、EMQ、Meta Diagnostics 报错。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="concept">
+      <h2>03｜核心参数：先把概念边界立住</h2>
+      <div class="grid three">
+        <div class="card blue">
+          <span class="tag">fbclid</span>
+          <h3>广告点击 ID</h3>
+          <p>用户点击 Meta 广告后，Meta 可能在落地页 URL 上追加的点击标识。它通常长在 URL query 里，例如 <code>?fbclid=...</code>。</p>
+          <p><strong>关键点：</strong>它不是 cookie，本身在 URL 上。只要跳转、短链、重定向没保留 query，它就会丢。</p>
+        </div>
+        <div class="card green">
+          <span class="tag green">_fbc / fbc</span>
+          <h3>点击归因线索</h3>
+          <p><code>_fbc</code> 是浏览器 cookie；<code>fbc</code> 是发送到 CAPI 的字段。它来自 fbclid，通常用于帮助 Meta 把转化事件和广告点击关联起来。</p>
+          <p><strong>关键点：</strong>没有 Meta 广告点击或没有 fbclid 时，缺少 fbc 不一定是错。</p>
+        </div>
+        <div class="card purple">
+          <span class="tag purple">_fbp / fbp</span>
+          <h3>浏览器识别线索</h3>
+          <p><code>_fbp</code> 是浏览器 cookie；<code>fbp</code> 是发送到 CAPI 的字段。它帮助 Meta 识别同一浏览器或设备环境下的事件。</p>
+          <p><strong>关键点：</strong>如果正常页面访问都没有 fbp，优先查 Pixel 加载、cookie 写入、同意管理和浏览器拦截。</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:22px;">标准格式和误区</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>字段</th>
+            <th>通常来源</th>
+            <th>常见格式</th>
+            <th>错误判断</th>
+            <th>正确判断</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>fbclid</code></td>
+            <td>Meta 广告点击 URL</td>
+            <td>URL query 参数</td>
+            <td>认为所有访问都必须有 fbclid。</td>
+            <td>只有 Meta 点击流量才可能有；自然流量、直接访问、部分跳转后访问没有很正常。</td>
+          </tr>
+          <tr>
+            <td><code>_fbc</code> / <code>fbc</code></td>
+            <td>由 fbclid 形成的 cookie 或服务端构造值</td>
+            <td><code>fb.1.[timestamp_ms].[fbclid]</code> 或 <code>fb.[subdomain_index].[creation_time].[fbclid]</code></td>
+            <td>fbc 缺失一定是 bug。</td>
+            <td>只有在存在 fbclid 或历史 _fbc cookie 时才应该期待它存在。</td>
+          </tr>
+          <tr>
+            <td><code>_fbp</code> / <code>fbp</code></td>
+            <td>Meta Pixel 在站点域名下生成的 cookie</td>
+            <td><code>fb.1.[timestamp_ms].[random]</code> 类似格式</td>
+            <td>只要 CAPI 上了就不需要 fbp。</td>
+            <td>服务端事件能带 fbp 时应尽量带，尤其是浏览器和服务端双发场景。</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="warning" style="margin-top:18px;">
+        <strong>不要伪造参数。</strong>如果没有真实 fbclid，不要随便生成假的 fbc。可以在首次观察到 fbclid 时生成或保存对应 fbc；但不能为了“字段好看”而制造虚假的点击归因线索。伪造会污染归因和优化模型。
+      </div>
+    </section>
+
+    <section class="section" id="flow">
+      <h2>04｜标准上报链路：一断就会变成“参数问题”</h2>
+      <p class="lead">完善的链路不是“前端读 cookie，后端传 Meta”这么简单。真正要稳，需要把广告点击、浏览器、业务事件、身份映射和服务端上报串成一条可追踪的链。</p>
+      <div class="flow">
+        <div class="step"><div class="num">1</div><h4>广告点击</h4><p class="small">URL 进入落地页，可能带 <code>fbclid</code>、UTM。</p></div>
+        <div class="step"><div class="num">2</div><h4>落地页加载</h4><p class="small">Pixel 初始化，生成或读取 <code>_fbp</code>、<code>_fbc</code>。</p></div>
+        <div class="step"><div class="num">3</div><h4>前端采集</h4><p class="small">读取 cookie、URL、session，生成 <code>event_id</code>。</p></div>
+        <div class="step"><div class="num">4</div><h4>业务动作</h4><p class="small">表单提交、注册、购买、预约、支付成功。</p></div>
+        <div class="step"><div class="num">5</div><h4>身份绑定</h4><p class="small">绑定 <code>anonymous_id</code>、<code>lead_id</code>、<code>user_id</code>、<code>order_id</code>。</p></div>
+        <div class="step"><div class="num">6</div><h4>CAPI 发送</h4><p class="small">后端带 <code>fbp</code>、<code>fbc</code>、IP、UA、用户信息。</p></div>
+        <div class="step"><div class="num">7</div><h4>Meta 反馈</h4><p class="small">观察 Test Events、Diagnostics、EMQ、去重和归因。</p></div>
+      </div>
+      <div class="note" style="margin-top:24px;">
+        <strong>关键原则：</strong>不要只看 Meta 后台有没有报错。后端必须保存“发送前 payload”和“Meta response”，否则一旦数据差，团队只能靠猜。
+      </div>
+    </section>
+
+    <section class="section" id="diagnosis">
+      <h2>05｜诊断路径：看到现象后怎么判断</h2>
+      <div class="grid two">
+        <div class="card white">
+          <span class="tag red">现象 A</span>
+          <h3>fbc 缺失</h3>
+          <p><strong>先别急着判定 bug。</strong>fbc 依赖 fbclid 或历史 _fbc cookie。没有 Meta 广告点击、不是从广告进来的访问、或者 fbclid 被跳转链路移除时，fbc 缺失是合理现象。</p>
+          <ol>
+            <li>确认访问是否来自 Meta 广告点击。</li>
+            <li>检查最终落地页 URL 是否保留 <code>fbclid</code>。</li>
+            <li>检查当前域名 cookie 是否有 <code>_fbc</code>。</li>
+            <li>检查前端请求是否把 <code>_fbc</code> 传给后端。</li>
+            <li>检查后端 CAPI payload 是否放在 <code>user_data.fbc</code>。</li>
+          </ol>
+        </div>
+        <div class="card white">
+          <span class="tag amber">现象 B</span>
+          <h3>fbp 缺失</h3>
+          <p><strong>这个更值得优先查。</strong>fbp 通常不依赖广告点击，只要 Pixel 正常加载并允许写 cookie，就应该有较高覆盖率。</p>
+          <ol>
+            <li>检查 Pixel 是否真的加载成功。</li>
+            <li>检查 Cookie Banner / CMP 是否拦截 Pixel。</li>
+            <li>检查广告拦截器、Safari、App 内置浏览器差异。</li>
+            <li>检查前端是否读取 <code>_fbp</code>。</li>
+            <li>检查 CAPI 是否放在 <code>user_data.fbp</code>。</li>
+          </ol>
+        </div>
+        <div class="card white">
+          <span class="tag purple">现象 C</span>
+          <h3>fbp/fbc 都有，但 Event Match Quality 低</h3>
+          <p>说明问题不在这两个字段本身，而在用户匹配信息不足或质量差。</p>
+          <ol>
+            <li>是否传了 email / phone / external_id。</li>
+            <li>是否 hash 前做了 trim、lowercase、去空格。</li>
+            <li>是否传了真实 <code>client_ip_address</code> 和 <code>client_user_agent</code>。</li>
+            <li>是否把测试数据、代理 IP、服务端 UA 当成用户 UA 传了。</li>
+          </ol>
+        </div>
+        <div class="card white">
+          <span class="tag red">现象 D</span>
+          <h3>事件数量不对：重复或少报</h3>
+          <p>这通常是去重和事件触发问题，不是 fbp/fbc 问题。</p>
+          <ol>
+            <li>同一业务动作是否 Pixel 和 CAPI 都发送。</li>
+            <li>是否使用同一个 <code>event_name</code>。</li>
+            <li>是否使用同一个 <code>event_id</code>。</li>
+            <li>后端失败重试是否复用同一个 <code>event_id</code>。</li>
+            <li>按钮点击、表单失败、页面刷新是否误触发事件。</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3 style="margin-top:24px;">排查顺序：不要一上来改代码</h3>
+      <div class="matrix" style="margin-top:14px;">
+        <div class="left">第一步：确认问题定义</div>
+        <div class="right">问清楚到底是 fbp/fbc 缺失、CAPI 报错、Diagnostics 报错、EMQ 低、事件重复、归因差，还是广告优化不稳定。不同问题不是一套解法。</div>
+        <div class="left">第二步：抽样一条真实点击</div>
+        <div class="right">从广告预览或真实广告点击开始，记录 URL、cookie、前端请求、后端日志、CAPI payload、Meta response。只看汇总后台不够。</div>
+        <div class="left">第三步：按链路定位断点</div>
+        <div class="right">URL 有 fbclid 但 cookie 没 fbc，是浏览器/Pixel/CMP 问题；cookie 有但后端没有，是前后端传递问题；后端有但 Meta 没收到，是 CAPI payload 或发送问题。</div>
+        <div class="left">第四步：再看全量覆盖率</div>
+        <div class="right">按来源、浏览器、设备、落地页、国家、事件类型拆分，不要只看整体平均值。整体平均值会把 Safari、内置浏览器、某个落地页异常全部抹平。</div>
+      </div>
+    </section>
+
+    <section class="section" id="payload">
+      <h2>06｜CAPI Payload 标准：至少要看这些字段</h2>
+      <p class="lead">fbp / fbc 应该放在 <code>user_data</code> 里，但一个可靠的 CAPI 事件不止这两个字段。下面是一个线索事件的参考结构。</p>
+      <pre><code>{
+  "data": [
+    {
+      "event_name": "Lead",
+      "event_time": 1710000000,
+      "event_id": "lead_8f3a9c2b_1710000000",
+      "action_source": "website",
+      "event_source_url": "https://example.com/landing/recruiter?utm_source=facebook",
+      "user_data": {
+        "fbp": "fb.1.1709999999999.1234567890",
+        "fbc": "fb.1.1709999999999.AbCdEfGhIjKlMnOpQrStUvWxYz",
+        "client_ip_address": "203.0.113.10",
+        "client_user_agent": "Mozilla/5.0 ...",
+        "em": ["sha256_lowercase_trimmed_email"],
+        "ph": ["sha256_normalized_phone"],
+        "external_id": ["sha256_stable_user_or_lead_id"]
+      },
+      "custom_data": {
+        "content_name": "Recruiter Landing Page",
+        "lead_type": "demo_request",
+        "value": 1,
+        "currency": "USD"
+      }
+    }
+  ],
+  "test_event_code": "TEST12345"
+}</code></pre>
+      <div class="grid two" style="margin-top:18px;">
+        <div class="card green">
+          <span class="tag green">应该做</span>
+          <ul>
+            <li>Pixel 和 CAPI 双发同一业务事件时，复用同一个 <code>event_id</code>。</li>
+            <li>真实用户请求的 IP 和 UA 要从原始请求中取，不要用服务器自己的 IP / UA。</li>
+            <li>email、phone 等用户信息 hash 前先做标准化清洗。</li>
+            <li>每次 CAPI 请求保存 payload、response、trace_id。</li>
+          </ul>
+        </div>
+        <div class="card red">
+          <span class="tag red">不要做</span>
+          <ul>
+            <li>不要为了字段覆盖率伪造 fbc。</li>
+            <li>不要前端生成一个 event_id，后端重新生成另一个 event_id。</li>
+            <li>不要把按钮点击直接当成 Lead，除非业务上已经完成线索提交。</li>
+            <li>不要同时用插件、GTM、自建 CAPI 对同一事件无序重复上报。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin-top:24px;">必须记录的本地日志字段</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>日志字段</th>
+            <th>用途</th>
+            <th>没有它的后果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>trace_id</code></td><td>串联前端、后端、CAPI 请求。</td><td>无法定位链路断点。</td></tr>
+          <tr><td><code>landing_url</code></td><td>确认 fbclid、UTM 是否进入落地页。</td><td>无法判断入口参数是否被重定向丢失。</td></tr>
+          <tr><td><code>fbclid</code> / <code>fbp</code> / <code>fbc</code></td><td>确认点击和浏览器标识是否保存。</td><td>只能猜是前端丢还是后端丢。</td></tr>
+          <tr><td><code>anonymous_id</code> / <code>session_id</code></td><td>串联未登录用户路径。</td><td>落地页、表单、订单无法归到同一人。</td></tr>
+          <tr><td><code>lead_id</code> / <code>order_id</code></td><td>把广告事件和业务结果绑定。</td><td>无法从 CRM 反查广告上下文。</td></tr>
+          <tr><td><code>event_name</code> / <code>event_id</code></td><td>做 Pixel + CAPI 去重。</td><td>事件重复或丢失无法判断。</td></tr>
+          <tr><td><code>meta_response</code></td><td>判断 Meta 是否接收、是否报错。</td><td>研发说“发了”，投放说“没看到”，无法对齐。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>07｜几类最容易误判的问题</h2>
+      <div class="grid two">
+        <div class="card amber">
+          <h3>误判 1：fbc 缺失就说明上报错了</h3>
+          <p>不一定。fbc 的核心来源是 fbclid。非 Meta 广告点击、自然访问、直接访问、fbclid 被跳转链路移除，都可能导致 fbc 不存在。正确做法是按“Meta 点击流量样本”单独看 fbc 覆盖率。</p>
+        </div>
+        <div class="card amber">
+          <h3>误判 2：CAPI 发成功就说明数据质量好</h3>
+          <p>不对。HTTP 成功只表示请求被接收，不代表事件匹配质量好，也不代表去重、归因、事件定义都正确。</p>
+        </div>
+        <div class="card amber">
+          <h3>误判 3：EMQ 低就是 fbp/fbc 的锅</h3>
+          <p>不对。EMQ 还受 email、phone、external_id、IP、UA、地理字段等 customer information parameters 影响。fbp/fbc 只是其中一部分。</p>
+        </div>
+        <div class="card amber">
+          <h3>误判 4：服务端上报能解决所有浏览器限制</h3>
+          <p>不对。CAPI 能提高可靠性，但如果前端从一开始没拿到点击、cookie、用户上下文，服务端也没有魔法补出来。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>08｜不同业务场景下的重点</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>场景</th>
+            <th>最容易出的问题</th>
+            <th>应该重点检查</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>单页落地页 + 表单线索</strong></td>
+            <td>fbclid 被落地页跳转丢掉；表单提交没有带 cookie；表单失败也上报 Lead。</td>
+            <td>URL 参数保留、cookie 读取、Lead 完成条件、event_id 生成位置。</td>
+          </tr>
+          <tr>
+            <td><strong>多域名注册链路</strong></td>
+            <td>A 域名有 fbp/fbc，B 域名注册页没有。</td>
+            <td>跨域参数传递、anonymous_id、server session、落地页上下文快照。</td>
+          </tr>
+          <tr>
+            <td><strong>支付 / 订单链路</strong></td>
+            <td>支付跳转到第三方后上下文断掉；支付未完成提前上报 Purchase。</td>
+            <td>order_id、支付回调、成功页、订单创建与支付成功事件边界。</td>
+          </tr>
+          <tr>
+            <td><strong>CRM 后续转化</strong></td>
+            <td>广告线索进入 CRM 后丢失 fbp/fbc，只能回传手机号或邮箱。</td>
+            <td>lead_id 与广告上下文绑定；CRM 字段保存；Offline/CAPI 回传策略。</td>
+          </tr>
+          <tr>
+            <td><strong>GTM / Server-side GTM</strong></td>
+            <td>Web container 没把 fbp/fbc 传到 server container；server container 不是 first-party context。</td>
+            <td>Web tag event data、sGTM event data variable、server tag mapping、first-party 子域。</td>
+          </tr>
+          <tr>
+            <td><strong>Shopify / WordPress / 插件</strong></td>
+            <td>插件、自建代码、GTM 多套上报重复。</td>
+            <td>所有上报源清单、事件去重规则、禁用重复插件、统一事件口径。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="acceptance">
+      <h2>09｜验收标准：什么叫“修好了”</h2>
+      <p class="lead">不要用“Meta 后台没报错”作为验收标准。真正的验收要看字段覆盖率、链路追踪、去重、事件准确性和分场景稳定性。</p>
+      <div class="grid two">
+        <div class="card blue">
+          <h3>技术验收</h3>
+          <div class="checklist">
+            <div class="check"><div class="box"></div><div>Meta 点击样本中，最终落地 URL 能保留 <code>fbclid</code>。</div></div>
+            <div class="check"><div class="box"></div><div>正常浏览器访问中，<code>_fbp</code> 有稳定覆盖率，并能进入后端日志。</div></div>
+            <div class="check"><div class="box"></div><div>有 fbclid 的样本中，<code>_fbc</code> 或服务端保存的 <code>fbc</code> 能进入 CAPI payload。</div></div>
+            <div class="check"><div class="box"></div><div>Pixel 与 CAPI 双发事件使用同一个 <code>event_name</code> 和 <code>event_id</code>。</div></div>
+            <div class="check"><div class="box"></div><div>CAPI 请求保存原始 payload、Meta response、trace_id。</div></div>
+          </div>
+        </div>
+        <div class="card green">
+          <h3>业务验收</h3>
+          <div class="checklist">
+            <div class="check"><div class="box"></div><div>Lead / Purchase 等关键事件的触发条件和业务完成条件一致。</div></div>
+            <div class="check"><div class="box"></div><div>随机抽一条线索，可以从 CRM 反查到广告点击、落地页、fbp/fbc、event_id。</div></div>
+            <div class="check"><div class="box"></div><div>Event Match Quality 不只看分数，还要看各 user_data 字段覆盖率。</div></div>
+            <div class="check"><div class="box"></div><div>按浏览器、设备、国家、落地页、来源拆分后，能定位异常集中在哪里。</div></div>
+            <div class="check"><div class="box"></div><div>投放团队知道哪些缺失是技术问题，哪些是浏览器/合规限制，哪些是正常缺失。</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="warning" style="margin-top:18px;">
+        <strong>不要承诺 100% 覆盖。</strong>浏览器隐私保护、用户拒绝同意、广告拦截、App 内置浏览器差异都会导致一部分数据天然缺失。专业的目标不是“全都有”，而是“可解释、可监控、可提升、关键事件可靠”。
+      </div>
+    </section>
+
+    <section class="section" id="questions">
+      <h2>10｜朋友问你时，你应该反问这 12 个问题</h2>
+      <p class="lead">你不要急着回答“懂”。直接用下面的问题把对方的问题定义清楚。问完后，你基本就能判断他卡在哪一层。</p>
+      <ol>
+        <li>你说的“上报问题”具体是哪种现象：字段缺失、Meta 报错、EMQ 低、归因少、事件重复，还是广告优化差？</li>
+        <li>你们是只用 Pixel，还是 Pixel + CAPI 双发？</li>
+        <li>这个问题发生在哪个事件：PageView、ViewContent、Lead、CompleteRegistration、Purchase，还是自定义事件？</li>
+        <li>你们的广告点击最终落地页 URL 是否还能看到 <code>fbclid</code>？中间有没有短链、跳转、授权页、落地页重定向？</li>
+        <li>浏览器 cookie 里是否有 <code>_fbp</code> 和 <code>_fbc</code>？不同浏览器是否一致？</li>
+        <li>前端提交表单或注册时，是否把 <code>fbp</code>、<code>fbc</code>、<code>event_id</code> 传给后端？</li>
+        <li>后端 CAPI payload 里，<code>fbp</code>、<code>fbc</code> 是不是放在 <code>user_data</code> 里？</li>
+        <li>Pixel 和 CAPI 是否对同一事件使用相同的 <code>event_name</code> 和 <code>event_id</code>？</li>
+        <li>除了 fbp/fbc，你们有没有传 email、phone、external_id、IP、UA 等匹配字段？</li>
+        <li>用户同意管理怎么做？未同意、同意后、拒绝同意分别是否加载 Pixel 和发送 CAPI？</li>
+        <li>你们是否用了 GTM、Server-side GTM、Shopify 插件、WordPress 插件、CAPI Gateway 或其他第三方系统？有没有重复上报？</li>
+        <li>你们有没有本地日志能按一条线索反查完整链路？没有的话，现在基本就是盲修。</li>
+      </ol>
+      <div class="quote" style="margin-top:18px;">
+        <strong>你可以这样回复朋友：</strong><br />
+        “fbp/fbc 相关问题我大概知道，但要先确认你说的是哪类：字段缺失、格式错误、Pixel 和 CAPI 去重、EMQ 低，还是归因数据不准。fbc 依赖 fbclid，不是所有访问都应该有；fbp 更像浏览器识别线索。真正要排查，要从广告点击 URL、cookie、前端传参、后端 CAPI payload、event_id 去重、user_data 匹配字段和 Meta Diagnostics 一条链路看。”
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>11｜团队分工：这个问题不能只丢给研发</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>角色</th>
+            <th>该负责什么</th>
+            <th>不该背什么锅</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>投放</strong></td>
+            <td>确认广告链接、UTM、落地页、转化事件选择、归因窗口、Meta Diagnostics。</td>
+            <td>不该把所有归因少都说成研发没传 fbp/fbc。</td>
+          </tr>
+          <tr>
+            <td><strong>产品</strong></td>
+            <td>定义事件口径、业务完成条件、线索和订单的身份链路。</td>
+            <td>不该只让研发“埋一下点”，却不定义什么叫有效 Lead。</td>
+          </tr>
+          <tr>
+            <td><strong>前端</strong></td>
+            <td>Pixel 加载、cookie 读取、前端事件、event_id 生成、向后端传递上下文。</td>
+            <td>不该为浏览器隐私限制导致的天然缺失背全责。</td>
+          </tr>
+          <tr>
+            <td><strong>后端</strong></td>
+            <td>CAPI payload、用户信息 hash、IP/UA、日志、重试、Meta response 存储。</td>
+            <td>不该在前端没有采集上下文的情况下被要求“服务端补全”。</td>
+          </tr>
+          <tr>
+            <td><strong>数据</strong></td>
+            <td>字段覆盖率、事件成功率、EMQ、去重率、分浏览器/设备/渠道监控。</td>
+            <td>不该只给一个总数，不拆异常来源。</td>
+          </tr>
+          <tr>
+            <td><strong>法务/合规</strong></td>
+            <td>同意管理策略、地区差异、隐私披露、数据处理边界。</td>
+            <td>不该让技术在无策略情况下自行决定是否采集和发送。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>12｜参考资料与依据</h2>
+      <p class="lead">下面列的是本页面使用的英文资料方向。实际落地时，Meta 官方文档应该作为优先依据，第三方文章只用于理解 GTM、sGTM、ITP 等实操细节。</p>
+      <div class="grid two">
+        <div class="card white">
+          <h3>Meta 官方</h3>
+          <ul>
+            <li><a href="https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/fbp-and-fbc" target="_blank">ClickID and the fbp and fbc Parameters</a></li>
+            <li><a href="https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/customer-information-parameters" target="_blank">Customer Information Parameters</a></li>
+            <li><a href="https://developers.facebook.com/documentation/ads-commerce/conversions-api" target="_blank">Conversions API</a></li>
+            <li><a href="https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/gtm-server-side" target="_blank">Conversions API for Server-Side Google Tag Manager</a></li>
+            <li><a href="https://www.facebook.com/business/help/765081237991954" target="_blank">About Event Match Quality</a></li>
+          </ul>
+        </div>
+        <div class="card white">
+          <h3>浏览器与实操资料</h3>
+          <ul>
+            <li><a href="https://webkit.org/tracking-prevention/" target="_blank">Tracking Prevention in WebKit</a></li>
+            <li><a href="https://webkit.org/blog/8613/intelligent-tracking-prevention-2-1/" target="_blank">Intelligent Tracking Prevention 2.1</a></li>
+            <li><a href="https://webkit.org/blog/9521/intelligent-tracking-prevention-2-3/" target="_blank">Intelligent Tracking Prevention 2.3</a></li>
+            <li><a href="https://www.simoahava.com/analytics/facebook-conversions-api-gtm-server-side-tagging/" target="_blank">Facebook Conversions API Using GA4 Web Tags And A GTM Server</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">Meta fbp / fbc 与 CAPI 上报质量诊断手册｜用于内部沟通、问题定义、研发排查与投放验收</div>
+  </main>
+</body>
+</html>
