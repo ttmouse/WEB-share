@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rize.io 产品拆解：AI 时间记录与工作效率数据层</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --panel-2: #f8fafc;
+      --text: #111827;
+      --muted: #64748b;
+      --line: #dbe3ef;
+      --blue: #2563eb;
+      --blue-dark: #1e40af;
+      --cyan: #0891b2;
+      --green: #059669;
+      --amber: #b45309;
+      --red: #b91c1c;
+      --ink: #0f172a;
+      --shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, #e0edff 0, rgba(224, 237, 255, 0) 34%),
+                  radial-gradient(circle at 82% 12%, #dff7ee 0, rgba(223, 247, 238, 0) 30%),
+                  var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 42px 28px 80px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.75fr);
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+
+    .hero-main,
+    .hero-side,
+    .section,
+    .card,
+    .table-wrap,
+    .source-box {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(219, 227, 239, 0.9);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .hero-main {
+      padding: 38px 38px 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main:after {
+      content: "";
+      position: absolute;
+      right: -110px;
+      top: -110px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(37, 99, 235, .16), rgba(8, 145, 178, .08));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue-dark);
+      background: #eaf1ff;
+      border: 1px solid #cfddff;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--blue);
+      display: inline-block;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.08;
+      letter-spacing: -0.05em;
+      color: var(--ink);
+      max-width: 850px;
+    }
+
+    .subtitle {
+      margin: 22px 0 0;
+      font-size: 19px;
+      color: #334155;
+      max-width: 790px;
+    }
+
+    .hero-side {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .verdict {
+      border-left: 4px solid var(--blue);
+      padding-left: 16px;
+    }
+
+    .verdict h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    .verdict p {
+      margin: 0;
+      color: #475569;
+      font-size: 15px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .metric .num {
+      display: block;
+      font-size: 24px;
+      font-weight: 850;
+      color: var(--ink);
+      letter-spacing: -0.04em;
+    }
+
+    .metric .label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .section {
+      padding: 34px;
+      margin-top: 26px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      padding: 22px;
+      box-shadow: none;
+      background: #fff;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      margin: 0;
+      color: #475569;
+      font-size: 14.5px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      padding: 4px 8px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .tag.green {
+      background: #e9f9f2;
+      color: #047857;
+    }
+
+    .tag.amber {
+      background: #fff5dc;
+      color: #92400e;
+    }
+
+    .tag.cyan {
+      background: #e6faff;
+      color: #0e7490;
+    }
+
+    .tag.red {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .principle {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: 22px;
+      padding: 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      margin: 18px 0;
+    }
+
+    .principle strong {
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .principle p {
+      margin: 0;
+      color: #dbeafe;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .step {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      min-height: 150px;
+    }
+
+    .step .idx {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: #eaf1ff;
+      color: var(--blue-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 850;
+      margin-bottom: 12px;
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .step p {
+      margin: 0;
+      color: #64748b;
+      font-size: 13.5px;
+    }
+
+    .table-wrap {
+      overflow: hidden;
+      box-shadow: none;
+      margin-top: 18px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #334155;
+      font-size: 13px;
+      letter-spacing: .02em;
+    }
+
+    td {
+      color: #475569;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .strong {
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .quote-card {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .quote-card h3 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    .quote-card p {
+      margin: 0 0 12px;
+      color: #475569;
+    }
+
+    .warning {
+      border: 1px solid #fed7aa;
+      background: #fff7ed;
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .warning h3 {
+      color: #9a3412;
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .warning p {
+      margin: 0;
+      color: #7c2d12;
+    }
+
+    .source-box {
+      margin-top: 26px;
+      padding: 28px;
+      box-shadow: none;
+      background: #f8fafc;
+    }
+
+    .source-box h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      color: var(--ink);
+    }
+
+    .source-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 18px;
+      padding-left: 18px;
+      margin: 0;
+      color: #475569;
+      font-size: 13.5px;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .grid-3,
+      .grid-2,
+      .split,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header {
+        display: block;
+      }
+
+      .section-desc {
+        margin-top: 10px;
+      }
+
+      .principle {
+        grid-template-columns: 1fr;
+      }
+
+      .source-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .page {
+        padding: 0;
+        max-width: none;
+      }
+      .hero-main,
+      .hero-side,
+      .section,
+      .card,
+      .table-wrap,
+      .source-box {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-main">
+        <div class="eyebrow"><span class="dot"></span> Rize.io 产品拆解</div>
+        <h1>它不是“更聪明的计时器”，而是一个工作行为数据层。</h1>
+        <p class="subtitle">
+          Rize 的差异化不在于把番茄钟做漂亮，也不只是自动记录 App 使用时间。真正的产品主线是：
+          用桌面行为元数据生成可信的时间账本，再向个人专注力、客户项目归因、团队经营、AI 工具 ROI 继续延展。
+        </p>
+      </div>
+
+      <aside class="hero-side">
+        <div class="verdict">
+          <h2>一句话判断</h2>
+          <p>
+            如果普通时间管理工具解决的是“我有没有记录时间”，Rize 解决的是“时间数据能不能自动变成可行动的经营判断”。
+          </p>
+        </div>
+        <div class="metric-grid">
+          <div class="metric">
+            <span class="num">0</span>
+            <span class="label">不依赖手动开始/停止计时</span>
+          </div>
+          <div class="metric">
+            <span class="num">AI</span>
+            <span class="label">自动分类、打标签、生成工时条目</span>
+          </div>
+          <div class="metric">
+            <span class="num">MCP</span>
+            <span class="label">可连接 ChatGPT / Claude 查询时间数据</span>
+          </div>
+          <div class="metric">
+            <span class="num">ATT</span>
+            <span class="label">开始追踪 AI 工具使用与投入产出</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>先把它放回正确的产品类别</h2>
+        <p class="section-desc">
+          不要把 Rize 只理解成 RescueTime、Toggl、Clockify 的替代品。它的产品边界已经在从“个人效率工具”向“团队效率与 AI 投资度量工具”扩张。
+        </p>
+      </div>
+
+      <div class="principle">
+        <strong>本质公式</strong>
+        <p>
+          桌面行为元数据 → 时间块 → 自动分类 → 客户/项目/任务归因 → 专注与分心判断 → 报告/利润/AI ROI 决策。
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">普通时间工具</span>
+          <h3>核心依赖用户自觉</h3>
+          <p>手动开关计时、事后补填、手动归类。问题不是功能少，而是数据从一开始就不可信。</p>
+        </div>
+        <div class="card">
+          <span class="tag cyan">传统监控工具</span>
+          <h3>核心依赖强监控</h3>
+          <p>通过截图、键盘、鼠标等方式获得可见性，但会带来信任成本，容易被员工视为 surveillance。</p>
+        </div>
+        <div class="card">
+          <span class="tag green">Rize 路线</span>
+          <h3>元数据自动化 + 用户可审核</h3>
+          <p>只采集 App、窗口标题、URL、时间戳等元数据，再用 AI 和规则完成分类、归因、报告。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>常规时间记录能力：它先把基础盘做完整</h2>
+        <p class="section-desc">
+          这些不是最差异化的部分，但它们是后面 AI 能力成立的前提。没有稳定、低摩擦、连续的时间数据，AI 分析只是空中楼阁。
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">01</span>
+          <h3>后台自动追踪</h3>
+          <p>桌面端在 macOS / Windows 后台运行，追踪当前活跃窗口、App、网站、文档和时间戳。</p>
+        </div>
+        <div class="card">
+          <span class="tag">02</span>
+          <h3>时间线与活动历史</h3>
+          <p>把一天拆成可回看、可修正、可审核的时间块，而不是只给一个粗糙的“今天用了哪些 App”。</p>
+        </div>
+        <div class="card">
+          <span class="tag">03</span>
+          <h3>会议自动识别</h3>
+          <p>同步 Google / Outlook 日历，识别会议时段，并根据标题、描述等信息自动映射到客户、项目或任务。</p>
+        </div>
+        <div class="card">
+          <span class="tag">04</span>
+          <h3>客户、项目、任务维度</h3>
+          <p>时间不是孤立记录，而是可以归到 client、project、task，为计费、利润和团队资源判断服务。</p>
+        </div>
+        <div class="card">
+          <span class="tag">05</span>
+          <h3>报告与导出</h3>
+          <p>支持个人报告、PDF/CSV、客户报告、计划报告等，使时间数据能进入对账、复盘和管理流程。</p>
+        </div>
+        <div class="card">
+          <span class="tag">06</span>
+          <h3>集成能力</h3>
+          <p>对接日历、项目管理、Zapier、API、Webhooks，以及更高阶的 MCP，让数据不被锁死在单一界面里。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>差异化 AI 能力：它不只是“帮你总结一下”</h2>
+        <p class="section-desc">
+          Rize 的 AI 不是贴在页面上的聊天框，而是嵌入了时间数据生产链条：分类、归因、提醒、分析、报告、查询、经营判断。
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%">能力</th>
+              <th style="width: 34%">它做了什么</th>
+              <th>真正差异化在哪里</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="strong">AI 自动分类</td>
+              <td>根据职位、活动上下文、自定义分类和规则，把 App / 网站 / 文档自动归类。</td>
+              <td>减少用户每天手动整理时间线的负担；还会从用户手动修正中学习。</td>
+            </tr>
+            <tr>
+              <td class="strong">AI 工时条目生成</td>
+              <td>把一段连续活动分析成逻辑工作块，匹配客户、项目、任务，并生成描述。</td>
+              <td>从“记录行为”上升为“生成可用于计费/报告的工时条目”。</td>
+            </tr>
+            <tr>
+              <td class="strong">会议智能归因</td>
+              <td>读取日历会议标题和描述，将会议时长打到对应客户、项目或任务。</td>
+              <td>解决服务型团队最常见的漏记：会议、沟通、切换场景。</td>
+            </tr>
+            <tr>
+              <td class="strong">专注时间识别</td>
+              <td>自动把持续、少切换、少 idle 的活动识别为 focus / deep work。</td>
+              <td>不是只看“用了多久”，而是看“这段时间质量如何”。</td>
+            </tr>
+            <tr>
+              <td class="strong">Focus Quality Score</td>
+              <td>用超过 20 个属性计算专注质量分数。</td>
+              <td>把抽象的专注状态量化成可比较、可追踪的指标。</td>
+            </tr>
+            <tr>
+              <td class="strong">自动分心拦截</td>
+              <td>根据快速切换、访问被标记为分心的网站或 App，触发拦截窗口或通知。</td>
+              <td>它不是事后复盘，而是在分心行为形成时即时干预。</td>
+            </tr>
+            <tr>
+              <td class="strong">AI 休息建议</td>
+              <td>根据工作节奏主动提示休息，并结合 focus music 辅助维持状态。</td>
+              <td>把“效率”与“可持续工作”绑定，避免只卷工作时长。</td>
+            </tr>
+            <tr>
+              <td class="strong">AI Productivity Coach</td>
+              <td>给个人提供工作时长拆解、专注指标、行动建议和 check-in。</td>
+              <td>从 dashboard 变成 coaching，减少用户自己解释数据的成本。</td>
+            </tr>
+            <tr>
+              <td class="strong">AI 效率仪表盘</td>
+              <td>面向团队与 AI-first 团队，提供效率、趋势、异常、工具使用等分析。</td>
+              <td>把个人时间记录延展为组织层效率判断。</td>
+            </tr>
+            <tr>
+              <td class="strong">MCP 时间数据查询</td>
+              <td>连接 Claude、ChatGPT 或 MCP 兼容工具，用自然语言查询时间、项目、利润、团队负载。</td>
+              <td>这一步把 Rize 从软件界面变成 AI 可调用的数据源。</td>
+            </tr>
+            <tr>
+              <td class="strong">AI 工具使用追踪</td>
+              <td>追踪 ChatGPT、Claude、Copilot、Cursor、Perplexity 等 AI 工具的实际使用时间。</td>
+              <td>帮助团队回答“AI 工具买了之后到底有没有被用”。</td>
+            </tr>
+            <tr>
+              <td class="strong">ATT / AYO</td>
+              <td>Agent Token Tracking 与 AI Yield Optimization，尝试把 AI 使用、人力时间、项目成本、产出回报关联起来。</td>
+              <td>这是最值得注意的新方向：从时间管理切到 AI ROI 度量。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>产品能力分层：Rize 为什么能往上长</h2>
+        <p class="section-desc">
+          它不是堆功能，而是每一层都依赖前一层的数据质量。这个结构比“做一个 AI 总结功能”更扎实。
+        </p>
+      </div>
+
+      <div class="flow">
+        <div class="step">
+          <div class="idx">1</div>
+          <h3>行为捕捉层</h3>
+          <p>App、URL、窗口标题、文档、时间戳、日历。</p>
+        </div>
+        <div class="step">
+          <div class="idx">2</div>
+          <h3>语义分类层</h3>
+          <p>规则、关键词、职位、手动修正、AI 分类。</p>
+        </div>
+        <div class="step">
+          <div class="idx">3</div>
+          <h3>工作对象层</h3>
+          <p>客户、项目、任务、会议、计费/非计费。</p>
+        </div>
+        <div class="step">
+          <div class="idx">4</div>
+          <h3>效率判断层</h3>
+          <p>专注质量、分心、休息、趋势、异常。</p>
+        </div>
+        <div class="step">
+          <div class="idx">5</div>
+          <h3>经营决策层</h3>
+          <p>利润、利用率、AI 工具 ROI、容量预测。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>它和普通时间管理工具的核心差别</h2>
+        <p class="section-desc">
+          表面差别是“有没有 AI”。本质差别是：普通工具记录时间，Rize 尝试让时间数据进入经营闭环。
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="quote-card">
+          <h3>差别一：从“用户输入”变成“系统捕捉”</h3>
+          <p>手动计时的最大问题不是麻烦，而是数据源天然不稳定。人会忘、会补、会美化、会低估上下文切换。</p>
+          <p>Rize 用后台捕捉来降低摩擦，先保证数据连续性，再谈分析。</p>
+        </div>
+        <div class="quote-card">
+          <h3>差别二：从“时间统计”变成“时间归因”</h3>
+          <p>知道用了 3 小时 Figma 没有意义。真正有意义的是：这 3 小时属于哪个客户、哪个项目、是否计费、是否超预算。</p>
+          <p>Rize 的价值主要出现在归因之后。</p>
+        </div>
+        <div class="quote-card">
+          <h3>差别三：从“复盘”变成“干预”</h3>
+          <p>大多数工具告诉你昨天浪费了多少时间。Rize 的 distraction blocker、break suggestions、planned sessions 尝试在行为发生时介入。</p>
+        </div>
+        <div class="quote-card">
+          <h3>差别四：从“个人效率”变成“团队经营”</h3>
+          <p>团队层面真正关心的不是员工有没有努力，而是项目是否亏损、客户是否 scope creep、AI 工具是否被有效采用、团队容量是否健康。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>最值得关注的新方向：AI ROI 度量</h2>
+        <p class="section-desc">
+          这部分可能才是 Rize 后续真正的商业想象力。因为企业现在不是缺 AI 工具，而是缺少证明 AI 工具到底有没有创造收益的数据层。
+        </p>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <span class="tag green">从工具使用到收益判断</span>
+          <h3>它要回答的问题</h3>
+          <p>
+            团队买了 ChatGPT、Claude、Copilot、Cursor 之后，谁在用？用在哪些项目？用了多久？是否减少了人力时间？是否只是增加了返工？
+            这些问题靠问卷和口头反馈基本不可靠。
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag cyan">ATT / AYO</span>
+          <h3>Rize 的切入点</h3>
+          <p>
+            它把 AI 工具使用时间、人力工作时间、项目/客户维度、成本与利润做关联，试图从“AI 成本优化”进一步走向“AI 投入产出优化”。
+            这件事如果做成，比个人时间管理更有商业价值。
+          </p>
+        </div>
+      </div>
+
+      <div class="warning" style="margin-top: 18px;">
+        <h3>但这里也最容易被营销夸大</h3>
+        <p>
+          时间数据不等于生产力，AI 工具使用时长也不等于产出价值。真正要证明 ROI，还需要把任务结果、交付质量、返工成本、客户价值、项目利润结合起来。
+          Rize 提供了重要的数据底座，但不能单独替代业务结果评价。
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>产品经理视角：可以直接借鉴的设计原则</h2>
+        <p class="section-desc">
+          Rize 有几个点值得学习，但不要只学界面。它厉害的是产品边界和数据链路设计。
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>原则</th>
+              <th>Rize 的做法</th>
+              <th>可迁移启发</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="strong">先拿到低摩擦数据</td>
+              <td>后台自动记录，不要求用户形成新的打卡习惯。</td>
+              <td>AI 产品不要一上来要求用户维护复杂资料；先从自然行为中沉淀上下文。</td>
+            </tr>
+            <tr>
+              <td class="strong">把数据变成工作对象</td>
+              <td>时间最终归到客户、项目、任务、计费状态。</td>
+              <td>数据只有被绑定到业务对象，才有决策价值。</td>
+            </tr>
+            <tr>
+              <td class="strong">AI 嵌入流程，不是悬浮入口</td>
+              <td>AI 参与分类、打标签、生成条目、建议、报告、MCP 查询。</td>
+              <td>真正有效的 AI 能力，应该减少流程中的认知负担，而不是多一个聊天窗口。</td>
+            </tr>
+            <tr>
+              <td class="strong">隐私边界要产品化</td>
+              <td>强调不截图、不录屏、不记录键盘，只处理元数据，并允许用户审核。</td>
+              <td>越接近行为数据，越要把“用户可控、可审核、可删除”做成核心体验。</td>
+            </tr>
+            <tr>
+              <td class="strong">从个人价值走向组织价值</td>
+              <td>从专注、休息、报告，延伸到团队利用率、利润、AI 采用率。</td>
+              <td>个人工具想做大，通常要找到团队管理或经营指标的承接点。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>需要保持清醒的限制</h2>
+        <p class="section-desc">
+          Rize 的方向值得关注，但它不是万能答案。下面这些点决定它在真实团队里的落地难度。
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag red">风险 01</span>
+          <h3>分类准确率仍然依赖规则与修正</h3>
+          <p>窗口标题、URL、App 名称只能提供有限上下文。复杂工作、多人协作、跨项目切换时，AI 仍然可能误归类。</p>
+        </div>
+        <div class="card">
+          <span class="tag red">风险 02</span>
+          <h3>员工信任是硬门槛</h3>
+          <p>即使不截图、不键盘记录，只要涉及自动追踪，员工仍可能把它理解成监控。管理层如果用错，会伤害信任。</p>
+        </div>
+        <div class="card">
+          <span class="tag red">风险 03</span>
+          <h3>时间不等于价值</h3>
+          <p>一个人花很多时间在 Cursor 或 Claude 上，不代表产出更好；少花时间也不一定代表效率更高。</p>
+        </div>
+        <div class="card">
+          <span class="tag red">风险 04</span>
+          <h3>AI ROI 需要业务闭环</h3>
+          <p>要证明 AI 真的创造收益，还要接入项目结果、交付质量、收入、毛利、返工等数据。Rize 只是其中一层。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="source-box">
+      <h2>资料来源与说明</h2>
+      <ul class="source-list">
+        <li>Rize 官网首页：自动时间记录、无截图/无键盘记录、团队专注工具、AI Productivity Coach。</li>
+        <li>Rize Automatic Time Tracking 页面：智能活动追踪、会议自动记录、AI tagging、客户/项目/任务归因。</li>
+        <li>Rize Documentation：AI 自动分类、15 分钟窗口与 75% focus 阈值、隐私与元数据处理方式。</li>
+        <li>Rize Productivity 页面：Focus Quality Score、分心拦截、AI breaks、deep work 识别。</li>
+        <li>Rize Pricing 页面：Basic / Pro / Business / Custom 的 AI、API、MCP、AI efficiency dashboard 能力。</li>
+        <li>Rize Enterprise / AI Efficiency / AI Productivity Metrics 页面：AI 工具使用追踪、ATT、AYO、团队效率、AI ROI 度量。</li>
+        <li>Rize MCP 页面：通过 MCP 连接 Claude、ChatGPT，用自然语言查询时间、项目、利润、团队负载。</li>
+      </ul>
+      <p class="footer-note">
+        生成日期：2026-05-13。页面基于 Rize.io 及其官方文档公开资料整理。结论部分包含产品分析判断，不等同于 Rize 官方表述。
+      </p>
+    </section>
+  </main>
+</body>
+</html>
