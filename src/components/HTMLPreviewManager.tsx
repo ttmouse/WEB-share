@@ -16,8 +16,8 @@ export default function HTMLPreviewManager() {
   const [editValue, setEditValue] = useState('')
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [selectedTags, setSelectedTags] = useState<string[]>([])
-  const [showTagFilter, setShowTagFilter] = useState(false)
+  const [selectedTag, setSelectedTag] = useState<string | null>(null)
+  const [showMore, setShowMore] = useState(false)
 
   useEffect(() => {
     const stored = localStorage.getItem('fileCustomNames')
@@ -88,14 +88,21 @@ export default function HTMLPreviewManager() {
   }, [])
 
   const allTags = useMemo(() => {
-    const tagSet = new Set<string>()
+    const tagCount = new Map<string, number>()
     allFiles.forEach(file => {
       if (file.tags) {
-        file.tags.forEach(tag => tagSet.add(tag))
+        file.tags.forEach(tag => {
+          tagCount.set(tag, (tagCount.get(tag) || 0) + 1)
+        })
       }
     })
-    return Array.from(tagSet).sort()
+    return Array.from(tagCount.entries())
+      .sort((a, b) => b[1] - a[1])
+      .map(([tag]) => tag)
   }, [allFiles])
+
+  const visibleTags = useMemo(() => allTags.slice(0, 4), [allTags])
+  const moreTags = useMemo(() => allTags.slice(4), [allTags])
 
   const filteredFiles = useMemo(() => {
     const term = searchTerm.toLowerCase()
@@ -103,21 +110,10 @@ export default function HTMLPreviewManager() {
       const matchesSearch = 
         file.name.toLowerCase().includes(term) ||
         (customNames[file.name]?.toLowerCase().includes(term))
-      const matchesTags = selectedTags.length === 0 || 
-        (file.tags && selectedTags.some(tag => file.tags.includes(tag)))
-      return matchesSearch && matchesTags
+      const matchesTag = !selectedTag || (file.tags && file.tags.includes(selectedTag))
+      return matchesSearch && matchesTag
     })
-  }, [searchTerm, allFiles, customNames, selectedTags])
-
-  const toggleTag = (tag: string) => {
-    setSelectedTags(prev => 
-      prev.includes(tag) 
-        ? prev.filter(t => t !== tag)
-        : [...prev, tag]
-    )
-  }
-
-  const clearTags = () => setSelectedTags([])
+  }, [searchTerm, allFiles, customNames, selectedTag])
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString)
@@ -169,52 +165,73 @@ export default function HTMLPreviewManager() {
             />
           </div>
 
-          {/* 标签筛选 */}
+          {/* 标签筛选 - Tab 模式 */}
           <div className="px-4 py-2 border-b border-gray-200">
-            <button
-              onClick={() => setShowTagFilter(!showTagFilter)}
-              className="flex items-center justify-between w-full text-sm text-gray-700 hover:text-gray-900"
-            >
-              <span>标签筛选</span>
-              <svg 
-                className={`w-4 h-4 transition-transform ${showTagFilter ? 'rotate-180' : ''}`} 
-                fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            <div className="flex items-center gap-1">
+              <button
+                onClick={() => setSelectedTag(null)}
+                className={`flex-shrink-0 px-2 py-0.5 text-xs rounded-full transition-colors ${
+                  !selectedTag
+                    ? 'bg-blue-500 text-white'
+                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                }`}
               >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            {showTagFilter && (
-              <div className="mt-2">
-                {selectedTags.length > 0 && (
+                全部
+              </button>
+              {visibleTags.map(tag => (
+                <button
+                  key={tag}
+                  onClick={() => setSelectedTag(prev => prev === tag ? null : tag)}
+                  className={`flex-shrink-0 px-2 py-0.5 text-xs rounded-full transition-colors ${
+                    selectedTag === tag
+                      ? 'bg-blue-500 text-white'
+                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  }`}
+                >
+                  {tag}
+                </button>
+              ))}
+              {moreTags.length > 0 && (
+                <div className="relative flex-shrink-0 ml-auto">
                   <button
-                    onClick={clearTags}
-                    className="text-xs text-blue-500 hover:text-blue-700 mb-2"
+                    onClick={() => setShowMore(!showMore)}
+                    className="px-2 py-0.5 text-xs rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors flex items-center gap-0.5"
                   >
-                    清除筛选
+                    更多
+                    <svg className={`w-3 h-3 transition-transform ${showMore ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7"/>
+                    </svg>
                   </button>
-                )}
-                <div className="flex flex-wrap gap-1">
-                  {allTags.map(tag => (
-                    <button
-                      key={tag}
-                      onClick={() => toggleTag(tag)}
-                      className={`px-2 py-0.5 text-xs rounded-full transition-colors ${
-                        selectedTags.includes(tag)
-                          ? 'bg-blue-500 text-white'
-                          : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                      }`}
-                    >
-                      {tag}
-                    </button>
-                  ))}
+                  {showMore && (
+                    <>
+                      <div className="fixed inset-0 z-40" onClick={() => setShowMore(false)} />
+                      <div className="absolute right-0 top-full mt-1 bg-white border border-gray-200 rounded shadow-lg p-2 z-50 min-w-[120px]">
+                        <div className="flex flex-wrap gap-1">
+                          {moreTags.map(tag => (
+                            <button
+                              key={tag}
+                              onClick={() => { setSelectedTag(prev => prev === tag ? null : tag); setShowMore(false) }}
+                              className={`px-2 py-0.5 text-xs rounded-full transition-colors ${
+                                selectedTag === tag
+                                  ? 'bg-blue-500 text-white'
+                                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                              }`}
+                            >
+                              {tag}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </>
+                  )}
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
 
           {/* 文件计数 */}
           <div className="px-4 py-2 text-xs text-gray-500 border-b border-gray-200">
-            {selectedTags.length > 0 
+            {selectedTag
               ? `筛选: ${filteredFiles.length} / ${allFiles.length} 个文件`
               : `共 ${filteredFiles.length} 个文件`
             }
