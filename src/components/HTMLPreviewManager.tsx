@@ -142,7 +142,7 @@ export default function HTMLPreviewManager() {
         <div className="absolute left-0 top-0 h-full w-80 bg-white border-r border-gray-200 z-10 flex flex-col">
           {/* 头部 */}
           <div className="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
-            <h1 className="text-base font-semibold text-gray-900">HTML 文件</h1>
+            <h1 className="text-base font-medium text-gray-800">HTML 文件</h1>
             <button
               onClick={() => setIsCollapsed(true)}
               className="p-1.5 hover:bg-gray-100 rounded transition-colors"
@@ -288,7 +288,7 @@ export default function HTMLPreviewManager() {
                   ) : (
                     <>
                       <div className="flex items-center justify-between mb-0.5">
-                        <span className="text-sm text-gray-800 truncate flex-1">
+                        <span className="text-sm text-gray-700 truncate flex-1">
                           {displayName}
                         </span>
                         <button
@@ -347,11 +347,11 @@ export default function HTMLPreviewManager() {
       >
         {selectedFile ? (
           <>
-            {/* 浮动工具栏 - 右下角 */}
-            <div className="fixed bottom-4 right-4 flex items-center gap-2 z-30">
+            {/* 浮动工具栏 - 右上角 */}
+            <div className="fixed top-4 right-4 flex items-center gap-2 z-30">
               <button
                 onClick={copyLink}
-                className="px-3 py-2 text-sm bg-white hover:bg-gray-50 text-gray-700 border border-gray-300 rounded shadow-sm transition-colors"
+                className="px-3 py-2 text-sm bg-white hover:bg-gray-50 text-gray-600 border border-gray-300 rounded shadow-sm transition-colors"
                 title="复制链接"
               >
                 复制链接
@@ -368,6 +368,7 @@ export default function HTMLPreviewManager() {
             
             {/* 预览区域 */}
             <iframe
+              key={selectedFile}
               src={`/html-files/${selectedFile}`}
               className="w-full h-full border-0"
               title="HTML Preview"
