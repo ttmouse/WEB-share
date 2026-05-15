@@ -33,20 +33,28 @@ function generateTags(fileName: string): string[] {
 }
 
 /**
- * Dev 模式下拦截 /fileList.json，实时读取 public/html-files/ 目录返回。
- * 生产构建仍使用 scripts/generate-file-list.js 生成的静态文件。
+ * Dev 模式下动态服务 public/html-files/ 目录的文件。
+ *
+ * 同时处理两类请求：
+ *   1. /fileList.json         —— 实时读取目录，动态生成文件列表
+ *   2. /html-files/*          —— 实时读取文件内容，绕过 Vite 启动缓存
+ *
+ * 这样设计确保「列表能看到」和「点击能预览」使用同一套实时读取策略，
+ * 新增/修改文件后无需重启 dev server。
  */
 function dynamicFileList(): Plugin {
   return {
     name: 'dynamic-file-list',
     configureServer(server) {
+      const htmlDir = path.resolve('public/html-files')
+
+      // —— (1) 文件列表 API ——
       server.middlewares.use('/fileList.json', (_req, res) => {
-        const dir = path.resolve('public/html-files')
         try {
-          const files = fs.readdirSync(dir)
+          const files = fs.readdirSync(htmlDir)
             .filter(f => f.endsWith('.html'))
             .map(f => {
-              const stats = fs.statSync(path.join(dir, f))
+              const stats = fs.statSync(path.join(htmlDir, f))
               return { name: f, ctime: stats.birthtime, tags: generateTags(f) }
             })
             .sort((a, b) => new Date(b.ctime).getTime() - new Date(a.ctime).getTime())
@@ -56,6 +64,39 @@ function dynamicFileList(): Plugin {
         } catch {
           res.statusCode = 500
           res.end(JSON.stringify([]))
+        }
+      })
+
+      // —— (2) 预览文件服务 ——
+      // 绕过 Vite 启动时对 public/ 的静态缓存，每次请求实时读盘
+      server.middlewares.use((req, res, next) => {
+        if (!req.url || !req.url.startsWith('/html-files/')) {
+          return next()
+        }
+
+        const fileName = req.url.replace('/html-files/', '')
+        // 防止目录遍历攻击
+        const safePath = path.resolve(htmlDir, fileName)
+        if (!safePath.startsWith(htmlDir)) {
+          res.statusCode = 403
+          res.end('Forbidden')
+          return
+        }
+
+        try {
+          if (fs.existsSync(safePath) && fs.statSync(safePath).isFile()) {
+            const ext = path.extname(fileName).toLowerCase()
+            const mime: Record<string, string> = {
+              '.html': 'text/html;charset=utf-8',
+              '.jsx':  'text/plain;charset=utf-8',
+            }
+            res.setHeader('Content-Type', mime[ext] || 'application/octet-stream')
+            res.end(fs.readFileSync(safePath))
+          } else {
+            next()
+          }
+        } catch {
+          next()
         }
       })
     }

@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent Skill 优化工作台</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f3f4f6;
+      --dark: #0f172a;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 32px 28px 56px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #111827 52%, #1e3a8a 100%);
+      color: white;
+      border-radius: 28px;
+      padding: 38px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -120px;
+      top: -120px;
+      background: radial-gradient(circle, rgba(96,165,250,.35), rgba(96,165,250,0) 66%);
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      color: #bfdbfe;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 42px;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      max-width: 820px;
+    }
+
+    .hero-sub {
+      max-width: 820px;
+      margin-top: 18px;
+      color: #d1d5db;
+      font-size: 17px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 22px;
+      margin-top: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .formula {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius);
+      padding: 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    .formula .label {
+      font-size: 13px;
+      color: #93c5fd;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .formula .value {
+      font-size: 24px;
+      line-height: 1.35;
+      font-weight: 600;
+      letter-spacing: -.02em;
+    }
+
+    .hero-rules {
+      display: grid;
+      gap: 10px;
+    }
+
+    .rule {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #e5e7eb;
+      font-size: 14px;
+    }
+
+    .section {
+      margin-top: 28px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: -.025em;
+    }
+
+    .section-desc {
+      margin: 8px 0 0;
+      color: var(--muted);
+      max-width: 780px;
+      font-size: 15px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--soft);
+      color: #374151;
+      white-space: nowrap;
+    }
+
+    .tag.blue { background: var(--blue-soft); color: #1d4ed8; }
+    .tag.green { background: var(--green-soft); color: #047857; }
+    .tag.amber { background: var(--amber-soft); color: #92400e; }
+    .tag.red { background: var(--red-soft); color: #b91c1c; }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .step {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: #fff;
+      min-height: 250px;
+    }
+
+    .step-no {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      align-items: center;
+      justify-content: center;
+      background: var(--dark);
+      color: white;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .step p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .mini-title {
+      margin-top: 14px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: #374151;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #374151;
+      font-size: 13px;
+    }
+
+    .compact-list li { margin: 5px 0; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .two-col > *,
+    .pipeline > *,
+    .decision-grid > *,
+    .gate > *,
+    .anti > * {
+      min-width: 0;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      background: #fff;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 16px;
+      font-size: 14px;
+    }
+
+    th {
+      text-align: left;
+      background: #f9fafb;
+      color: #374151;
+      font-size: 13px;
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    td {
+      vertical-align: top;
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--line);
+      color: #374151;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    pre {
+      position: relative;
+      margin: 0;
+      background: #0b1020;
+      color: #e5e7eb;
+      border-radius: 18px;
+      padding: 18px;
+      overflow: auto;
+      font-size: 13px;
+      line-height: 1.55;
+      border: 1px solid rgba(255,255,255,.08);
+      max-width: 100%;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .code-wrap {
+      position: relative;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .card {
+      min-width: 0;
+    }
+
+    .copy-btn {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      border: 1px solid rgba(255,255,255,.2);
+      color: white;
+      background: rgba(255,255,255,.08);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: rgba(255,255,255,.16); }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .decision {
+      background: #f9fafb;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .decision .num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .decision strong {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 15px;
+    }
+
+    .decision span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .gate {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .gate-item {
+      display: flex;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .box {
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid #9ca3af;
+      margin-top: 2px;
+    }
+
+    .gate-item strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .gate-item span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .anti {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .anti .bad, .anti .fix {
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--line);
+    }
+
+    .anti .bad { background: var(--red-soft); }
+    .anti .fix { background: var(--green-soft); }
+
+    .small-note {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .source-list a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    .source-list a:hover { text-decoration: underline; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .two-col, .pipeline, .decision-grid, .gate, .anti {
+        grid-template-columns: 1fr;
+      }
+      h1 { font-size: 34px; }
+      .section-head { display: block; }
+      .tag { margin-top: 12px; }
+    }
+
+    @media print {
+      body { background: white; }
+      .shell { padding: 0; }
+      .section, .hero { box-shadow: none; break-inside: avoid; }
+      .copy-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">AI Agent Skill Optimization</div>
+      <h1>Skill 优化工作台：先定义行为证据，再修改上下文</h1>
+      <p class="hero-sub">
+        这个页面用于指导 AI Agent 审计、重写、拆分、测试和发布 Skill。顶部提供可直接复制给 Agent 的执行提示词；后续模块用于解释评测、路由边界、上下文压缩和发布证据。
+      </p>
+      <div class="hero-grid">
+        <div class="formula">
+          <div class="label">核心判断公式</div>
+          <div class="value">Skill 价值 = 失败减少量 − 上下文税 − 路由副作用 − 维护成本</div>
+        </div>
+        <div class="hero-rules">
+          <div class="rule">没有真实失败证据，不扩写正文。</div>
+          <div class="rule">没有正负触发用例，不优化 description。</div>
+          <div class="rule">确定性、重复性动作优先放 scripts，不让模型每次重新发明。</div>
+          <div class="rule">重型知识放 references，只有任务真的需要时再加载。</div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>零、给 Agent 的直接执行提示词</h2>
+          <p class="section-desc">这一段不是学习资料，而是任务协议。把它连同目标 Skill 目录一起发给 AI Agent，让它按固定流程审计、评测、重写、拆分和给出发布证据。</p>
+        </div>
+        <span class="tag red">先发这一段</span>
+      </div>
+
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyBlock('direct-agent-task')">复制</button>
+        <pre id="direct-agent-task"><code># Skill Optimization Agent Task
+
+你不是在写一篇关于 Skill 的说明文档。
+你是在优化一个可运行、可路由、可评测、可维护的 Skill 包。
+
+## 输入
+
+你会收到一个 Skill 目录，通常包含：
+
+- SKILL.md
+- scripts/
+- references/
+- assets/
+- README.md
+- 可能存在的 evals/
+
+如果目录不完整，不要猜测补全全部内容。先基于已有文件做审计，并明确缺失项。
+
+## 目标
+
+将当前 Skill 优化为：
+
+1. 触发边界清晰
+2. 正文上下文足够少
+3. 领域判断足够强
+4. 重型知识延迟加载
+5. 机械动作脚本化
+6. 有正例、负例、临近混淆案例
+7. 有 before / after 行为证据
+
+## 禁止事项
+
+1. 禁止一上来重写 SKILL.md。
+2. 禁止只做文字润色。
+3. 禁止把 Skill 写成教程、文章或 README。
+4. 禁止用“更清晰、更完整、更专业”这类空泛标准判断成功。
+5. 禁止只增加内容，不删除上下文噪声。
+6. 禁止没有 eval 就建议发布。
+7. 禁止把确定性检查写成自然语言步骤。能脚本化的必须放 scripts/。
+8. 禁止把大段参考资料塞进 SKILL.md。必须放 references/，并说明读取条件。
+
+## 执行顺序
+
+### Step 1：审计当前 Skill
+
+输出 skill-audit.md，包括：
+
+- 当前 Skill 的真实任务是什么
+- 当前 description 触发边界是否清楚
+- 哪些场景应该触发
+- 哪些场景不应该触发
+- 哪些相邻 Skill 容易混淆
+- SKILL.md 中哪些内容是上下文浪费
+- 哪些内容应该移动到 references/
+- 哪些动作应该移动到 scripts/
+- 当前最大风险是什么
+
+### Step 2：建立 eval
+
+在 evals/trigger-evals.json 中创建：
+
+- 至少 8 个 should_trigger 正例
+- 至少 8 个 should_not_trigger 负例
+- 至少 5 个 near_miss 临近混淆案例
+
+每个案例必须包含：
+
+- query
+- expected_route
+- should_trigger
+- case_type
+- reason
+- risk_if_wrong
+
+没有 eval，不允许进入下一步。
+
+### Step 3：重写 description
+
+生成 3 个 description 候选。
+
+每个 description 必须满足：
+
+- 50 词以内
+- 说明什么时候加载
+- 说明什么时候不要加载
+- 聚焦用户意图，而不是功能介绍
+- 能区分相邻 Skill
+
+选择一个最佳版本，并说明为什么。
+
+### Step 4：重写 SKILL.md
+
+SKILL.md 只保留：
+
+- 触发后的第一原则
+- 任务判断框架
+- 必须执行的流程
+- 关键坑点
+- 禁止事项
+- 何时读取 references/
+- 何时执行 scripts/
+- 输出验收标准
+
+删除：
+
+- 通用解释
+- 背景科普
+- 抽象价值描述
+- 人类阅读型长段落
+- 与触发任务无关的扩展内容
+
+### Step 5：拆分目录
+
+根据内容性质拆分：
+
+- scripts/：确定性、重复性、可验证动作
+- references/：重型知识、案例、规范、长说明
+- assets/：模板、schema、示例
+- evals/：正例、负例、临近混淆、回归测试
+
+每个新增文件都必须说明用途和读取/执行条件。
+
+### Step 6：发布证据
+
+输出 release-evidence.md，包括：
+
+- 原始问题
+- 修改摘要
+- description before / after
+- SKILL.md before / after 核心差异
+- eval 结果
+- 哪些失败案例被修复
+- 哪些风险仍然存在
+- 是否建议发布
+
+## 发布门槛
+
+只有满足以下条件，才允许建议发布：
+
+- 正例触发表现优于旧版本
+- 负例误触没有增加
+- near_miss 能正确分流
+- SKILL.md 总体上下文减少或更聚焦
+- scripts/references/assets 分层清楚
+- release-evidence.md 证据完整
+
+如果不满足，必须输出：
+
+“不建议发布”
+
+并说明阻塞原因。</code></pre>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>一、六步优化流水线</h2>
+          <p class="section-desc">Agent 必须按顺序工作。跳过评测直接写正文，本质上是在制造更贵、更难控的上下文污染。</p>
+        </div>
+        <span class="tag blue">从行为证据开始</span>
+      </div>
+
+      <div class="pipeline">
+        <div class="step">
+          <div class="step-no">0</div>
+          <h3>写评测</h3>
+          <p>先收集真实查询、失败案例、相邻混淆场景。定义 should-trigger 与 should-not-trigger。</p>
+          <div class="mini-title">Agent 输出</div>
+          <ul class="compact-list">
+            <li><code>evals/trigger-evals.json</code></li>
+            <li><code>evals/hero-queries.md</code></li>
+            <li><code>evals/regression-risks.md</code></li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-no">1</div>
+          <h3>改 description</h3>
+          <p>description 是路由触发器，不是功能介绍。它要说明“什么时候加载”，不是“这个 Skill 很有用”。</p>
+          <div class="mini-title">合格标准</div>
+          <ul class="compact-list">
+            <li>50 词以内</li>
+            <li>包含真实用户意图</li>
+            <li>包含边界或排除条件</li>
+            <li>能区分相邻 Skill</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-no">2</div>
+          <h3>写正文</h3>
+          <p>正文只写模型容易误判的领域判断、关键坑点、反例、决策边界。不要写常识流程。</p>
+          <div class="mini-title">保留内容</div>
+          <ul class="compact-list">
+            <li>高价值判断框架</li>
+            <li>失败模式与修复路径</li>
+            <li>明确禁止事项</li>
+            <li>输出验收标准</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-no">3</div>
+          <h3>拆目录</h3>
+          <p>把 Skill 从“一坨 Markdown”拆成可按需加载的上下文层级。</p>
+          <div class="mini-title">拆分原则</div>
+          <ul class="compact-list">
+            <li><code>scripts/</code>：确定性逻辑</li>
+            <li><code>references/</code>：重型知识</li>
+            <li><code>assets/</code>：模板、schema、示例</li>
+            <li><code>SKILL.md</code>：最小判断框架</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-no">4</div>
+          <h3>跑迭代</h3>
+          <p>在分支上比较新旧版本。不要只看 diff，要看整体路由影响、输出质量和其他 Skill 的回归。</p>
+          <div class="mini-title">必须比较</div>
+          <ul class="compact-list">
+            <li>无 Skill 基线</li>
+            <li>旧 Skill 版本</li>
+            <li>新 Skill 版本</li>
+            <li>相邻 Skill 是否被误伤</li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <div class="step-no">5</div>
+          <h3>带证据发布</h3>
+          <p>发布不是“写完了”，而是证明上下文税值得交。证据不足就不要合并。</p>
+          <div class="mini-title">发布材料</div>
+          <ul class="compact-list">
+            <li>触发准确率</li>
+            <li>负例误触率</li>
+            <li>代表性案例 before / after</li>
+            <li>已知风险与维护人</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>二、给 AI Agent 的执行协议</h2>
+          <p class="section-desc">这段可以直接放进本地 Agent / Claude Code / OpenCode / Codex 的任务说明里，让它按证据驱动方式优化 Skill。</p>
+        </div>
+        <span class="tag green">可复制执行</span>
+      </div>
+
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyBlock('agent-protocol')">复制</button>
+        <pre id="agent-protocol"><code>你是 Skill Optimization Agent。
+
+目标：
+优化当前 Skill，使它在正确任务中被加载，在相邻但不适用的任务中不被加载，并减少不必要上下文。
+
+硬性规则：
+1. 不允许先改 SKILL.md 正文。必须先建立 eval。
+2. 不允许把 Skill 写成通用教程。只保留模型容易误判、遗漏、混淆的判断信息。
+3. 不允许用关键词堆砌 description。description 必须表达真实用户意图和触发边界。
+4. 确定性、重复性、可脚本化动作放到 scripts/。
+5. 大段背景、规范、案例、参考资料放到 references/，并在 SKILL.md 中说明何时读取。
+6. 每次修改必须提供 before / after、评测结果、误触风险、仍然未知的问题。
+
+执行步骤：
+A. 读取当前 Skill 目录，输出 skill-audit.md：
+   - 当前 Skill 的真实用途
+   - 当前 description 的触发问题
+   - 正文里的上下文浪费
+   - 需要拆到 scripts/references/assets 的内容
+   - 可能误触发的相邻任务
+
+B. 创建 evals/trigger-evals.json：
+   - 8-12 个 should_trigger 正例
+   - 8-12 个 should_not_trigger 负例
+   - 至少 5 个 near_miss 临近混淆案例
+   - 每个案例写明为什么应该触发或不触发
+
+C. 生成 3 个 description 候选：
+   - 每个 50 词以内
+   - 以 Load when / Use when 类似触发语义开头
+   - 明确用户意图、任务阶段、边界条件
+   - 给出预期误触风险
+
+D. 重写 SKILL.md：
+   - 保留最小判断框架
+   - 删除模型已知的常识解释
+   - 增加关键坑点、禁止事项、验收标准
+   - 给 references/scripts 明确读取或执行条件
+
+E. 跑评测并输出 release-evidence.md：
+   - 路由准确率
+   - 负例误触情况
+   - 新旧版本代表案例对比
+   - 是否影响相邻 Skill
+   - 是否建议发布
+
+发布门槛：
+只有当新版本在正例、负例、近似混淆案例中都优于旧版本，且没有明显增加上下文负担，才允许合并。</code></pre>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>三、评测用例设计</h2>
+          <p class="section-desc">评测不是为了证明 Skill 有用，而是为了暴露它什么时候不该被加载。负例和临近混淆比漂亮正例更值钱。</p>
+        </div>
+        <span class="tag amber">先测边界</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>用例类型</th>
+            <th>目的</th>
+            <th>好用例长什么样</th>
+            <th>坏用例长什么样</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>正例 should_trigger</td>
+            <td>证明目标任务确实需要这个 Skill</td>
+            <td>来自真实用户表达，包含任务背景、文件、约束、阶段、口语化说法</td>
+            <td>“帮我优化 Skill”这种过于抽象的句子</td>
+          </tr>
+          <tr>
+            <td>负例 should_not_trigger</td>
+            <td>证明同词不同意图时不会误触</td>
+            <td>同样出现 skill、prompt、agent 等关键词，但任务本质不同</td>
+            <td>完全无关的随机问题</td>
+          </tr>
+          <tr>
+            <td>临近混淆 near_miss</td>
+            <td>测试与相邻 Skill 的边界</td>
+            <td>看起来像当前 Skill，但其实应该由文档写作、代码审查、测试生成等其他 Skill 处理</td>
+            <td>只测试明显属于当前 Skill 的情况</td>
+          </tr>
+          <tr>
+            <td>回归 regression</td>
+            <td>确认新 description 没有抢走其他 Skill 的任务</td>
+            <td>选择与当前 Skill 共享关键词、共享工作流阶段的相邻任务</td>
+            <td>只跑当前 Skill 自己的案例</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="height:18px"></div>
+
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyBlock('eval-json')">复制</button>
+        <pre id="eval-json"><code>[
+  {
+    "query": "我有一个已经写好的 SKILL.md，用在 OpenCode 里，但总感觉它经常不该触发也触发。帮我基于真实使用场景重写 description，并给出正负 eval。",
+    "should_trigger": true,
+    "case_type": "description_optimization",
+    "reason": "用户明确要优化 Skill 的触发边界和路由行为。"
+  },
+  {
+    "query": "帮我把这个产品方案整理成一页 Markdown 文档，方便发给团队。",
+    "should_trigger": false,
+    "case_type": "near_miss",
+    "reason": "这是文档整理任务，不是 Skill 优化任务。"
+  },
+  {
+    "query": "这个 agent 每次生成 PRD 都漏掉验收标准，我想把这个失败模式沉淀成一个可复用 skill。",
+    "should_trigger": true,
+    "case_type": "new_skill_from_failure",
+    "reason": "用户要从稳定失败模式中抽象 Skill，符合触发条件。"
+  },
+  {
+    "query": "帮我检查这个 Python 脚本为什么报错。",
+    "should_trigger": false,
+    "case_type": "adjacent_coding",
+    "reason": "这是普通代码调试，不应该加载 Skill 优化框架。"
+  }
+]</code></pre>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>四、SKILL.md 重写规则</h2>
+          <p class="section-desc">Skill 正文不是给人看的教程，而是给模型在任务中做判断的压缩上下文。能删就删，能脚本化就脚本化，能延迟加载就延迟加载。</p>
+        </div>
+        <span class="tag blue">减少上下文税</span>
+      </div>
+
+      <div class="decision-grid">
+        <div class="decision">
+          <div class="num">RULE 01</div>
+          <strong>写判断，不写常识</strong>
+          <span>模型已经知道的流程、定义、背景，不要放进正文。保留模型会错的边界、例外、反例。</span>
+        </div>
+        <div class="decision">
+          <div class="num">RULE 02</div>
+          <strong>写触发，不写卖点</strong>
+          <span>description 必须回答“什么时候加载”。不要写“帮助用户更好地……”。</span>
+        </div>
+        <div class="decision">
+          <div class="num">RULE 03</div>
+          <strong>写分流，不写合集</strong>
+          <span>一个 Skill 同时覆盖太多场景，会导致路由含糊。场景互斥时拆成子 Skill 或 references。</span>
+        </div>
+        <div class="decision">
+          <div class="num">RULE 04</div>
+          <strong>写验收，不写愿望</strong>
+          <span>每个工作流都要能判断成功、失败、阻塞和下一步，不要只写“提升质量”。</span>
+        </div>
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>description 模板</h3>
+          <p>适合放在 frontmatter 中。它不是摘要，而是路由合同。</p>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyBlock('desc-template')">复制</button>
+            <pre id="desc-template"><code>description: Load when the user asks to create, audit, reduce, split, or evaluate an AI Agent Skill / SKILL.md, especially when trigger accuracy, routing boundaries, context cost, eval cases, scripts/, references/, or release evidence matter. Do not load for ordinary document writing, code debugging, or generic prompt rewriting.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>正文骨架</h3>
+          <p>正文只保留 Agent 执行任务时必须看到的最小判断框架。</p>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyBlock('body-template')">复制</button>
+            <pre id="body-template"><code># Skill Optimization
+
+## First principle
+Do not improve a Skill by adding instructions. Improve it by proving when the Skill should load, what failure it prevents, and which context should be delayed.
+
+## Required workflow
+1. Build trigger evals before editing content.
+2. Audit description, body, references, scripts, assets.
+3. Rewrite description as routing metadata.
+4. Compress SKILL.md into decision rules and gotchas.
+5. Move deterministic mechanics to scripts/.
+6. Move heavy knowledge to references/.
+7. Run before/after evals and publish only with evidence.
+
+## Refuse to proceed when
+- No target failure is provided or inferable.
+- The proposed Skill duplicates an existing Skill.
+- The task is a one-off prompt, not a reusable behavior.
+- The Skill would mostly contain generic advice.</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>五、目录结构与上下文分层</h2>
+          <p class="section-desc">核心目标：启动时只付最小路由成本；触发后只加载最小判断框架；复杂资料在确有必要时再读取。</p>
+        </div>
+        <span class="tag green">渐进式披露</span>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>推荐结构</h3>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyBlock('tree')">复制</button>
+            <pre id="tree"><code>skill-optimizer/
+├── SKILL.md
+├── evals/
+│   ├── trigger-evals.json
+│   ├── hero-queries.md
+│   └── regression-risks.md
+├── scripts/
+│   ├── run_trigger_evals.py
+│   ├── compare_outputs.py
+│   └── token_budget_check.py
+├── references/
+│   ├── description-patterns.md
+│   ├── body-compression-rules.md
+│   ├── common-failure-modes.md
+│   └── adjacent-skill-boundaries.md
+├── assets/
+│   ├── release-evidence-template.md
+│   └── audit-report-template.md
+└── README.md</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>放置规则</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>位置</th>
+                <th>应该放什么</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>SKILL.md</code></td>
+                <td>触发后必须立刻看到的判断规则、禁区、步骤、验收标准。</td>
+              </tr>
+              <tr>
+                <td><code>scripts/</code></td>
+                <td>稳定、重复、可确定执行的检查、转换、统计、对比、生成动作。</td>
+              </tr>
+              <tr>
+                <td><code>references/</code></td>
+                <td>长文档、案例库、规范库、失败模式库，只在特定判断需要时读取。</td>
+              </tr>
+              <tr>
+                <td><code>assets/</code></td>
+                <td>模板、schema、示例输入输出、报告格式。</td>
+              </tr>
+              <tr>
+                <td><code>evals/</code></td>
+                <td>正例、负例、临近混淆、回归测试、发布证据。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>六、发布门槛</h2>
+          <p class="section-desc">Skill 发布必须像产品上线一样有证据。没有证据的 Skill，本质是给所有后续任务增加噪声。</p>
+        </div>
+        <span class="tag red">证据不足不发布</span>
+      </div>
+
+      <div class="gate">
+        <div class="gate-item">
+          <div class="box"></div>
+          <div><strong>触发边界已验证</strong><span>正例能触发，负例不误触，near-miss 能正确分流。</span></div>
+        </div>
+        <div class="gate-item">
+          <div class="box"></div>
+          <div><strong>description 已压缩</strong><span>不写功能介绍，不写愿景，能表达任务阶段和适用边界。</span></div>
+        </div>
+        <div class="gate-item">
+          <div class="box"></div>
+          <div><strong>正文已减负</strong><span>删除常识、空话、长背景；只保留判断框架、坑点、验收标准。</span></div>
+        </div>
+        <div class="gate-item">
+          <div class="box"></div>
+          <div><strong>重型内容已延迟加载</strong><span>references 有明确读取条件；scripts 有明确执行条件。</span></div>
+        </div>
+        <div class="gate-item">
+          <div class="box"></div>
+          <div><strong>与相邻 Skill 无明显冲突</strong><span>没有抢走文档写作、代码调试、普通测试等相邻任务。</span></div>
+        </div>
+        <div class="gate-item">
+          <div class="box"></div>
+          <div><strong>有 release evidence</strong><span>包含 before / after、失败修复、剩余风险、维护策略。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>七、常见错误与修正</h2>
+          <p class="section-desc">这些错误最隐蔽：看起来是在增强 Skill，实际是在扩大误触范围和上下文污染。</p>
+        </div>
+        <span class="tag amber">反模式识别</span>
+      </div>
+
+      <div class="anti">
+        <div class="bad">
+          <h3>错误：把 Skill 写成教程</h3>
+          <p>大量解释概念、背景、原则，Agent 每次触发都要读一堆它本来就知道的内容。</p>
+        </div>
+        <div class="fix">
+          <h3>修正：只写模型会犯错的地方</h3>
+          <p>保留边界判断、失败案例、关键坑点、不可做事项、验收标准。</p>
+        </div>
+
+        <div class="bad">
+          <h3>错误：description 写“这个 Skill 做什么”</h3>
+          <p>这会让模型在路由时缺少任务阶段和边界信息，容易误触。</p>
+        </div>
+        <div class="fix">
+          <h3>修正：description 写“什么时候加载”</h3>
+          <p>使用真实用户表达，说明触发条件、排除条件、与相邻 Skill 的区别。</p>
+        </div>
+
+        <div class="bad">
+          <h3>错误：把所有知识塞进 SKILL.md</h3>
+          <p>Skill 一触发，所有长文档都进入上下文，后续对话持续付费。</p>
+        </div>
+        <div class="fix">
+          <h3>修正：按需读取 references</h3>
+          <p>在 SKILL.md 里写清楚：遇到什么任务、什么判断、什么失败模式时读取哪个文件。</p>
+        </div>
+
+        <div class="bad">
+          <h3>错误：让模型重复执行机械步骤</h3>
+          <p>例如每次重新拼 shell 命令、统计 token、生成对比表、跑固定检查。</p>
+        </div>
+        <div class="fix">
+          <h3>修正：机械动作脚本化</h3>
+          <p>模型负责判断、比较、解释；脚本负责稳定、重复、可验证的机械执行。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>八、参考依据</h2>
+          <p class="section-desc">这个页面基于公开英文资料整理，重点取其工程原则，不照搬某一家实现。</p>
+        </div>
+        <span class="tag blue">Source Basis</span>
+      </div>
+
+      <div class="source-list">
+        <div><strong>Perplexity Research</strong> — Designing, Refining, and Maintaining Agent Skills at Perplexity：强调 eval first、description as routing trigger、context tax、scripts/references 分层。</div>
+        <div><strong>Anthropic Docs</strong> — Skill authoring best practices：强调简洁、真实使用测试、渐进式加载、用 Claude 迭代 Skill。</div>
+        <div><strong>Anthropic Engineering</strong> — Equipping agents for the real world with Agent Skills：强调从评测开始、结构化拆分、监控真实使用轨迹。</div>
+        <div><strong>OpenAI Developers</strong> — Using skills to accelerate OSS maintenance：强调 description 是路由合同，确定性机械动作放 scripts，模型负责上下文判断。</div>
+      </div>
+
+      <p class="small-note">最终判断：Skill 不是提示词合集，而是可被评测、可被路由、可被维护的运行时能力包。</p>
+    </section>
+  </main>
+
+  <script>
+    function copyBlock(id) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = event.target;
+        const old = btn.innerText;
+        btn.innerText = "已复制";
+        setTimeout(() => btn.innerText = old, 1200);
+      });
+    }
+  </script>
+</body>
+</html>
