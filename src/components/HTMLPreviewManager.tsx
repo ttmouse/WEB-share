@@ -53,7 +53,7 @@ export default function HTMLPreviewManager() {
     let active = true
 
     const fetchFiles = () => {
-      fetch('/fileList.json')
+      fetch('./fileList.json')
         .then(res => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`)
           return res.json()
@@ -128,7 +128,7 @@ export default function HTMLPreviewManager() {
 
   const copyLink = () => {
     if (selectedFile) {
-      const url = `${window.location.origin}/html-files/${selectedFile}`
+      const url = `${window.location.origin}/WEB-share/html-files/${selectedFile}`
       navigator.clipboard.writeText(url).then(() => {
         alert('链接已复制到剪贴板')
       })
@@ -357,7 +357,7 @@ export default function HTMLPreviewManager() {
                 复制链接
               </button>
               <a
-                href={`/html-files/${selectedFile}`}
+                href={`./html-files/${selectedFile}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3 py-2 text-sm bg-blue-600 hover:bg-blue-700 text-white rounded shadow-sm transition-colors"
@@ -369,7 +369,7 @@ export default function HTMLPreviewManager() {
             {/* 预览区域 */}
             <iframe
               key={selectedFile}
-              src={`/html-files/${selectedFile}`}
+              src={`./html-files/${selectedFile}`}
               className="w-full h-full border-0"
               title="HTML Preview"
             />
