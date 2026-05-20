@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>基于场景与任务的产品设计原则</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #667085;
+      --line: #e6eaf0;
+      --dark: #101828;
+      --blue: #2563eb;
+      --blue-soft: #eef4ff;
+      --green: #0f766e;
+      --green-soft: #e6f5f2;
+      --orange: #c2410c;
+      --orange-soft: #fff4e8;
+      --red: #b42318;
+      --red-soft: #fff1f0;
+      --shadow: 0 16px 42px rgba(16, 24, 40, 0.08);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(37, 99, 235, 0.10), transparent 30%),
+        radial-gradient(circle at 90% 8%, rgba(15, 118, 110, 0.10), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 54px 0 76px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0f766e 100%);
+      color: #fff;
+      border-radius: 32px;
+      padding: 48px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      right: -140px;
+      top: -140px;
+      width: 390px;
+      height: 390px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.13);
+    }
+
+    .kicker {
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.66);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 880px;
+      font-size: 42px;
+      line-height: 1.16;
+      letter-spacing: -0.045em;
+    }
+
+    .hero p {
+      margin: 22px 0 0;
+      max-width: 790px;
+      font-size: 18px;
+      color: rgba(255,255,255,0.78);
+    }
+
+    .formula {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .formula-card {
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 22px;
+      padding: 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    .formula-card .label {
+      color: rgba(255,255,255,0.66);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .formula-card .value {
+      font-size: 23px;
+      line-height: 1.35;
+      font-weight: 760;
+    }
+
+    .arrow {
+      color: rgba(255,255,255,0.72);
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .section {
+      margin-top: 36px;
+    }
+
+    .section-title {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .section-title span {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--dark);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 760;
+      font-size: 14px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: -0.03em;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .bad { border-top: 5px solid var(--red); }
+    .good { border-top: 5px solid var(--green); }
+
+    .tag {
+      display: inline-flex;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .tag.red { background: var(--red-soft); color: var(--red); }
+    .tag.green { background: var(--green-soft); color: var(--green); }
+    .tag.blue { background: var(--blue-soft); color: var(--blue); }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .principle {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(16, 24, 40, 0.05);
+    }
+
+    .principle-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .num {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 13px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .principle h3 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.35;
+    }
+
+    .principle p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .example {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      font-size: 14px;
+      color: #475467;
+    }
+
+    .example strong {
+      color: var(--text);
+    }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list li {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .list li:last-child { border-bottom: 0; }
+
+    .list strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .object-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .object {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      font-weight: 760;
+      box-shadow: 0 10px 24px rgba(16, 24, 40, 0.04);
+    }
+
+    .quote {
+      background: #101828;
+      color: #fff;
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      font-size: 26px;
+      line-height: 1.42;
+      font-weight: 780;
+      letter-spacing: -0.035em;
+    }
+
+    .quote small {
+      display: block;
+      margin-top: 14px;
+      color: rgba(255,255,255,0.62);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .checklist {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .check-row {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .check-row:last-child { border-bottom: 0; }
+
+    .check-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+
+    .check-row strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .check-row p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .footer {
+      margin-top: 34px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .page {
+        width: min(100% - 28px, 1180px);
+        padding-top: 24px;
+      }
+
+      .hero { padding: 30px; }
+      h1 { font-size: 30px; }
+
+      .formula,
+      .grid-2,
+      .principles,
+      .matrix,
+      .object-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="kicker">Scenario & Task Based Product Design</div>
+      <h1>基于场景与任务的产品设计原则</h1>
+      <p>当产品进入复杂业务、强责任、多人协同场景时，界面不能再按“系统有什么功能”组织，而要按“用户如何完成工作”组织。尤其在应急专家工作台里，AI 不是入口，任务才是入口。</p>
+
+      <div class="formula">
+        <div class="formula-card">
+          <div class="label">错误出发点</div>
+          <div class="value">系统有什么能力，就展示什么能力</div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="formula-card">
+          <div class="label">正确出发点</div>
+          <div class="value">用户在什么场景下，要完成什么任务</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span>01</span>
+        <h2>总原则</h2>
+      </div>
+
+      <div class="quote">
+        不要按系统能力建模，要按用户完成工作的路径建模。
+        <small>用户不是来使用功能的，而是来完成一个有目标、有上下文、有责任结果的任务。</small>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span>02</span>
+        <h2>两种设计路径的差异</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card bad">
+          <div class="tag red">不推荐</div>
+          <h3>功能/能力驱动</h3>
+          <p>先列系统功能、AI能力、数据模块，再把页面拼起来。结果通常是入口很多、信息很满，但用户需要自己理解这些东西如何拼成一件完整工作。</p>
+        </div>
+
+        <div class="card good">
+          <div class="tag green">推荐</div>
+          <h3>场景/任务驱动</h3>
+          <p>先识别用户在真实业务中的场景、任务、判断点和责任结果，再决定页面、功能、AI、数据分别放在任务链的哪个位置。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span>03</span>
+        <h2>十条产品设计原则</h2>
+      </div>
+
+      <div class="principles">
+        <div class="principle">
+          <div class="principle-head">
+            <div class="num">01</div>
+            <h3>场景优先原则</h3>
+          </div>
+          <p>先问用户在什么业务场景下打开页面，而不是先问系统有哪些功能。</p>
+          <div class="example"><strong>专家场景：</strong>检查前、复核时、生成服务记录后，页面应该呈现不同重点。</div>
+        </div>
+
+        <div class="principle">
+          <div class="principle-head">
+            <div class="num">02</div>
+            <h3>任务闭环原则</h3>
+          </div>
+          <p>任务不能只展示一个孤立动作，要展示从开始、判断、处理到完成的闭环。</p>
+          <div class="example"><strong>错误：</strong>待确认 AI 结果。<br><strong>正确：</strong>某企业非现场检查任务，当前待专家确认 AI 初筛问题。</div>
+        </div>
+
+        <div class="principle">
+          <div class="principle-head">
+            <div class="num">03</div>
+            <h3>责任不可切断原则</h3>
+          </div>
+          <p>强监管、强责任场景里，AI 介入不能切断责任链，必须清楚区分建议、确认、提交、销号。</p>
+          <div class="example"><strong>关键：</strong>AI 可以生成建议，但责任结果必须绑定到专家确认。</div>
+        </div>
+
+        <div class="principle">
+          <div class="principle-head">
+            <div class="num">04</div>
+            <h3>用户心智一致原则</h3>
+          </div>
+          <p>界面结构要贴近用户原本理解工作的方式，而不是系统内部实现方式。</p>
+          <div class="example"><strong>专家心智：</strong>企业、检查、隐患、复核、服务记录，而不是算法、模型、AI模块。</div>
+        </div>
+
+        <div class="principle">
+          <div class="principle-head">
+            <div class="num">05</div>
+            <h3>例外优先原则</h3>
+          </div>
+          <p>工作台首页不应平均展示所有功能，而应优先暴露异常、逾期、高风险、待复核事项。</p>
+          <div class="example"><strong>首页重点：</strong>今天必须处理什么，哪些企业风险升高，哪些隐患已经逾期。</div>
+        </div>
+
+        <div class="principle">
+          <div class="principle-head">
+            <div class="num">06</div>
+            <h3>上下文连续原则</h3>
+          </div>
+          <p>任务页面必须保留足够上下文，避免用户为了判断一个问题在多个页面反复跳转。</p>
+          <div class="example"><strong>上下文：</strong>企业档案、风险等级、历史隐患、视频、AI依据、整改状态。</div>
+        </div>
+
+        <div class="principle">
+          <div class="principle-head">
+            <div class="num">07</div>
+            <h3>人机分工显性原则</h3>
+          </div>
+          <p>不要只说“AI 已分析”，要清楚说明 AI 完成了什么、依据是什么、需要专家确认什么。</p>
+          <div class="example"><strong>表达方式：</strong>AI 已识别 3 个疑似问题，其中 1 个需专家确认是否构成隐患。</div>
+        </div>
+
+        <div class="principle">
+          <div class="principle-head">
+            <div class="num">08</div>
+            <h3>决策前置原则</h3>
+          </div>
+          <p>页面不要只是资料陈列，而要服务用户判断，把最需要决策的问题提前呈现。</p>
+          <div class="example"><strong>坏页面：</strong>这里有一堆资料。<br><strong>好页面：</strong>这家企业今天最需要判断的 3 个问题是什么。</div>
+        </div>
+
+        <div class="principle">
+          <div class="principle-head">
+            <div class="num">09</div>
+            <h3>渐进披露原则</h3>
+          </div>
+          <p>首页只展示优先级、风险和状态；进入任务后，再展开证据、历史、AI分析和操作记录。</p>
+          <div class="example"><strong>核心：</strong>先帮助用户决定“看哪个”，再帮助用户判断“怎么处理”。</div>
+        </div>
+
+        <div class="principle">
+          <div class="principle-head">
+            <div class="num">10</div>
+            <h3>业务对象稳定原则</h3>
+          </div>
+          <p>信息架构应围绕稳定业务对象建立，AI 不应成为同级业务对象。</p>
+          <div class="example"><strong>稳定对象：</strong>企业、任务、隐患、检查、复核、服务记录。AI 是附着其上的能力层。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span>04</span>
+        <h2>在专家工作台里的落地方式</h2>
+      </div>
+
+      <div class="matrix">
+        <div class="card">
+          <div class="tag blue">页面组织方式</div>
+          <h3>按业务对象和任务组织</h3>
+          <ul class="list">
+            <li><strong>企业</strong>这家企业当前风险、历史隐患、检查记录是什么？</li>
+            <li><strong>任务</strong>今天专家需要处理哪些检查、复核、服务事项？</li>
+            <li><strong>隐患</strong>哪些隐患待整改、待复核、已逾期、需升级？</li>
+            <li><strong>检查</strong>现场检查、视频检查、非现场检查分别处于什么状态？</li>
+            <li><strong>服务记录</strong>专家做了什么指导、诊断、会诊、复核？</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="tag green">AI 嵌入方式</div>
+          <h3>在任务步骤中出现</h3>
+          <ul class="list">
+            <li><strong>检查前</strong>AI 预读档案、历史隐患和风险标签。</li>
+            <li><strong>检查中</strong>AI 提示重点点位、疑似问题和材料缺口。</li>
+            <li><strong>判断时</strong>AI 给出依据，但专家确认是否成立。</li>
+            <li><strong>提交时</strong>AI 生成草稿，专家审核后提交。</li>
+            <li><strong>复核时</strong>AI 对比整改前后证据，专家确认销号。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span>05</span>
+        <h2>稳定业务对象</h2>
+      </div>
+
+      <div class="object-grid">
+        <div class="object">企业</div>
+        <div class="object">任务</div>
+        <div class="object">隐患</div>
+        <div class="object">检查</div>
+        <div class="object">复核</div>
+        <div class="object">服务记录</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span>06</span>
+        <h2>设计自检清单</h2>
+      </div>
+
+      <div class="checklist">
+        <div class="check-row">
+          <div class="check-icon">✓</div>
+          <div>
+            <strong>用户打开这个页面时，真实业务场景是什么？</strong>
+            <p>如果回答不出来，说明页面可能只是功能集合，不是任务界面。</p>
+          </div>
+        </div>
+
+        <div class="check-row">
+          <div class="check-icon">✓</div>
+          <div>
+            <strong>这个页面帮助用户完成哪个具体任务？</strong>
+            <p>不要用“查看信息”“提升效率”这种空话，要能说出任务结果。</p>
+          </div>
+        </div>
+
+        <div class="check-row">
+          <div class="check-icon">✓</div>
+          <div>
+            <strong>用户是否能看到任务的完整闭环？</strong>
+            <p>包括来源、当前状态、下一步动作、责任归属、最终结果。</p>
+          </div>
+        </div>
+
+        <div class="check-row">
+          <div class="check-icon">✓</div>
+          <div>
+            <strong>AI 的位置是否破坏了原有业务主线？</strong>
+            <p>AI 应该增强任务，而不是制造一个新的待办入口。</p>
+          </div>
+        </div>
+
+        <div class="check-row">
+          <div class="check-icon">✓</div>
+          <div>
+            <strong>如果拿掉“AI”两个字，这个页面是否仍然成立？</strong>
+            <p>如果不成立，说明你做的是 AI 展示页；如果成立，只是效率变低，说明你做的是业务系统。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="quote">
+        判断一个工作台好不好，不看功能多不多，而看它是否让用户更快看清：现在该处理什么、为什么要处理、由谁负责、处理到哪一步、最终如何闭环。
+        <small>这才是基于场景和任务的产品设计。</small>
+      </div>
+    </section>
+
+    <div class="footer">
+      基于场景与任务的产品设计原则 · 适用于应急专家工作台 / B端工作台 / AI嵌入式业务系统
+    </div>
+  </main>
+</body>
+</html>

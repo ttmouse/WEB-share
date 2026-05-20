@@ -104,9 +104,14 @@ function dynamicFileList(): Plugin {
 }
 
 export default defineConfig({
+  // GitHub Pages 部署时使用相对路径
+  base: './',
   plugins: [react(), dynamicFileList()],
   server: {
     port: 42069,
     open: true
+  },
+  preview: {
+    port: 4173
   }
 })

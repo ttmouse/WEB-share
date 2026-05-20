@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>马斯克五步工作法：从质疑需求到自动化</title>
+  <style>
+    :root{
+      --bg:#0f1115;--panel:#171b22;--panel2:#1f2530;--text:#f3f5f7;--muted:#aab3c2;--line:#303846;--accent:#69d2ff;--warn:#ffcf5a;--bad:#ff7777;--good:#7ee787;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at top left,#1c2734 0,#0f1115 38%,#0b0d11 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",Arial,sans-serif;line-height:1.65}
+    .wrap{max-width:1180px;margin:0 auto;padding:56px 28px 80px}
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:stretch;margin-bottom:30px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.28)}
+    .eyebrow{color:var(--accent);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+    h1{font-size:44px;line-height:1.12;margin:0 0 18px;letter-spacing:-.04em}
+    h2{font-size:28px;margin:0 0 16px;letter-spacing:-.02em}
+    h3{font-size:20px;margin:0 0 8px}
+    p{margin:0 0 12px;color:#dbe1ea}.muted{color:var(--muted)}
+    .hero .summary{font-size:18px;color:#dce6f4}.quote{border-left:4px solid var(--accent);padding-left:18px;color:#eef6ff;font-size:18px;margin-top:18px}
+    .rule{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:22px 0 0}.rule div{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:14px;color:#d8dfeb}.rule strong{display:block;color:#fff;font-size:16px;margin-bottom:4px}
+    .warning{background:rgba(255,207,90,.1);border:1px solid rgba(255,207,90,.35);border-radius:18px;padding:18px;margin-top:18px;color:#ffe8a3}
+    .section{margin-top:28px}.steps{display:grid;gap:20px}.step{display:grid;grid-template-columns:86px 1fr;gap:20px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:24px;padding:24px}.num{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#6ee7ff,#3b82f6);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#06111d}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);font-size:13px;margin:0 6px 8px 0;background:rgba(255,255,255,.03)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}.box{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:18px;padding:18px}.box strong{color:#fff}.box ul{margin:8px 0 0;padding-left:20px;color:#d7deea}.box li{margin:6px 0}.bad{color:var(--bad)}.good{color:var(--good)}.warn{color:var(--warn)}
+    table{width:100%;border-collapse:separate;border-spacing:0;margin-top:14px;overflow:hidden;border:1px solid var(--line);border-radius:18px}th,td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#202734;text-align:left;color:#fff}td{background:rgba(255,255,255,.025);color:#d7deea}tr:last-child td{border-bottom:none}
+    .case{background:linear-gradient(135deg,rgba(105,210,255,.1),rgba(126,231,135,.05));border:1px solid rgba(105,210,255,.28);border-radius:24px;padding:24px}.case-flow{display:grid;gap:12px;margin-top:14px}.flow-item{border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(0,0,0,.16)}.flow-item span{display:inline-block;color:var(--accent);font-weight:800;margin-right:8px}
+    .checklist{columns:2;column-gap:28px}.checklist li{break-inside:avoid;margin-bottom:8px;color:#dbe1ea}.footer{margin-top:30px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+    @media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.rule{grid-template-columns:1fr}.step{grid-template-columns:1fr}.checklist{columns:1}h1{font-size:34px}.wrap{padding:34px 18px 60px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="card">
+        <div class="eyebrow">Elon Musk's 5-Step Algorithm</div>
+        <h1>马斯克五步工作法：不是更努力，而是先别把错事做快</h1>
+        <p class="summary">这套方法最狠的地方，不是“自动化”，而是顺序：先质疑需求，再删除，再简化优化，再加速，最后才自动化。顺序错了，效率越高，浪费越大。</p>
+        <div class="quote">核心判断：多数团队不是执行力不够，而是在优化一个本来就不该存在的东西。</div>
+        <div class="warning"><strong>使用前提：</strong>这不是灵感管理法，也不是鸡血方法论。它是一套反浪费、反复杂化、反过早自动化的工程化审查流程。</div>
+      </div>
+      <div class="card">
+        <h2>五步顺序</h2>
+        <div class="rule">
+          <div><strong>1</strong>让需求没那么蠢</div>
+          <div><strong>2</strong>尽力删除部件或流程</div>
+          <div><strong>3</strong>简化并优化</div>
+          <div><strong>4</strong>加快循环时间</div>
+          <div><strong>5</strong>自动化</div>
+        </div>
+        <p class="muted" style="margin-top:18px">马斯克在 Starbase 采访中提到：这些步骤必须按顺序做。尤其不能一上来就优化、加速或自动化。</p>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h2>一句话理解这套方法</h2>
+      <table>
+        <tr><th>常见错误</th><th>五步法的反制</th></tr>
+        <tr><td>需求来了就开始设计</td><td>先问：这个需求本身是不是错的？</td></tr>
+        <tr><td>功能越做越多</td><td>先删到不舒服，再把确实删错的加回来</td></tr>
+        <tr><td>还没删就优化</td><td>不要优化一个本不该存在的东西</td></tr>
+        <tr><td>流程混乱但想提速</td><td>如果在挖坑，别挖得更快</td></tr>
+        <tr><td>流程未稳定就自动化</td><td>自动化必须最后做，否则只是自动化浪费</td></tr>
+      </table>
+    </section>
+
+    <section class="section steps">
+      <article class="step">
+        <div class="num">1</div>
+        <div>
+          <h2>让需求没那么蠢</h2>
+          <span class="tag">Question every requirement</span><span class="tag">需求必须有人负责</span><span class="tag">先审问题，不审方案</span>
+          <p>这一步不是骂人，而是承认一个残酷事实：任何需求都可能是错的，哪怕它来自老板、专家、法律、安全、客户或“聪明人”。越是权威的人提出的要求，越容易让团队停止质疑。</p>
+          <div class="grid2">
+            <div class="box"><strong>实操追问</strong><ul><li>这个需求是谁提的？不要接受“某部门说的”。</li><li>它要解决什么真实问题？</li><li>如果不做，会发生什么具体损失？</li><li>有没有数据、用户反馈、事故、转化损失作为证据？</li><li>这个需求是目标，还是某个人脑中的方案？</li></ul></div>
+            <div class="box"><strong>需求评审里的对应动作</strong><ul><li>把“需求描述”改写成“问题陈述”。</li><li>把“我要一个功能”追问成“我要达成什么结果”。</li><li>把每个约束绑定到具体责任人。</li><li>把未经验证的内容标记为假设，不允许伪装成事实。</li></ul></div>
+          </div>
+          <p class="warn">判断标准：如果需求说不清“谁的问题、什么损失、为什么现在必须做”，它就不该直接进入设计和开发。</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">2</div>
+        <div>
+          <h2>尽力删除部件或流程</h2>
+          <span class="tag">Delete the part or process</span><span class="tag">反加法冲动</span><span class="tag">删到需要加回来</span>
+          <p>大多数组织天然喜欢“多加一点保险”。多一个字段、多一个审批、多一个状态、多一个页面，看起来都很合理。问题是，这些“以防万一”会堆成系统复杂度。</p>
+          <div class="grid2">
+            <div class="box"><strong>实操追问</strong><ul><li>这个字段不填，流程还能不能跑？</li><li>这个审批不做，风险是否真的不可接受？</li><li>这个页面是否只是把信息换个地方展示？</li><li>这个边界场景是否值得当前版本处理？</li><li>删掉后，谁会真的痛？痛到什么程度？</li></ul></div>
+            <div class="box"><strong>关键原则</strong><ul><li>不是“能不能加”，而是“能不能不加”。</li><li>如果从来没有删错过，说明你删得不够狠。</li><li>删除不是偷懒，是降低系统熵。</li><li>最好的部件是没有部件，最好的流程是没有流程。</li></ul></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">3</div>
+        <div>
+          <h2>简化并优化</h2>
+          <span class="tag">Simplify and optimize</span><span class="tag">只优化留下来的东西</span>
+          <p>很多聪明人最容易犯的错，就是把一个不该存在的东西优化得很精致。五步法要求你先删，再简化，再优化。否则你会把团队的能力浪费在无效复杂度上。</p>
+          <div class="grid2">
+            <div class="box"><strong>简化方向</strong><ul><li>减少用户步骤。</li><li>减少人工判断。</li><li>减少重复录入。</li><li>减少页面跳转。</li><li>减少状态和分支。</li></ul></div>
+            <div class="box"><strong>优化方向</strong><ul><li>让高频动作更快。</li><li>让错误更难发生。</li><li>让关键判断更清楚。</li><li>让系统默认值更聪明。</li><li>让结果更容易被验证。</li></ul></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">4</div>
+        <div>
+          <h2>加快循环时间</h2>
+          <span class="tag">Accelerate cycle time</span><span class="tag">让正确流程更快</span>
+          <p>加速不是无脑催进度，而是缩短“发现问题—调整—验证”的循环。前提是你已经确认需求相对正确、流程已经删减和简化。否则加速只是在更快地制造返工。</p>
+          <div class="grid2">
+            <div class="box"><strong>实操追问</strong><ul><li>当前最大的等待点在哪里？</li><li>哪一步反馈最慢？</li><li>哪类问题总是在最后才暴露？</li><li>能不能把验证前移？</li><li>能不能把大版本拆成小循环？</li></ul></div>
+            <div class="box"><strong>产品团队案例</strong><ul><li>从“一次性大 PRD”改为“需求假设—原型—评审—小版本”。</li><li>从“上线后才看数据”改为“设计前定义验证指标”。</li><li>从“研发完成后验收”改为“任务拆分时就定义验收标准”。</li></ul></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">5</div>
+        <div>
+          <h2>自动化</h2>
+          <span class="tag">Automate last</span><span class="tag">不要自动化错误流程</span><span class="tag">AI 也一样</span>
+          <p>自动化必须最后做。因为自动化会放大流程本身的质量。流程正确，它放大效率；流程错误，它放大浪费。今天很多团队把 AI 当作第一步，这是危险的。</p>
+          <div class="grid2">
+            <div class="box"><strong>适合自动化</strong><ul><li>规则稳定、重复发生的动作。</li><li>输入输出清晰的判断。</li><li>人工成本高但错误代价可控的任务。</li><li>已有明确验收标准的流程。</li></ul></div>
+            <div class="box"><strong>不适合过早自动化</strong><ul><li>需求本身还没验证。</li><li>流程经常变化。</li><li>责任边界不清楚。</li><li>结果无法评估。</li><li>只是为了显得“AI 化”。</li></ul></div>
+          </div>
+          <p class="bad">最危险的幻觉：觉得“用了 AI”就先进。实际上，AI 很可能只是把低质量流程执行得更快。</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section case">
+      <h2>完整案例：用五步法评审一个产品需求</h2>
+      <p><strong>原始需求：</strong>“后台规则列表需要增加版本号、规则状态、更多筛选、指标卡片、按项目/业务域/端类型/角色/评审维度浏览。”</p>
+      <div class="case-flow">
+        <div class="flow-item"><span>1 质疑需求</span>这些信息是为了帮助用户“找到规则”，还是为了展示系统很完整？如果核心任务是快速定位和维护规则，那么很多展示项可能是伪需求。</div>
+        <div class="flow-item"><span>2 删除</span>删除低频字段，例如版本列；移除重复搜索；把指标卡片从工作列表页移走，避免干扰主任务。</div>
+        <div class="flow-item"><span>3 简化</span>把搜索和筛选合并成一行；只保留全局原则、项目原则两个核心层级；产品/设计/运营/开发原则作为可扩展分类，不提前铺满。</div>
+        <div class="flow-item"><span>4 加速</span>让用户在一个页面完成查找、筛选、查看、编辑入口，不要在多个 tab 中切换理解系统。</div>
+        <div class="flow-item"><span>5 自动化</span>等规则结构稳定后，再让 AI 自动识别规则类型、推荐标签、发现冲突和过期规则。</div>
+      </div>
+      <p class="warn" style="margin-top:16px">这个案例的重点：不是把页面做得更丰富，而是把用户完成任务的路径变短。</p>
+    </section>
+
+    <section class="section card">
+      <h2>可直接用于需求评审的检查清单</h2>
+      <ul class="checklist">
+        <li>这个需求背后的真实目标是什么？</li>
+        <li>是谁提出的？具体责任人是谁？</li>
+        <li>有没有证据证明它值得做？</li>
+        <li>如果不做，真实损失是什么？</li>
+        <li>它是问题，还是已经包装好的方案？</li>
+        <li>哪些字段、页面、流程可以直接删除？</li>
+        <li>如果删除错了，能否低成本加回来？</li>
+        <li>哪些步骤可以合并？</li>
+        <li>哪些判断可以由系统默认完成？</li>
+        <li>当前最大的等待和返工点在哪里？</li>
+        <li>有没有先定义验收标准？</li>
+        <li>是否已经到了适合自动化的阶段？</li>
+      </ul>
+    </section>
+
+    <section class="section card">
+      <h2>最重要的底层原理</h2>
+      <table>
+        <tr><th>原理</th><th>解释</th><th>对应动作</th></tr>
+        <tr><td>需求默认有错</td><td>任何需求都可能来自误解、惯性、权威、局部视角。</td><td>先问问题是否成立。</td></tr>
+        <tr><td>复杂度会自我繁殖</td><td>每个“以防万一”都会增加维护成本。</td><td>先删，再加。</td></tr>
+        <tr><td>优化有方向风险</td><td>做得更好不等于做得更对。</td><td>只优化确认该存在的东西。</td></tr>
+        <tr><td>速度会放大质量</td><td>正确流程越快越好，错误流程越快越危险。</td><td>先删简，再加速。</td></tr>
+        <tr><td>自动化是放大器</td><td>自动化不是救命药，而是倍增器。</td><td>最后再自动化。</td></tr>
+      </table>
+    </section>
+
+    <div class="footer">
+      内容依据：Elon Musk 在 Everyday Astronaut Starbase 采访中提到的五步工程流程，以及 Walter Isaacson《Elon Musk》中整理的“The Algorithm”表述。页面为中文解读版，重点面向产品、设计、研发和业务流程评审场景。
+    </div>
+  </main>
+</body>
+</html>

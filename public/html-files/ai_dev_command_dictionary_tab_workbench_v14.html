@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 开发指令词典｜Oh My OpenAgent 增强版 v14</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --panel: #ffffff;
+      --panel-2: #f8fafc;
+      --ink: #111827;
+      --muted: #667085;
+      --subtle: #98a2b3;
+      --line: #dde3ea;
+      --line-2: #eef2f6;
+      --brand: #2454d6;
+      --brand-2: #173a91;
+      --blue-soft: #eef4ff;
+      --green: #107c41;
+      --amber: #a15c00;
+      --red: #b42318;
+      --radius: 18px;
+      --shadow: 0 18px 44px rgba(15, 23, 42, .08);
+      --shadow-soft: 0 8px 22px rgba(15, 23, 42, .05);
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      overflow: hidden;
+    }
+
+    .app {
+      height: 100vh;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .topbar {
+      padding: 8px 20px;
+      background: rgba(255,255,255,.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .logo {
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #173a91, #5b7cff);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      letter-spacing: -.05em;
+      flex: 0 0 auto;
+    }
+    .brand h1 { margin: 0; font-size: 17px; line-height: 1.15; letter-spacing: -.035em; }
+
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      background: #eef2f6;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow-x: auto;
+      flex: 0 0 auto;
+    }
+    .tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #475467;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 850;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab:hover { background: rgba(255,255,255,.72); color: #111827; }
+    .tab.active { background: #fff; color: var(--brand-2); box-shadow: 0 1px 3px rgba(15, 23, 42, .08); }
+
+    .content { min-height: 0; padding: 12px 20px 20px; }
+    .tab-panel { display: none; height: 100%; min-height: 0; }
+    .tab-panel.active { display: block; }
+
+    .workbench {
+      height: 100%;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 316px minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      min-height: 0;
+    }
+
+    .control-panel {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .control-scroll { overflow: auto; padding: 14px; }
+
+    .filter-block { margin-bottom: 14px; }
+    .filter-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 7px;
+      color: #344054;
+      font-size: 12px;
+      font-weight: 850;
+    }
+    .filter-title span { color: var(--subtle); font-size: 11px; font-weight: 650; }
+
+    .scenario-list, .phase-list { display: grid; gap: 6px; }
+    .scenario-btn, .phase-btn, .layer-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 9px 10px;
+      cursor: pointer;
+      color: #344054;
+      transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    .scenario-btn:hover, .phase-btn:hover, .layer-btn:hover { background: #f8fafc; }
+    .scenario-btn.active, .phase-btn.active, .layer-btn.active {
+      border-color: #b8c9ff;
+      background: var(--blue-soft);
+      box-shadow: inset 0 0 0 1px rgba(36,84,214,.08);
+      color: var(--brand-2);
+    }
+    .scenario-btn b, .phase-btn b { display: block; font-size: 13px; letter-spacing: -.015em; }
+    .phase-btn span { display: block; margin-top: 3px; color: var(--muted); font-size: 10.5px; line-height: 1.4; }
+    .phase-btn.active span { color: #4061a9; }
+
+    .phase-list { grid-template-columns: 1fr 1fr; }
+    .phase-btn { padding: 9px; }
+    .phase-btn b { font-size: 12px; }
+    .phase-btn span { font-size: 10.5px; }
+
+    .layer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .layer-btn { font-size: 12px; font-weight: 750; text-align: center; padding: 8px; }
+
+
+    .result-panel {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      overflow: hidden;
+    }
+    .result-toolbar {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line-2);
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) minmax(180px, 360px) auto auto;
+      gap: 8px;
+      align-items: center;
+      background: #fff;
+    }
+    .scope-pill {
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+      max-width: 360px;
+      border-radius: 999px;
+      padding: 7px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--line-2);
+      color: #475467;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .reset {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 7px 11px;
+      cursor: pointer;
+      color: #344054;
+      font-weight: 750;
+      font-size: 12px;
+    }
+    .searchbar { display: contents; }
+    input[type="search"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 14px;
+      outline: none;
+    }
+    input[type="search"]:focus { border-color: #b8c9ff; background: #fff; box-shadow: 0 0 0 3px rgba(36,84,214,.08); }
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 7px 10px;
+      background: #f2f4f7;
+      color: #344054;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .result-scroll { overflow: auto; padding: 14px 14px 18px; background: #fbfcfe; }
+    .command-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+    .cmd-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 13px;
+      box-shadow: 0 8px 18px rgba(15,23,42,.04);
+      display: flex;
+      flex-direction: column;
+      min-height: 226px;
+    }
+    .cmd-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
+    .cmd-name { font-family: var(--mono); font-size: 15px; line-height: 1.25; font-weight: 900; color: #0f172a; overflow-wrap: anywhere; }
+    .copy {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: #344054;
+      border-radius: 9px;
+      padding: 5px 8px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .tag { border-radius: 999px; padding: 4px 7px; background: #f2f4f7; color: #475467; font-size: 11px; font-weight: 750; }
+    .tag.ctrl { background: #eff8ff; color: #175cd3; }
+    .tag.official { background: #ecfdf3; color: #027a48; }
+    .tag.skill { background: #f4f3ff; color: #5925dc; }
+    .tag.warn { background: #fff7ed; color: #b54708; }
+    .tag.ext { background: #eef4ff; color: #2454d6; }
+    .cmd-card p { margin: 0 0 8px; color: #475467; font-size: 12.5px; line-height: 1.48; }
+    .cmd-example {
+      margin: 0 0 8px;
+      border-left: 3px solid #c7d7fe;
+      background: #f8faff;
+      border-radius: 10px;
+      padding: 7px 9px;
+      color: #344054 !important;
+    }
+    .cmd-card .label { color: #111827; font-weight: 850; }
+    .cmd-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+    .cmd-meta div { background: #f8fafc; border-radius: 12px; padding: 9px; border: 1px solid var(--line-2); }
+    .cmd-meta b { display: block; font-size: 11px; margin-bottom: 3px; color: #344054; }
+    .cmd-meta span { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+
+    .cmd-detail {
+      margin-top: 10px;
+      border-top: 1px solid var(--line-2);
+      padding-top: 8px;
+    }
+    .cmd-detail details {
+      border: 1px solid var(--line-2);
+      border-radius: 12px;
+      background: #fbfcfe;
+      overflow: hidden;
+    }
+    .cmd-detail summary {
+      cursor: pointer;
+      padding: 8px 10px;
+      color: #344054;
+      font-size: 12px;
+      font-weight: 850;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+    .cmd-detail summary::-webkit-details-marker { display: none; }
+    .cmd-detail summary::after { content: '展开'; color: var(--subtle); font-size: 11px; font-weight: 700; }
+    .cmd-detail details[open] summary { border-bottom: 1px solid var(--line-2); }
+    .cmd-detail details[open] summary::after { content: '收起'; }
+    .detail-body { padding: 9px 10px 10px; }
+    .detail-row { margin-bottom: 9px; }
+    .detail-row:last-child { margin-bottom: 0; }
+    .detail-row b { display: block; color: #111827; font-size: 11px; margin-bottom: 3px; }
+    .detail-row ul { margin: 0; padding-left: 16px; }
+    .detail-row li { margin: 3px 0; color: #475467; font-size: 11.5px; line-height: 1.42; }
+    .empty { grid-column: 1 / -1; padding: 38px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); background: #fff; }
+
+    .doc-panel {
+      height: 100%;
+      overflow: auto;
+      padding: 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+    }
+    .doc-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .doc-title {
+      border-bottom: 1px solid var(--line-2);
+      padding: 0 0 14px;
+      margin-bottom: 18px;
+    }
+    .doc-title h2 { margin: 0; font-size: 22px; line-height: 1.12; letter-spacing: -.04em; }
+    .doc-title p { display: none; }
+    .doc-card { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: #fbfcfe; }
+    .doc-card h3 { margin: 0 0 8px; font-size: 17px; }
+    .doc-card p, .doc-card li { color: var(--muted); font-size: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .map-card { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: #fff; }
+    .map-card small { color: var(--brand); font-weight: 900; letter-spacing: .04em; }
+    .map-card h3 { margin: 8px 0 8px; font-size: 18px; }
+    .map-card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 90px minmax(140px, 180px) minmax(0, 1fr) minmax(0, 1fr);
+      border: 1px solid var(--line);
+      border-bottom: 0;
+      background: #fff;
+    }
+    .flow-row:last-child { border-bottom: 1px solid var(--line); border-radius: 0 0 16px 16px; }
+    .flow-row:first-child { border-radius: 16px 16px 0 0; overflow: hidden; }
+    .flow-row > div { padding: 13px 14px; border-right: 1px solid var(--line-2); font-size: 13px; color: #475467; }
+    .flow-row > div:last-child { border-right: 0; }
+    .flow-row.head { background: #f8fafc; font-weight: 850; color: #344054; }
+    .flow-row b { color: #111827; }
+    code { font-family: var(--mono); background: #f2f4f7; border: 1px solid #e4e7ec; border-radius: 7px; padding: 2px 5px; font-size: 12px; color: #1d2939; }
+
+    .recipe-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .recipe { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: #fff; }
+    .recipe h3 { margin: 0 0 9px; font-size: 17px; }
+    .recipe p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    .recipe ol { margin: 0; padding-left: 18px; }
+    .recipe li { margin: 6px 0; color: #475467; font-size: 13px; }
+
+    table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 16px; }
+    th, td { padding: 13px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 13px; }
+    th { background: #f8fafc; color: #344054; }
+    td { color: #475467; }
+    tr:last-child td { border-bottom: 0; }
+
+    .source-list a { color: var(--brand); text-decoration: none; }
+    .source-list a:hover { text-decoration: underline; }
+
+    .guide-panel { padding: 20px; }
+    .compact-title { padding: 0 0 14px; margin-bottom: 18px; }
+    .compact-title h2 { font-size: 22px; }
+    .guide-section { margin-top: 18px; }
+    .guide-section:first-of-type { margin-top: 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: 0 0 10px; }
+    .section-head h2 { margin: 0; font-size: 18px; letter-spacing: -.03em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 13px; max-width: 620px; }
+    .split-section { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(340px, .8fr); gap: 16px; align-items: start; }
+    .source-stack { display: grid; gap: 12px; }
+    .compact-table th, .compact-table td { padding: 11px 12px; }
+
+
+    @media (max-width: 1180px) {
+      .result-toolbar { grid-template-columns: minmax(220px, 1fr) auto auto; }
+      .scope-pill { grid-column: 1 / -1; max-width: none; }
+    }
+
+    @media (max-width: 1320px) {
+      .command-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .workbench { grid-template-columns: 320px minmax(0, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 920px) {
+      body { overflow: auto; }
+      .app { height: auto; min-height: 100vh; }
+      .content { padding: 14px; }
+      .workbench { display: block; }
+      .control-panel { margin-bottom: 14px; }
+      .result-panel { min-height: 760px; }
+      .command-grid { grid-template-columns: 1fr; }
+      .doc-hero, .grid-2, .recipe-grid, .split-section { grid-template-columns: 1fr; }
+      .flow-row { grid-template-columns: 1fr; }
+      .flow-row > div { border-right: 0; border-bottom: 1px solid var(--line-2); }
+      .flow-row > div:last-child { border-bottom: 0; }
+      .topbar { align-items: stretch; flex-direction: column; }
+      .tabs { width: 100%; }
+      .tab { flex: 1; }
+      .result-toolbar { grid-template-columns: 1fr auto auto; }
+      .scope-pill { grid-column: 1 / -1; max-width: none; }
+      .count-pill, .reset { justify-self: stretch; text-align: center; justify-content: center; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">AI</div>
+        <h1>AI 开发指令词典</h1>
+      </div>
+      <nav class="tabs" aria-label="页面模式">
+        <button class="tab active" data-tab="work">高频检索</button>
+        <button class="tab" data-tab="guide">场景手册</button>
+      </nav>
+    </header>
+
+    <main class="content">
+      <section id="tab-work" class="tab-panel active">
+        <div class="workbench">
+          <aside class="panel control-panel">
+            <div class="control-scroll">
+              <div class="filter-block">
+                <div class="filter-title">典型工作场景</div>
+                <div id="scenarioList" class="scenario-list"></div>
+              </div>
+
+              <div class="filter-block">
+                <div class="filter-title">研发流程阶段</div>
+                <div id="phaseList" class="phase-list"></div>
+              </div>
+
+              <div class="filter-block">
+                <div class="filter-title">指令层级</div>
+                <div id="layerList" class="layer-grid">
+                  <button class="layer-btn active" data-layer="all">全部层级</button>
+                  <button class="layer-btn" data-layer="opencode">OpenCode</button>
+                  <button class="layer-btn" data-layer="openspec">OpenSpec</button>
+                  <button class="layer-btn" data-layer="skill">Skills</button>
+                  <button class="layer-btn" data-layer="ext">扩展插件</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <section class="panel result-panel">
+            <div class="result-toolbar">
+              <input id="search" type="search" placeholder="搜索指令、阶段、用途…" />
+              <div id="currentScope" class="scope-pill">全部指令 · 全部层级</div>
+              <div id="resultCount" class="count-pill">0 条</div>
+              <button id="resetFilters" class="reset">清空</button>
+            </div>
+            <div class="result-scroll">
+              <div id="commandGrid" class="command-grid"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="tab-guide" class="tab-panel">
+        <div class="doc-panel guide-panel">
+          <div class="guide-section">
+            <div class="section-head">
+              <h2>接入初始化链路</h2>
+            </div>
+            <div class="recipe-grid">
+              <div class="recipe"><h3>OpenSpec + OpenCode</h3><ol><li><code>npm install -g @fission-ai/openspec@latest</code></li><li><code>openspec init --tools opencode</code></li><li><code>openspec update</code></li><li><code>opencode</code></li><li><code>/init</code></li></ol></div>
+              <div class="recipe"><h3>补齐工程技能</h3><ol><li><code>/setup-matt-pocock-skills</code> 配置 issue、文档、标签规则</li><li><code>/opsx:onboard</code> 用小任务演练流程</li><li><code>/help</code> 核对本地可用命令</li><li><code>openspec validate --all --json</code> 接入自动检查</li></ol></div>
+            </div>
+          </div>
+
+          <div class="guide-section">
+            <div class="section-head">
+              <h2>能力分层</h2>
+            </div>
+            <div class="grid-3">
+              <div class="map-card"><small>LAYER 01</small><h3>OpenCode</h3><p>会话、上下文、撤销恢复、导出、运行状态。解决“Agent 怎么运行”。</p></div>
+              <div class="map-card"><small>LAYER 02</small><h3>OpenCode Plugin</h3><p>事件 hook、日志、权限、通知、外部集成。解决“运行过程怎么被观测和约束”。</p></div>
+              <div class="map-card"><small>LAYER 03</small><h3>OpenSpec / OPSX</h3><p>proposal、spec、design、tasks、apply、verify、archive。解决“变更怎么闭环”。</p></div>
+              <div class="map-card"><small>LAYER 04</small><h3>OpenSpec Extension</h3><p>profile、schema、config、rules。解决“团队流程怎么固化”。</p></div>
+              <div class="map-card"><small>LAYER 05</small><h3>Skills</h3><p>mattpocock/skills、Superpowers、自研 skills。解决“关键节点质量”，但不接管完整流程。</p></div>
+              <div class="map-card"><small>LAYER 06</small><h3>Review / Gate</h3><p>validate、status、PR checks、diff review。解决“完成结果怎么验收”。</p></div>
+              <div class="map-card"><small>LAYER 07</small><h3>Agent Runner</h3><p>Plandex、Aider、Roo Code、OpenHands、Opencoder。解决“哪些任务不一定由 OpenCode 做”。</p></div>
+            </div>
+          </div>
+
+          <div class="guide-section">
+            <div class="section-head">
+              <h2>可选扩展：Superpowers</h2>
+            </div>
+            <div class="split-section">
+              <div class="doc-card">
+                <h3>是否纳入</h3>
+                <p>纳入，但不放进默认主流程。它更适合作为技能框架参考和可选增强包，用来对比 mattpocock/skills 与自研 skills 的组织方式。</p>
+              </div>
+              <div class="doc-card">
+                <h3>推荐位置</h3>
+                <p>放在场景手册和扩展插件筛选里。默认不启用；只在团队准备评估“更完整的 agent 开发方法论”时使用。</p>
+              </div>
+            </div>
+            <table class="compact-table">
+              <thead><tr><th>判断项</th><th>结论</th></tr></thead>
+              <tbody>
+                <tr><td>和 mattpocock/skills 的关系</td><td>同属工程技能层，明显重叠；不能让研发同时无脑使用两套技能体系。</td></tr>
+                <tr><td>和 OpenSpec 的关系</td><td>OpenSpec 管规格闭环；Superpowers 管 agent 行为习惯。二者不是替代关系。</td></tr>
+                <tr><td>和 OpenCode Plugin 的关系</td><td>Superpowers 可通过 OpenCode plugin 注册技能，属于“插件 + skills”的组合形态。</td></tr>
+                <tr><td>适合场景</td><td>方法论评估、技能体系对照、低风险项目试跑、沉淀自研 skills 前做参考。</td></tr>
+                <tr><td>不适合场景</td><td>生产项目默认全量启用；团队还没搞清 OpenSpec / OpenCode / 当前 skills 边界时不建议加入。</td></tr>
+              </tbody>
+            </table>
+            <div class="recipe-grid">
+              <div class="recipe"><h3>OpenCode 可选安装方式</h3><ol><li>在 <code>opencode.json</code> 中加入 <code>superpowers@git+https://github.com/obra/superpowers.git</code></li><li>重启 OpenCode</li><li>询问 <code>Tell me about your superpowers</code> 验证是否生效</li></ol></div>
+              <div class="recipe"><h3>采用建议</h3><ol><li>先作为参考，不进入默认工作流</li><li>选 1 个非核心 repo 试跑</li><li>记录哪些 skills 真能提升结果质量</li><li>把有效部分吸收到团队自研 skills 或项目规范</li></ol></div>
+            </div>
+          </div>
+
+          <div class="guide-section">
+            <div class="section-head">
+              <h2>可选扩展：Oh My OpenAgent</h2>
+            </div>
+            <div class="split-section">
+              <div class="doc-card">
+                <h3>纳入方式</h3>
+                <p>作为扩展插件层收录，不进入默认主流程。它提供 /init-deep、/start-work、/ulw-loop、/ralph-loop、/refactor、/stop-continuation、/handoff 等命令，但必须先安装插件。</p>
+              </div>
+              <div class="doc-card">
+                <h3>采用原则</h3>
+                <p>先在低风险 repo 试跑。它会改变 OpenCode 的 agents、hooks 和连续执行方式，不能和 OpenCode 原生命令混为一谈。</p>
+              </div>
+            </div>
+            <table class="compact-table">
+              <thead><tr><th>指令</th><th>用途</th><th>边界</th></tr></thead>
+              <tbody>
+                <tr><td><code>bunx oh-my-openagent install</code></td><td>安装插件；rename 过渡期里 legacy <code>oh-my-opencode</code> 仍可能出现。</td><td>先试点，不要默认在所有生产 repo 启用。</td></tr>
+                <tr><td><code>/init-deep</code></td><td>生成层级 AGENTS.md，适合复杂老项目和 monorepo。</td><td>插件指令，不是 OpenCode 原生 /init；生成后必须人工审查。</td></tr>
+                <tr><td><code>/start-work</code></td><td>进入 Prometheus 规划后启动完整执行编排。</td><td>适合较复杂任务；计划不清楚时不要直接开跑。</td></tr>
+                <tr><td><code>/ulw-loop</code> / <code>/ralph-loop</code></td><td>连续执行 / loop 类能力，让 Agent 持续推进任务。</td><td>必须配合停止、diff 审查和分支隔离。</td></tr>
+                <tr><td><code>/cancel-ralph</code></td><td>取消 Ralph loop。</td><td>取消执行不等于回滚已发生的代码修改。</td></tr>
+                <tr><td><code>/refactor</code></td><td>用 LSP、AST-grep、架构分析和测试验证辅助重构。</td><td>只适合行为不变的结构调整，不适合伪装成重构的新功能。</td></tr>
+                <tr><td><code>/stop-continuation</code></td><td>停止插件的连续执行和 todo continuation。</td><td>停止不等于回滚；已产生的 diff 仍需人工检查。</td></tr>
+                <tr><td><code>/handoff</code></td><td>插件和 skills 体系中都可能出现同名交接能力。</td><td>以当前 /help 里实际解析到的来源为准，避免同名命令混淆。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="guide-section">
+            <div class="section-head">
+              <h2>研发流程地图</h2>
+            </div>
+            <div class="flow-row head"><div>阶段</div><div>节点</div><div>常用指令</div><div>门禁</div></div>
+            <div id="flowTable"></div>
+          </div>
+
+          <div class="guide-section">
+            <div class="section-head">
+              <h2>OpenSpec 易混指令边界</h2>
+            </div>
+            <table class="compact-table">
+              <thead><tr><th>指令</th><th>真正作用</th><th>最容易错用的地方</th></tr></thead>
+              <tbody>
+                <tr><td><code>/opsx:sync</code></td><td>把 change 里的 delta spec 合并到主规格 <code>openspec/specs/</code>；不会归档 change。</td><td>误以为 sync 就是完成收尾；或者把未验证的 delta spec 写入长期事实源。</td></tr>
+                <tr><td><code>/opsx:archive</code></td><td>归档已完成 change，保留审计记录；必要时提示是否同步 specs。</td><td>误当成删除目录或清理垃圾；任务没完成就归档。</td></tr>
+                <tr><td><code>/opsx:verify</code></td><td>对照工件和实现检查一致性，是归档前的质量门禁。</td><td>误以为测试通过就等于 verify 通过；或在 core profile 找不到 verify 时误判为安装失败。</td></tr>
+                <tr><td><code>/opsx:ff</code></td><td>一次性生成规划工件，适合目标清楚的小中型变更。</td><td>用于模糊需求或大重构，生成“看似完整”的错误计划。</td></tr>
+                <tr><td><code>/opsx:apply</code></td><td>按冻结后的 tasks 执行代码修改。</td><td>让它在执行阶段重新定义需求、扩大范围、偷改验收标准。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="guide-section">
+            <div class="section-head">
+              <h2>典型组合套路</h2>
+            </div>
+            <div class="recipe-grid">
+              <div class="recipe"><h3>模糊想法 → 可开发任务</h3><ol><li><code>/grill-with-docs</code> 追问缺失信息</li><li><code>/to-prd</code> 形成 PRD</li><li><code>/opsx:propose</code> 建立变更提案</li><li><code>/to-issues</code> 拆工程任务</li><li><code>openspec status --change ... --json</code> 检查工件状态</li></ol></div>
+              <div class="recipe"><h3>老项目 → 可控接入</h3><ol><li><code>openspec init --tools opencode</code> 生成规格目录和 OpenCode 指令</li><li><code>openspec update</code> 刷新指令文件</li><li><code>opencode</code> 进入交互界面</li><li><code>/init</code> 生成根级 AGENTS.md</li><li><code>/init-deep</code> 可选：复杂项目生成分层 AGENTS.md</li><li><code>/opsx:explore</code> 先理解现状和风险</li></ol></div>
+              <div class="recipe"><h3>复杂 Bug → 稳定修复</h3><ol><li><code>/diagnose</code> 复现和定位</li><li><code>/zoom-out</code> 看系统边界</li><li><code>/tdd</code> 固定预期行为</li><li><code>/opsx:verify</code> 对照规格检查</li><li><code>openspec validate --all --json</code> 输出机器可读验证结果</li></ol></div>
+              <div class="recipe"><h3>长任务 → 收尾交接</h3><ol><li><code>/opsx:verify</code> 查规格一致性</li><li><code>/opsx:sync</code> 同步 delta spec 到主规格</li><li><code>/opsx:archive</code> 归档变更</li><li><code>/handoff</code> 生成交接材料</li><li><code>/export</code> 保存会话证据</li></ol></div>
+            </div>
+          </div>
+
+          <div class="guide-section split-section">
+            <div>
+              <div class="section-head">
+                <h2>使用边界</h2>
+              </div>
+              <table class="compact-table">
+                <thead><tr><th>误区</th><th>正确做法</th></tr></thead>
+                <tbody>
+                  <tr><td>需求不清就 <code>/opsx:apply</code></td><td>先 <code>/grill-with-docs</code> 或 <code>/opsx:explore</code>。</td></tr>
+                  <tr><td>把 <code>/init</code> 当项目理解</td><td><code>/init</code> 只建立基础项目入口；复杂老项目继续用 <code>/opsx:explore</code> 或 <code>/zoom-out</code>。</td></tr>
+                  <tr><td>只看测试通过</td><td>用 <code>/opsx:verify</code> 和 <code>openspec validate --all --json</code> 对照规格验收。</td></tr>
+                  <tr><td>让 Skills 接管完整流程</td><td>流程用 OpenSpec 控制，Skills 只提升节点质量。</td></tr>
+                  <tr><td>交接只写结果</td><td>用 <code>/handoff</code>、<code>/compact</code>、<code>/export</code> 保留上下文。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div class="section-head">
+                <h2>来源口径</h2>
+              </div>
+              <div class="source-stack">
+                <div class="doc-card"><h3>官方 / 项目来源</h3><p>OpenCode 官方命令与插件文档、OpenSpec / OPSX CLI 与自定义文档、mattpocock/skills 仓库、Superpowers 仓库、Oh My OpenAgent / oh-my-opencode 文档与 OpenCode 安装说明。</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const phases = [
+      {
+        id: 'all', code: 'ALL', name: '全部阶段', short: '查看完整指令库',
+        input: '任意开发状态。', output: '完整命令列表。', gate: '通过层级、关键词继续缩小范围。'
+      },
+      {
+        id: 'bootstrap', code: '01', name: '初始化上下文', short: '让 Agent 先知道项目怎么跑、文档在哪、规则是什么。',
+        input: '已有代码库或新项目目录。', output: '项目上下文、技能配置、可执行环境信息。', gate: '没有初始化，不进入需求和执行。'
+      },
+      {
+        id: 'discovery', code: '02', name: '探索与追问', short: '把模糊想法逼成可讨论的问题边界。',
+        input: '一句想法、一个 Bug、一个旧模块、一个含混需求。', output: '现状判断、问题边界、风险、缺失信息。', gate: '问题没定义清楚，不写 PRD。'
+      },
+      {
+        id: 'requirement', code: '03', name: '需求与 PRD', short: '把已知上下文变成产品目标、角色、范围和验收。',
+        input: '已经澄清过的需求上下文。', output: 'PRD、proposal、验收标准。', gate: 'PRD 不回答“怎么验收”，不能拆任务。'
+      },
+      {
+        id: 'planning', code: '04', name: '规格与任务拆解', short: '把目标拆成可执行、可验证、可领取的工程任务。',
+        input: 'PRD、proposal、已有规格。', output: 'spec/design/tasks/issues、任务合约。', gate: '任务合约没冻结，不允许 apply。'
+      },
+      {
+        id: 'implementation', code: '05', name: '编码执行', short: '只按冻结任务做最小改动，不在执行中重写需求。',
+        input: '冻结后的 tasks.md / issue / spec。', output: '代码 diff、测试结果、执行记录。', gate: '执行阶段发现需求缺口，返回规划阶段。'
+      },
+      {
+        id: 'debug', code: '06', name: '诊断修复', short: '复现、缩小、假设、插桩、修复、回归。',
+        input: '失败日志、截图、错误报告、性能异常。', output: '根因判断、修复方案、回归测试。', gate: '没有可复现证据，不让 Agent 猜修。'
+      },
+      {
+        id: 'verification', code: '07', name: '验证与审查', short: '对照需求、任务、diff、测试做一致性检查。',
+        input: '代码 diff、测试结果、规格文档。', output: '验证结论、漏项、风险、是否可合并。', gate: '没通过 verify，不归档。'
+      },
+      {
+        id: 'archive', code: '08', name: '同步与归档', short: '把已完成变更并入长期规格，保留审计链路。',
+        input: '通过验证的变更、规格 delta、会话导出或 PR 记录。', output: '主规格更新、归档记录、历史可追溯。', gate: '冲突未理解，不批量归档。'
+      },
+      {
+        id: 'handoff', code: '09', name: '交接与沉淀', short: '压缩上下文，沉淀经验，让下一轮不从零开始。',
+        input: '长会话、阶段性结果、未决问题、复盘材料。', output: 'handoff 文档、session 导出、可复用 skill。', gate: '只交接结论不交接约束，等于丢上下文。'
+      }
+    ];
+
+    const commands = [
+      {
+        cmd: 'npm install -g @fission-ai/openspec@latest', layer: 'openspec', source: 'OpenSpec CLI', status: '官方安装', phases: ['bootstrap'],
+        scene: '安装或升级 OpenSpec CLI，为项目初始化和更新指令文件做准备。',
+        use: '新机器第一次配置、OpenSpec 版本升级、团队统一工具版本时。',
+        input: 'Node.js 环境和终端。', output: '全局可用的 openspec 命令。',
+        avoid: '不要在不了解团队版本要求时随意升级生产项目机器；先确认团队使用的 OpenSpec 版本。',
+        tags: ['安装', 'CLI', '初始化']
+      },
+      {
+        cmd: 'openspec init --tools opencode', layer: 'openspec', source: 'OpenSpec CLI', status: '官方初始化', phases: ['bootstrap'],
+        scene: '初始化 openspec 目录，并非交互式绑定 OpenCode 工具配置。',
+        use: '每个 repo 第一次接入 OpenSpec + OpenCode 时。',
+        input: '项目根目录。', output: 'openspec/ 目录、config.yaml、OpenCode 可用的 OPSX 指令文件。',
+        avoid: '不要只运行 openspec init 却忘记绑定工具；否则 OpenCode 里可能看不到对应 slash commands。',
+        tags: ['OpenSpec', 'OpenCode', '工具绑定']
+      },
+      {
+        cmd: 'openspec update', layer: 'openspec', source: 'OpenSpec CLI', status: '官方更新', phases: ['bootstrap', 'archive'],
+        scene: '重新生成 AI 工具配置和指令文件，确保最新 workflows 生效。',
+        use: '升级 OpenSpec、调整 profile/workflows/delivery、发现 OpenCode 里指令不完整时。',
+        input: '已初始化过的项目目录。', output: '刷新后的工具指令、skills 或配置文件。',
+        avoid: '不要改了全局 profile 却不 update；配置不会自动同步到项目文件。',
+        tags: ['更新', '指令刷新', '工具同步']
+      },
+      {
+        cmd: 'opencode', layer: 'opencode', source: 'OpenCode CLI', status: '官方启动', phases: ['bootstrap'],
+        scene: '从项目根目录启动 OpenCode 交互界面。',
+        use: '初始化完成后进入 TUI，执行 /init、/opsx:*、skills 等命令。',
+        input: '项目根目录和可用模型配置。', output: 'OpenCode 交互会话。',
+        avoid: '不要在错误目录启动；Agent 的上下文和文件访问会偏掉。',
+        tags: ['启动', 'TUI', '交互界面']
+      },
+      {
+        cmd: '/connect', layer: 'opencode', source: 'OpenCode', status: '官方配置', phases: ['bootstrap'],
+        scene: '在 OpenCode TUI 内连接模型提供方或配置访问凭据。',
+        use: '首次使用 OpenCode、模型不可用、需要切换 provider 时。',
+        input: 'OpenCode 会话和模型服务凭据。', output: '可用模型连接。',
+        avoid: '不要把模型连接问题误判成指令问题；先确认 provider 和模型配置。',
+        tags: ['模型配置', 'provider', '连接']
+      },
+      {
+        cmd: 'openspec config profile', layer: 'ext', source: 'OpenSpec Extension', status: '官方配置', phases: ['bootstrap', 'planning'],
+        scene: '配置 OpenSpec 的 delivery 和 workflows，决定 core / expanded 指令是否生成。',
+        use: '需要启用 new、continue、ff、verify、bulk-archive、onboard 等扩展流程时。',
+        input: '团队决定采用的 workflow profile。', output: '更新后的全局 OpenSpec profile。',
+        avoid: '不要只改 profile 不运行 openspec update；项目内命令不会自动刷新。',
+        tags: ['profile', 'expanded workflows', '配置']
+      },
+      {
+        cmd: 'openspec schema fork spec-driven my-workflow', layer: 'ext', source: 'OpenSpec Extension', status: '官方扩展', phases: ['bootstrap', 'planning'],
+        scene: '复制默认 spec-driven schema，改成团队自己的 artifact 流程。',
+        use: '默认 proposal/spec/design/tasks 不能覆盖团队真实流程，需要增加 artifact 或模板约束时。',
+        input: '默认 schema 和目标 workflow 名称。', output: 'openspec/schemas/my-workflow/ 下的 schema.yaml 与模板。',
+        avoid: '不要为了显得专业而 fork schema；只有默认 proposal/spec/design/tasks 不够用时才做。',
+        tags: ['schema', '流程定制', '模板']
+      },
+      {
+        cmd: 'openspec schema validate my-workflow', layer: 'ext', source: 'OpenSpec Extension', status: '官方校验', phases: ['verification'],
+        scene: '校验自定义 schema 的结构、模板和依赖关系。',
+        use: '修改 schema.yaml 或 templates 后，准备让团队使用前。',
+        input: '项目内自定义 schema。', output: 'schema 是否有效的校验结果。',
+        avoid: '不要未经校验就让 Agent 基于自定义 schema 跑任务；流程错误会污染后续工件。',
+        tags: ['schema', '校验', '自定义流程']
+      },
+      {
+        cmd: 'opencode.json plugin[]', layer: 'ext', source: 'OpenCode Plugin', status: '官方扩展', phases: ['bootstrap', 'implementation', 'verification'],
+        scene: '通过 opencode.json 加载 npm 插件，扩展 OpenCode 运行时行为。',
+        use: '需要日志、通知、权限、外部服务集成、执行过程回写时。',
+        input: 'opencode.json 中的 plugin 数组。', output: '启动时加载的 OpenCode 插件能力。',
+        avoid: '不要把运行监控、状态回写都写进 prompt；这些应该走 plugin/hook。',
+        tags: ['plugin', 'hook', '运行时扩展']
+      },
+      {
+        cmd: 'opencode.json plugin: superpowers@git+https://github.com/obra/superpowers.git', layer: 'ext', source: 'Superpowers', status: '可选扩展', phases: ['bootstrap', 'discovery', 'planning', 'implementation', 'verification'],
+        scene: '通过 OpenCode plugin 安装 Superpowers，注册一组可组合的 agent skills。',
+        use: '评估更完整的 agent 工程方法论、对照 mattpocock/skills、准备设计自研 skills 体系时。',
+        input: 'opencode.json、可联网安装环境、低风险试点 repo。', output: 'Superpowers skills 在 OpenCode 中可被调用。',
+        avoid: '不要和 mattpocock/skills 全量混用；先在非核心项目验证哪些技能真正提升结果质量。',
+        tags: ['Superpowers', 'skills', 'OpenCode plugin', '可选扩展']
+      },
+      {
+        cmd: '.opencode/plugins/*.ts', layer: 'ext', source: 'OpenCode Plugin', status: '官方扩展', phases: ['bootstrap', 'implementation', 'verification'],
+        scene: '把项目级插件放进 .opencode/plugins/，随项目启动自动加载。',
+        use: '不同项目需要不同日志、权限、通知或状态记录逻辑时。',
+        input: '项目级 TypeScript / JavaScript 插件文件。', output: '项目专属 OpenCode runtime hook。',
+        avoid: '不要把所有项目共用规则塞进单个项目插件；通用规则应放全局插件或共享包。',
+        tags: ['项目插件', 'hook', '可观测']
+      },
+      {
+        cmd: 'openspec validate --all --json', layer: 'openspec', source: 'OpenSpec CLI', status: '官方验证', phases: ['verification'],
+        scene: '以结构化 JSON 形式校验所有 changes 和 specs，适合 CI 或外部自动检查调用。',
+        use: '归档前、PR gate、外部主控需要机器可读结果时。',
+        input: 'openspec changes/specs。', output: '机器可读的验证结果。',
+        avoid: '不要只在人工会话里看结果；门禁最好使用 JSON 输出接入自动流程。',
+        tags: ['CI', 'JSON', '验证门禁']
+      },
+      {
+        cmd: 'openspec status --change add-feature --json', layer: 'openspec', source: 'OpenSpec CLI', status: '官方状态', phases: ['planning', 'verification'],
+        scene: '查看某个 change 的 artifact 完成状态，适合 Agent 或外部编排器判断下一步。',
+        use: '外部主控或 CI 需要判断当前 change 是否能进入 apply 或 verify 时。',
+        input: 'change 名称。', output: 'artifact 状态、缺失依赖、apply 需要的工件。',
+        avoid: '不要靠人工记忆判断进度；状态应可读、可检查、可回放。',
+        tags: ['状态', 'JSON', '编排']
+      },
+      {
+        cmd: '/init', layer: 'opencode', source: 'OpenCode', status: '官方', phases: ['bootstrap'],
+        scene: '初始化当前项目，生成或更新 AGENTS.md / 项目说明，让 Agent 获取基础上下文。',
+        use: '第一次进入 repo、老项目接入、需要让 OpenCode 知道项目结构和运行方式。',
+        input: '代码库根目录。', output: '项目级上下文文件或初始化建议。',
+        avoid: '不要把 /init 当需求分析。它只是建立项目入口，不会替你判断产品目标。',
+        tags: ['初始化', '上下文', 'repo']
+      },
+      {
+        cmd: '/help', layer: 'opencode', source: 'OpenCode', status: '官方', phases: ['bootstrap'],
+        scene: '查看当前 OpenCode 可用命令。',
+        use: '团队成员不确定当前环境装了哪些命令时。',
+        input: 'OpenCode 会话。', output: '本地可用命令列表。',
+        avoid: '不要用记忆代替本地检查；不同机器和版本可能不一样。',
+        tags: ['帮助', '本地命令']
+      },
+      {
+        cmd: '/models', layer: 'opencode', source: 'OpenCode', status: '官方', phases: ['bootstrap'],
+        scene: '查看或切换当前可用模型。',
+        use: '需要在规划、执行、诊断阶段选择不同模型能力时。',
+        input: 'OpenCode 会话。', output: '模型选择。',
+        avoid: '不要把模型切换当流程治理。模型更强也挡不住需求不清。',
+        tags: ['模型', '配置']
+      },
+      {
+        cmd: '/compact', layer: 'opencode', source: 'OpenCode', status: '官方', phases: ['handoff'],
+        scene: '压缩当前上下文，降低会话过长导致的漂移。',
+        use: '长任务中段、上下文接近上限、准备继续同一任务时。',
+        input: '当前会话上下文。', output: '压缩后的工作上下文。',
+        avoid: '不要在关键决策没记录时压缩；压缩会丢细节。先 handoff 或导出。',
+        tags: ['上下文压缩', '长会话']
+      },
+      {
+        cmd: '/sessions', layer: 'opencode', source: 'OpenCode', status: '官方', phases: ['handoff'],
+        scene: '查看和切换历史会话。',
+        use: '找回历史上下文、对比不同任务执行记录。',
+        input: 'OpenCode 本地会话记录。', output: '可恢复的会话入口。',
+        avoid: '不要把历史会话当长期知识库；关键结论要沉淀到文档。',
+        tags: ['会话', '历史']
+      },
+      {
+        cmd: '/undo', layer: 'opencode', source: 'OpenCode', status: '官方', phases: ['implementation', 'debug'],
+        scene: '撤销上一轮改动。',
+        use: 'Agent 改错方向、误改文件、验证失败后需要回退。',
+        input: '最近一次工具执行或代码修改。', output: '回退后的工作区。',
+        avoid: '不要在没看 diff 前连续撤销；先确认撤销范围。',
+        tags: ['撤销', '回滚']
+      },
+      {
+        cmd: '/redo', layer: 'opencode', source: 'OpenCode', status: '官方', phases: ['implementation', 'debug'],
+        scene: '恢复刚刚撤销的改动。',
+        use: '撤销后发现原改动仍有价值，需要恢复。',
+        input: '已撤销的最近改动。', output: '恢复后的工作区。',
+        avoid: '不要用 redo 反复试错；真正不确定时应该回到诊断。',
+        tags: ['恢复', '回滚']
+      },
+      {
+        cmd: '/export', layer: 'opencode', source: 'OpenCode', status: '官方', phases: ['handoff', 'archive'],
+        scene: '导出当前会话或结果，方便外部审查和沉淀。',
+        use: '阶段结束、交接给其他人、保留执行证据。',
+        input: '当前会话。', output: '可保存的会话记录。',
+        avoid: '不要只导出聊天；关键改动和测试结果也要在 PR 或 handoff 中说明。',
+        tags: ['导出', '交接']
+      },
+      {
+        cmd: '/details', layer: 'opencode', source: 'OpenCode', status: '官方', phases: ['debug', 'verification'],
+        scene: '查看当前会话、模型、token、运行细节等信息。',
+        use: '排查为什么上下文不足、模型不对、运行异常。',
+        input: '当前 OpenCode 会话。', output: '运行和上下文状态。',
+        avoid: '不要把 details 当质量验证；它只说明运行状态，不说明需求是否完成。',
+        tags: ['运行状态', '诊断']
+      },
+      {
+        cmd: '/share', layer: 'opencode', source: 'OpenCode', status: '官方', phases: ['handoff'],
+        scene: '分享当前会话或结果。',
+        use: '需要把执行过程给团队成员看时。',
+        input: '当前会话。', output: '可分享内容。',
+        avoid: '不要分享包含敏感密钥、客户数据、内部隐私的会话。',
+        tags: ['分享', '协作']
+      },
+      {
+        cmd: '/opsx:explore', layer: 'openspec', source: 'OpenSpec', status: '官方 core', phases: ['discovery'],
+        scene: '探索现状、梳理问题、给出方案方向，不直接改代码。',
+        use: '老项目改造、复杂 Bug、需求还不清、需要先读代码和现有规格。',
+        input: '问题描述、相关模块、已有代码库。', output: '现状分析、候选路径、风险和未知项。',
+        avoid: '不要在已经明确要做什么时反复 explore；会拖慢执行。',
+        tags: ['探索', '现状分析', '老项目']
+      },
+      {
+        cmd: '/opsx:propose', layer: 'openspec', source: 'OpenSpec', status: '官方 core', phases: ['requirement', 'planning'],
+        scene: '创建一个 change，并一次性生成核心规划工件。',
+        use: '中小功能、需求边界清楚、希望快速进入实现前准备。',
+        input: '清楚的问题、目标、范围和验收。', output: 'proposal/spec/tasks 等变更工件。',
+        avoid: '不要用于大而模糊的问题；它会把不清楚的东西包装成貌似完整。',
+        tags: ['变更', 'proposal', 'tasks']
+      },
+      {
+        cmd: '/opsx:new', layer: 'openspec', source: 'OpenSpec', status: '官方 expanded', phases: ['planning'],
+        scene: '只创建变更脚手架，后续逐步生成工件。',
+        use: '复杂功能、需要逐步审查 proposal/spec/design/tasks。',
+        input: '变更名称、目标、初步范围。', output: 'change 目录和基础结构。',
+        avoid: '如果只是小改动，没必要过度拆流程。',
+        tags: ['脚手架', '复杂变更']
+      },
+      {
+        cmd: '/opsx:continue', layer: 'openspec', source: 'OpenSpec', status: '官方 expanded', phases: ['planning'],
+        scene: '按依赖关系生成下一个工件。',
+        use: '想每一步都确认，再推进到下一个工件。',
+        input: '已有 change 工件。', output: '下一个 proposal/spec/design/tasks 工件。',
+        avoid: '不要不看生成内容就连续 continue；那和 ff 没区别。',
+        tags: ['逐步生成', '审查']
+      },
+      {
+        cmd: '/opsx:ff', layer: 'openspec', source: 'OpenSpec', status: '官方 expanded', phases: ['planning'],
+        scene: 'Fast-forward，一次性生成所有规划工件。',
+        use: '小到中等功能，目标、边界、验收已经明确。',
+        input: '边界清楚的需求。', output: '完整规划工件。',
+        avoid: '不要用于探索型任务、跨模块重构、组织还没达成共识的需求。',
+        tags: ['快速生成', '规划']
+      },
+      {
+        cmd: '/opsx:apply', layer: 'openspec', source: 'OpenSpec', status: '官方 core', phases: ['implementation'],
+        scene: '读取 tasks.md，逐项实现代码并勾选完成项。',
+        use: '任务合约冻结后进入编码执行。',
+        input: '冻结后的 tasks.md。', output: '代码改动、已完成任务勾选。',
+        avoid: '不要允许它补需求、改验收标准、重写目标。执行阶段不是需求阶段。',
+        tags: ['实现', '执行', 'tasks.md']
+      },
+      {
+        cmd: '/opsx:verify', layer: 'openspec', source: 'OpenSpec', status: '官方 expanded', phases: ['verification'],
+        scene: '验证实现是否匹配工件，检查完整性、正确性、一致性。',
+        use: '归档前、合并前、怀疑 Agent 漏做或偏离时。',
+        input: '实现结果、spec、tasks、测试结果。', output: '一致性验证结论。',
+        avoid: '不要用人工感觉替代 verify；AI 开发必须有证据链。',
+        tags: ['验证', '一致性', '质量门禁']
+      },
+      {
+        cmd: '/opsx:sync', layer: 'openspec', source: 'OpenSpec', status: '官方 core', phases: ['archive'],
+        scene: '把变更中的 delta spec 合并回主规格。',
+        use: '长期变更、并行变更、归档前同步规格。',
+        input: '通过验证的 delta spec。', output: '更新后的主规格。',
+        avoid: '不要手工复制粘贴 spec，容易破坏历史和场景结构。',
+        tags: ['同步', '规格']
+      },
+      {
+        cmd: '/opsx:archive', layer: 'openspec', source: 'OpenSpec', status: '官方 core', phases: ['archive'],
+        scene: '完成变更收尾，归档 change，保留审计记录。',
+        use: '任务完成、验证通过、规格同步后。',
+        input: '已完成且通过验证的 change。', output: '归档记录。',
+        avoid: '不要把 archive 当删除；它是审计链路，不是清理垃圾。',
+        tags: ['归档', '审计']
+      },
+      {
+        cmd: '/opsx:bulk-archive', layer: 'openspec', source: 'OpenSpec', status: '官方 expanded', phases: ['archive'],
+        scene: '批量归档多个变更，并处理规格冲突。',
+        use: '多个并行小变更完成后统一收尾。',
+        input: '多个完成状态的 change。', output: '批量归档结果和冲突提示。',
+        avoid: '不要在冲突未理解时批量归档；先看冲突影响。',
+        tags: ['批量', '归档']
+      },
+      {
+        cmd: '/opsx:onboard', layer: 'openspec', source: 'OpenSpec', status: '官方 expanded', phases: ['bootstrap'],
+        scene: '用真实代码库引导体验完整 OpenSpec 流程。',
+        use: '团队第一次学习、给新人演示流程。',
+        input: '一个安全的小型改动机会。', output: '完整流程体验。',
+        avoid: '不要在生产大改动上当教程跑；选小而安全的机会点。',
+        tags: ['培训', '流程演示']
+      },
+      {
+        cmd: 'bunx oh-my-openagent install', layer: 'ext', source: 'Oh My OpenAgent', status: '插件安装', phases: ['bootstrap'],
+        scene: '安装并配置 Oh My OpenAgent / legacy oh-my-opencode 插件，让 OpenCode 获得更强的多代理、深度初始化和连续执行能力。',
+        use: '团队准备评估 /init-deep、/refactor、/start-work、/stop-continuation 等插件指令前。',
+        input: '已安装 OpenCode、可用模型配置、项目或用户级配置位置。', output: 'oh-my-openagent / oh-my-opencode 配置文件与可用插件命令。',
+        avoid: '不要默认在所有生产项目启用。它会改变 OpenCode 行为方式，应先在低风险 repo 试跑。',
+        tags: ['插件安装', 'Oh My OpenAgent', 'oh-my-opencode']
+      },
+      {
+        cmd: '/init-deep', layer: 'ext', source: 'Oh My OpenAgent', status: '插件指令', phases: ['bootstrap'],
+        scene: '深度分析代码库，并在多层目录生成 AGENTS.md，让不同目录拥有更贴近局部代码的上下文。',
+        use: '老项目、monorepo、目录结构复杂、单个根 AGENTS.md 不足以描述局部规则时。',
+        input: '已安装 Oh My OpenAgent / oh-my-opencode 的 OpenCode 会话；项目根目录。', output: '根目录和关键子目录下的 AGENTS.md。',
+        avoid: '不要和 OpenCode 原生 /init 混为一谈；没有安装插件时不会存在。已有 AGENTS.md 时先确认是更新还是重建。',
+        tags: ['深度初始化', 'AGENTS.md', 'monorepo']
+      },
+      {
+        cmd: '/stop-continuation', layer: 'ext', source: 'Oh My OpenAgent', status: '插件指令', phases: ['implementation', 'debug'],
+        scene: '停止当前会话中的自动续跑机制，让多步执行、todo continuation、loop 状态停下来。',
+        use: 'Agent 已经开始沿错误方向继续执行，或你要人工接管当前多步工作流时。',
+        input: '正在运行或刚运行过 Oh My OpenAgent 连续执行 / loop / task 机制的会话。', output: '当前连续执行机制被中断，控制权回到用户。',
+        avoid: '不要把它当通用撤销。它停止继续执行，不等于回滚已写入的代码；代码回滚仍需看 diff / git。',
+        tags: ['停止', '连续执行', '安全中断']
+      },
+      {
+        cmd: '/refactor', layer: 'ext', source: 'Oh My OpenAgent', status: '插件指令', phases: ['discovery', 'planning', 'implementation'],
+        scene: '调用插件的重构工作流，结合 LSP、AST-grep、架构分析和测试验证来做较安全的重构。',
+        use: '明确要调整代码结构、命名、模块边界或迁移 API，且目标是不改变外部行为。',
+        input: '重构目标，例如文件、模块、类、API 或具体描述；可带 scope / strategy 参数。', output: '影响面分析、重构计划、逐步代码修改和验证结果。',
+        avoid: '不要把 bugfix 或新功能伪装成 refactor。重构的前提是不改变可观察行为；测试覆盖不足时尤其要保守。',
+        tags: ['重构', 'LSP', 'AST-grep']
+      },
+      {
+        cmd: '/start-work', layer: 'ext', source: 'Oh My OpenAgent', status: '插件指令', phases: ['planning', 'implementation'],
+        scene: '调用 Prometheus 规划后的执行编排，让插件基于已确认计划推进复杂任务。',
+        use: '任务复杂、需要先访谈澄清范围、再进入多代理执行时。',
+        input: '已通过 Prometheus / planning mode 形成的计划，或明确任务目标与边界。', output: '执行计划进入落地阶段，并触发后续 agent 协作。',
+        avoid: '不要在需求不清、没有隔离分支、没有停止机制时直接开启长任务执行。',
+        tags: ['Prometheus', '规划执行', '多代理']
+      },
+      {
+        cmd: '/ulw-loop', layer: 'ext', source: 'Oh My OpenAgent', status: '插件指令', phases: ['implementation', 'debug'],
+        scene: '启动 ultrawork / loop 类连续推进，让 Agent 持续执行、验证和修复。',
+        use: '低风险任务、已有明确目标、希望 Agent 多轮自主推进时。',
+        input: '清晰任务目标、可运行测试、独立分支。', output: '多轮执行记录、代码修改、验证结果。',
+        avoid: '不要在核心生产分支或需求不清时使用；连续执行必须配合 /stop-continuation 和 git diff 审查。',
+        tags: ['loop', 'ultrawork', '连续执行']
+      },
+      {
+        cmd: '/ralph-loop', layer: 'ext', source: 'Oh My OpenAgent', status: '插件指令', phases: ['implementation', 'debug'],
+        scene: '启动 Ralph continuation engine，让 Agent 按任务链继续推进。',
+        use: '需要插件的连续执行机制接管重复执行、检查、修复循环时。',
+        input: '明确任务、可恢复的工作区状态、隔离分支。', output: 'Ralph loop 执行结果和中间状态。',
+        avoid: '不要把它当普通命令。loop 类能力会持续推进，必须知道如何 cancel / stop。',
+        tags: ['Ralph', 'continuation', 'loop']
+      },
+      {
+        cmd: '/cancel-ralph', layer: 'ext', source: 'Oh My OpenAgent', status: '插件指令', phases: ['debug', 'implementation'],
+        scene: '取消正在运行或排队的 Ralph loop。',
+        use: 'Ralph loop 方向不对、任务已不需要继续、或要人工接管时。',
+        input: '正在运行或刚触发过 Ralph loop 的会话。', output: 'Ralph loop 被取消，用户重新控制后续动作。',
+        avoid: '不要把 cancel 当回滚；已产生的 diff 和命令副作用仍要单独处理。',
+        tags: ['取消', 'Ralph', '安全中断']
+      },
+      {
+        cmd: '/handoff', layer: 'ext', source: 'Oh My OpenAgent / mattpocock/skills', status: '同名指令', phases: ['handoff'],
+        scene: '生成交接上下文。该命令在 Oh My OpenAgent 和 skills 体系中都可能出现，实际行为以当前 /help 解析结果为准。',
+        use: '长任务阶段性结束、准备换 Agent / 换人 / 换会话时。',
+        input: '当前会话、计划、diff、验证结果、未决问题。', output: '下一轮可接续的交接材料。',
+        avoid: '不要只交接结论；同名命令来源不同，必须先用 /help 确认当前环境实际绑定。',
+        tags: ['交接', '同名命令', '上下文压缩']
+      },
+      {
+        cmd: '/setup-matt-pocock-skills', layer: 'skill', source: 'mattpocock/skills', status: '技能', phases: ['bootstrap'],
+        scene: '为 repo 配置 issue tracker、triage labels、domain docs 等技能依赖信息。',
+        use: '第一次使用 to-prd、to-issues、triage、diagnose、tdd、架构类技能前。',
+        input: 'repo、文档位置、issue 系统、标签规则。', output: 'skills 可读取的配置上下文。',
+        avoid: '不要跳过。否则后续 skill 不知道 issue、标签、文档位置。',
+        tags: ['初始化', 'skills', 'docs/agents']
+      },
+      {
+        cmd: '/grill-with-docs', layer: 'skill', source: 'mattpocock/skills', status: '技能', phases: ['discovery'],
+        scene: '结合代码库文档追问计划、术语、边界，并更新 CONTEXT.md / ADR。',
+        use: '需求未清、概念混乱、领域语言不统一。',
+        input: '需求想法、项目文档、代码上下文。', output: '被追问后的明确问题和文档补充。',
+        avoid: '不要把它当执行工具；它的价值是把模糊需求逼清楚。',
+        tags: ['追问', '领域模型', 'ADR']
+      },
+      {
+        cmd: '/grill-me', layer: 'skill', source: 'mattpocock/skills', status: '技能', phases: ['discovery'],
+        scene: '不依赖代码文档，对计划或设计进行高强度追问。',
+        use: '非代码方案、产品想法、流程设计。',
+        input: '计划草稿或想法。', output: '关键追问、漏洞、需要补充的信息。',
+        avoid: '代码项目里优先用 grill-with-docs，否则容易脱离现有系统。',
+        tags: ['追问', '计划']
+      },
+      {
+        cmd: '/to-prd', layer: 'skill', source: 'mattpocock/skills', status: '技能', phases: ['requirement'],
+        scene: '把当前对话和代码上下文合成为 PRD，并提交为 issue。',
+        use: '上下文已经足够，需要形成产品需求文档。',
+        input: '澄清后的需求上下文。', output: 'PRD / issue 草案。',
+        avoid: '它不会重新采访用户；信息不够时先 grill，不要硬生成 PRD。',
+        tags: ['PRD', '需求文档']
+      },
+      {
+        cmd: '/to-issues', layer: 'skill', source: 'mattpocock/skills', status: '技能', phases: ['planning'],
+        scene: '把计划、规格或 PRD 拆成可独立领取的 issues。',
+        use: '需要从 PRD 进入工程任务拆解。',
+        input: 'PRD、proposal、spec。', output: '可执行 issue 列表。',
+        avoid: '不要拆成横向技术层任务；优先按用户可验证的 vertical slice。',
+        tags: ['Issue', '任务拆解']
+      },
+      {
+        cmd: '/triage', layer: 'skill', source: 'mattpocock/skills', status: '技能', phases: ['planning'],
+        scene: '用状态机方式处理 issues，并应用 triage labels。',
+        use: '维护 backlog、判断 issue 是否可执行。',
+        input: 'issue 列表和标签规则。', output: '状态标签、优先级、是否可执行判断。',
+        avoid: '不要把所有 issue 都推进开发；先筛掉缺信息和不该做的。',
+        tags: ['Issue', '分诊']
+      },
+      {
+        cmd: '/tdd', layer: 'skill', source: 'mattpocock/skills', status: '技能', phases: ['implementation', 'debug', 'verification'],
+        scene: '按 red-green-refactor 循环实现功能或修 Bug。',
+        use: '可测试功能、Bug 修复、需要控制回归风险。',
+        input: '验收标准、预期行为、测试入口。', output: '测试、实现、重构后的代码。',
+        avoid: '不要在没有验收标准时写测试；测试会固化错误目标。',
+        tags: ['测试', '实现']
+      },
+      {
+        cmd: '/diagnose', layer: 'skill', source: 'mattpocock/skills', status: '技能', phases: ['debug'],
+        scene: '纪律化诊断：复现、最小化、假设、插桩、修复、回归测试。',
+        use: '复杂 Bug、性能退化、间歇性问题。',
+        input: '错误日志、失败步骤、截图、复现路径。', output: '根因、修复、回归测试。',
+        avoid: '不要让 Agent 先改代码再解释；先建立可复现证据。',
+        tags: ['Bug', '性能', '诊断']
+      },
+      {
+        cmd: '/zoom-out', layer: 'skill', source: 'mattpocock/skills', status: '技能', phases: ['discovery', 'debug'],
+        scene: '让 Agent 跳出局部代码，从系统上下文解释当前区域。',
+        use: '看不懂模块、担心局部最优、重构前。',
+        input: '目标模块或一段代码。', output: '系统级解释、边界、依赖关系。',
+        avoid: '不要把 zoom-out 当架构改造；它是理解，不是改动。',
+        tags: ['架构理解', '上下文']
+      },
+      {
+        cmd: '/improve-codebase-architecture', layer: 'skill', source: 'mattpocock/skills', status: '技能', phases: ['discovery', 'planning'],
+        scene: '基于领域语言和 ADR 找代码库架构加深机会。',
+        use: '代码开始泥球化、模块边界混乱、长期维护成本上升。',
+        input: '代码结构、领域术语、ADR 或历史决策。', output: '架构改善建议和候选任务。',
+        avoid: '不要在业务需求还没稳定时大重构；先明确价值和风险。',
+        tags: ['架构', '重构']
+      },
+      {
+        cmd: '/prototype', layer: 'skill', source: 'mattpocock/skills', status: '技能', phases: ['discovery', 'requirement'],
+        scene: '构建可丢弃原型，用于验证状态逻辑或 UI 方向。',
+        use: '设计方案不确定、业务状态机不清楚、需要多方案比较。',
+        input: '设计想法、业务状态、关键交互。', output: '可丢弃原型或实验代码。',
+        avoid: '不要把 prototype 直接当生产实现；它的使命是降低认知风险。',
+        tags: ['原型', 'UI', '验证']
+      },
+      {
+        cmd: '/write-a-skill', layer: 'skill', source: 'mattpocock/skills', status: '技能', phases: ['handoff', 'bootstrap'],
+        scene: '创建新的 skill，遵循小型化、渐进上下文、可复用结构。',
+        use: '某套流程重复出现，值得固化成技能。',
+        input: '可重复流程、触发条件、输入输出、示例。', output: '新的 skill 草案。',
+        avoid: '不要把长篇 SOP 直接塞进 skill；skill 要小、明确触发、可测试。',
+        tags: ['技能沉淀', '复用']
+      }
+    ];
+
+    const commandDetails = {
+      'openspec init --tools opencode': {
+        what: [
+          '初始化 OpenSpec 项目目录，并把 OpenCode 作为目标工具绑定。',
+          '会根据当前 profile / delivery 生成 OpenCode 可识别的 OPSX 指令文件。',
+          '这是“指令为什么会出现在 OpenCode 里”的前置步骤，不是可选装饰。'
+        ],
+        precheck: [
+          '在项目根目录执行。',
+          '确认 Node.js 与 OpenSpec CLI 已安装。',
+          '确认团队决定使用 core 还是 expanded workflow；不确定时先用 core。'
+        ],
+        after: [
+          '检查 openspec/ 是否生成。',
+          '进入 OpenCode 后用 /help 确认 /opsx:* 指令是否出现。',
+          '如果缺指令，先运行 openspec update，不要立刻怀疑 OpenCode。'
+        ],
+        pitfalls: [
+          '只执行 openspec init，但没有绑定 --tools opencode，导致 OpenCode 里没有对应 slash command。',
+          '在错误目录初始化，把 openspec/ 放进了父目录或临时目录。',
+          '初始化后没有提交基础配置，团队其他人无法复现。'
+        ]
+      },
+      'openspec update': {
+        what: [
+          '根据当前 OpenSpec profile、workflow、delivery 和工具选择，重新生成工具侧命令 / skills / 配置。',
+          '它解决的是“配置已变，但项目文件还没刷新”的问题。'
+        ],
+        precheck: [
+          '项目已经执行过 openspec init。',
+          '如果刚改过 openspec config profile，必须 update。',
+          '如果升级过 OpenSpec CLI，也建议 update 一次。'
+        ],
+        after: [
+          '用 /help 检查 OpenCode 中实际可用命令。',
+          '检查 .opencode/command 或对应工具目录是否发生预期变化。',
+          '把新增或变化的命令文件纳入版本管理。'
+        ],
+        pitfalls: [
+          '把 update 理解成“更新规格内容”。它更新的是工具配置和指令文件，不是业务 spec。',
+          '改了 profile 后忘记 update，导致团队以为 expanded 指令失效。',
+          '不同成员本地 profile 不一致，生成结果不一致。'
+        ]
+      },
+      '/init': {
+        what: [
+          '让 OpenCode 扫描当前 repo，生成或更新项目级 Agent 上下文。',
+          '通常会形成 AGENTS.md 或类似项目说明，让 Agent 知道项目结构、运行方式和约束。'
+        ],
+        precheck: [
+          '在正确的 repo 根目录启动 opencode。',
+          '项目已有基本构建 / 测试命令，或至少知道入口文件。',
+          '不要把敏感密钥放进会被扫描沉淀的上下文。'
+        ],
+        after: [
+          '检查生成内容是否准确描述项目结构和命令。',
+          '必要时人工补充真实构建、测试、部署和禁改边界。',
+          '老项目建议继续用 /opsx:explore 或 /zoom-out 深挖，不要停在 /init。'
+        ],
+        pitfalls: [
+          '把 /init 当成完整项目理解。它只是入口初始化。',
+          '生成内容未经检查就让 Agent 开始改代码。',
+          '在 monorepo 子目录和根目录混用，导致上下文错位。'
+        ]
+      },
+      '/opsx:explore': {
+        what: [
+          '用于调查、理解、澄清，不创建正式变更闭环，也不直接进入编码。',
+          '适合把“我感觉这里有问题”变成“问题边界、可能方案、未知项”。'
+        ],
+        precheck: [
+          '给出问题背景、相关模块、报错或业务目标。',
+          '明确希望它只分析，不要改代码。',
+          '复杂老项目要允许它先读取代码和现有文档。'
+        ],
+        after: [
+          '得到候选方案、风险、需要补充的信息。',
+          '如果目标清楚，转 /opsx:propose 或 expanded 的 /opsx:new。',
+          '如果发现需求不成立，停止，不要为了流程继续生成工件。'
+        ],
+        pitfalls: [
+          '已经明确的小任务还反复 explore，拖慢执行。',
+          '探索结果没有沉淀，下一轮又从零开始。',
+          '把 explore 结果当最终设计，跳过 proposal / spec。'
+        ]
+      },
+      '/opsx:propose': {
+        what: [
+          '创建一个 change，并生成进入实现前所需的核心规划工件。',
+          '适合 core 快速路径，把需求推进到 proposal / specs / tasks。'
+        ],
+        precheck: [
+          '问题、目标、范围、验收方式已经相对清楚。',
+          '知道这是一个独立 change，而不是多个混在一起的项目。',
+          '大范围重构或模糊需求先 explore / grill。'
+        ],
+        after: [
+          '检查 proposal 是否讲清 intent、scope、approach。',
+          '检查 specs 是否包含可验证场景。',
+          '检查 tasks 是否能按最小垂直切片执行。'
+        ],
+        pitfalls: [
+          '把模糊想法包装成貌似完整的 proposal。',
+          '一个 proposal 承载多个互相独立的目标。',
+          '没有验收场景就进入 /opsx:apply。'
+        ]
+      },
+      '/opsx:new': {
+        what: [
+          '只创建 change 脚手架，不自动补齐全部工件。',
+          '它适合复杂需求，用来控制节奏，避免一次性生成大量不可控内容。'
+        ],
+        precheck: [
+          '已启用 expanded workflow。',
+          '知道 change 名称和大致目标。',
+          '团队希望逐步审查 proposal、spec、design、tasks。'
+        ],
+        after: [
+          '确认 change 目录存在。',
+          '下一步通常用 /opsx:continue 逐步生成，或 /opsx:ff 一次性补齐。',
+          '把复杂变更拆成更小 change，而不是一个 new 里塞全部。'
+        ],
+        pitfalls: [
+          '小改动也用 new 走重流程。',
+          '创建脚手架后长期空置，造成 changes 目录污染。',
+          '不知道下一步该生成什么，说明还没准备好进入规划。'
+        ]
+      },
+      '/opsx:continue': {
+        what: [
+          '根据 artifact 依赖关系，生成当前 change 的下一个工件。',
+          '它是“逐步生成 + 每步审查”的节奏控制器。'
+        ],
+        precheck: [
+          '已存在 change 脚手架或部分工件。',
+          '上一个工件已经人工看过并接受。',
+          '知道当前目标是继续补 proposal、spec、design 还是 tasks。'
+        ],
+        after: [
+          '检查新工件是否和上游工件一致。',
+          '发现目标偏移时回改上游工件，不要硬继续。',
+          '全部工件就绪后再进入 /opsx:apply。'
+        ],
+        pitfalls: [
+          '连续点 continue 但不审查，实际效果等同 /opsx:ff。',
+          '上游 proposal 有问题，继续生成会把错误放大。',
+          '把 continue 当“继续写代码”，它是继续生成工件。'
+        ]
+      },
+      '/opsx:ff': {
+        what: [
+          'Fast-forward，一次性生成规划阶段所需工件。',
+          '适合边界清楚的小到中等变更，用速度换取较少人工分步审查。'
+        ],
+        precheck: [
+          '目标、范围、验收已经明确。',
+          '变更不涉及复杂架构决策或跨团队争议。',
+          '愿意在生成后一次性审查全部工件。'
+        ],
+        after: [
+          '重点检查 spec 场景和 tasks 是否可执行。',
+          '发现设计分歧时，不要直接 apply，先回到 planning。',
+          '必要时拆分为多个 change。'
+        ],
+        pitfalls: [
+          '用在探索型任务上，生成一堆看似完整但方向错误的工件。',
+          '用 ff 逃避人工判断。',
+          '把大重构压成一个快速规划包。'
+        ]
+      },
+      '/opsx:apply': {
+        what: [
+          '读取当前 change 的 tasks，并按任务执行代码修改。',
+          '执行中可能根据实现反馈更新工件，但核心职责是实现，不是重新定义需求。'
+        ],
+        precheck: [
+          'tasks.md 已经冻结，且任务粒度可执行。',
+          'spec / design 足够支撑实现。',
+          '明确允许修改的文件范围和验证命令。'
+        ],
+        after: [
+          '检查任务勾选是否真实对应代码完成。',
+          '运行测试、lint、build 或项目定义的验证命令。',
+          '如果实现暴露需求缺口，回到 specs/tasks 更新，不要偷偷改目标。'
+        ],
+        pitfalls: [
+          '让 apply 一边想需求一边写代码。',
+          '任务没冻结就执行，导致 Agent 自由发挥。',
+          '只看代码有变化，不看是否覆盖全部验收。'
+        ]
+      },
+      '/opsx:verify': {
+        what: [
+          '对照 proposal、specs、design、tasks 和实际实现，检查变更是否真的完成。',
+          '它不是单元测试的替代品，而是“规格一致性 + 完整性”的审查步骤。'
+        ],
+        precheck: [
+          '实现已经完成，至少有可查看 diff。',
+          '测试或构建结果已经可提供。',
+          'specs 和 tasks 没有明显未决项。'
+        ],
+        after: [
+          '得到漏项、偏差、风险或可归档判断。',
+          '未通过时回到 apply / debug / planning，不要直接 archive。',
+          '通过后再考虑 sync / archive。'
+        ],
+        pitfalls: [
+          '把测试通过等同于 verify 通过。测试只证明一部分行为。',
+          'verify 发现 spec 错误却直接改代码，而不是先修正规格。',
+          'core profile 环境里看不到 verify，却以为 OpenSpec 坏了；它属于 expanded workflow。'
+        ]
+      },
+      '/opsx:sync': {
+        what: [
+          '读取 change 里的 delta specs，解析 ADDED / MODIFIED / REMOVED / RENAMED 等区块。',
+          '把这些变更合并进主规格目录 openspec/specs/，保留未被 delta 提到的已有内容。',
+          '它只同步规格，不归档 change；同步后该 change 仍然是 active。'
+        ],
+        precheck: [
+          '确认 delta spec 已经人工看过，且代表最终行为。',
+          '最好先完成 /opsx:verify 或至少确认实现和 spec 一致。',
+          '适合长周期变更、并行变更、想先预览合并结果的场景。'
+        ],
+        after: [
+          '检查 openspec/specs/ 下主规格 diff 是否符合预期。',
+          '运行 openspec validate --all --json 或对应验证命令。',
+          '记住 change 还没 archive；后续仍需 /opsx:archive 收尾。'
+        ],
+        pitfalls: [
+          '把 sync 当 archive。sync 不会移动 change，也不会完成审计收尾。',
+          '快速小改动直接归档时通常不需要手动 sync，archive 会提示是否同步。',
+          '手工复制粘贴 delta 到主规格，容易破坏 requirement / scenario 结构。',
+          '把未验证的 delta sync 到主规格，会污染长期事实源。'
+        ]
+      },
+      '/opsx:archive': {
+        what: [
+          '完成变更收尾，把 change 移到 archive 目录，保留 proposal、specs、design、tasks 等审计记录。',
+          '归档时会检查 artifact 和 task 状态；如果 delta spec 未同步，会提示是否同步。'
+        ],
+        precheck: [
+          '任务已完成或明确知道哪些任务未完成。',
+          '建议先跑 /opsx:verify，尤其是 expanded workflow。',
+          '确认是否需要先手动 /opsx:sync，或让 archive 流程中处理。'
+        ],
+        after: [
+          '检查 change 是否移动到 openspec/changes/archive/YYYY-MM-DD-<name>/。',
+          '检查主规格是否已经包含应有变更。',
+          '保留归档记录，用于后续追溯为什么这么改。'
+        ],
+        pitfalls: [
+          '把 archive 当清理垃圾。它是历史审计，不是删除。',
+          '任务未完成也强行归档，后续会丢失真实状态。',
+          '没有理解 spec 冲突就同意同步。',
+          '在部分 profile / 版本组合下，archive 的“同步提示”可能依赖对应 sync 能力；遇到缺失先用 CLI 或 update 检查。'
+        ]
+      },
+      '/opsx:bulk-archive': {
+        what: [
+          '批量归档多个已完成 change，并处理多个 delta spec 合并时的冲突。',
+          '适合并行小变更多、需要统一收尾的项目。'
+        ],
+        precheck: [
+          '每个 change 都已完成且最好独立验证过。',
+          '知道多个 change 是否触碰同一 domain spec。',
+          '团队能接受按时间或提示顺序处理冲突。'
+        ],
+        after: [
+          '逐个确认 archive 结果。',
+          '重点检查冲突 domain 的主规格最终状态。',
+          '对冲突解决过程做记录，方便回溯。'
+        ],
+        pitfalls: [
+          '为了省事批量归档未理解的变更。',
+          '多个 change 都改同一 requirement，却不看最终合并语义。',
+          '把 bulk-archive 用在高风险核心变更上。'
+        ]
+      },
+      '/opsx:onboard': {
+        what: [
+          '用真实代码库带你走一遍完整 OpenSpec 工作流。',
+          '它会找一个小而安全的改进机会，创建 change、生成工件、实现并归档。'
+        ],
+        precheck: [
+          '已启用 expanded workflow。',
+          '选择低风险 repo 或低风险改动。',
+          '团队目标是学习流程，而不是交付核心需求。'
+        ],
+        after: [
+          '复盘每一步生成了什么文件。',
+          '让团队成员理解 propose / apply / verify / archive 的边界。',
+          '把适合本团队的部分沉淀到项目规范。'
+        ],
+        pitfalls: [
+          '在生产大改动上把 onboard 当正式流程启动器。',
+          '只看演示完成，没有复盘文件结构和边界。',
+          '新人跑完 onboard 仍不知道哪些指令属于 core，哪些属于 expanded。'
+        ]
+      },
+      'bunx oh-my-openagent install': {
+        what: [
+          '安装 Oh My OpenAgent，也就是早期文档中常见的 oh-my-opencode 插件体系。',
+          '它不是 OpenCode core，而是给 OpenCode 增加多代理、hooks、skills、slash commands 和连续执行能力的插件层。'
+        ],
+        precheck: [
+          '先确认团队真的要评估这个插件，不要因为命令多就直接上生产。',
+          '确认 OpenCode 已能正常启动，并至少有一个模型 provider 可用。',
+          '确认配置是用户级还是项目级，避免无意影响所有 repo。'
+        ],
+        after: [
+          '运行 /help 或插件文档中的验证方式，确认 /init-deep、/refactor 等指令是否出现。',
+          '记录插件启用前后的行为差异，特别是默认 agents、hooks、自动继续机制是否改变。',
+          '先用低风险仓库测试，不要直接接入核心业务项目。'
+        ],
+        pitfalls: [
+          '把插件指令误认为 OpenCode 原生命令。',
+          '插件和原有 agents / commands 发生覆盖，导致团队成员看到的命令不一致。',
+          '没有建立停止和回滚机制，就启用连续执行类能力。'
+        ],
+        example: '新成员本地想试用 /init-deep，先安装插件，再用 /help 确认命令是否真的可用。'
+      },
+      '/init-deep': {
+        what: [
+          '深度分析项目结构，并在根目录和关键子目录生成层级化 AGENTS.md。',
+          '它解决的是“一个根 AGENTS.md 不足以描述大型项目局部规则”的问题。',
+          '它来自 Oh My OpenAgent / oh-my-opencode 插件，不是 OpenCode 原生 /init。'
+        ],
+        precheck: [
+          '确认已安装插件，否则命令不会存在。',
+          '先看已有 AGENTS.md，决定是补充更新还是全量重建。',
+          '在 monorepo 或复杂老项目里更有价值；小项目不一定需要。'
+        ],
+        after: [
+          '检查根目录和子目录生成的 AGENTS.md 是否准确。',
+          '删除明显错误或过度推断的规则。',
+          '把可信的 AGENTS.md 纳入版本管理，并让团队统一口径。'
+        ],
+        pitfalls: [
+          '把 /init-deep 当成越深越好。目录级规则越多，维护成本越高。',
+          '没有人工审查就让 Agent 长期读取错误上下文。',
+          '和原生 /init 产物重复，导致上下文冲突。'
+        ],
+        example: '一个 monorepo 里前端、后端、packages 规则不同，先用 /init-deep 生成分层 AGENTS.md，再人工校对关键目录。'
+      },
+      '/stop-continuation': {
+        what: [
+          '停止 Oh My OpenAgent 的自动续跑机制，例如 loop、todo continuation 或 boulder 状态。',
+          '它的目标是让 Agent 不再沿当前任务链继续推进，方便用户重新接管。'
+        ],
+        precheck: [
+          '确认当前问题来自插件的连续执行机制，而不是普通模型响应很慢。',
+          '如果已经改了代码，先保留 diff，不要以为 stop 会自动回滚。',
+          '必要时同时用 git 检查工作区状态。'
+        ],
+        after: [
+          '确认 Agent 不再继续触发后续 todo 或 loop。',
+          '检查已产生的文件修改、命令执行和测试结果。',
+          '如果方向错了，用 git restore / checkout 或人工 review 回滚。'
+        ],
+        pitfalls: [
+          '把停止续跑当成撤销修改。它不负责回滚代码。',
+          '插件版本差异可能影响 stop 行为，遇到异常先看 /help 和插件 issue。',
+          '如果团队没有监控和回滚习惯，不建议启用强连续执行模式。'
+        ],
+        example: 'Agent 在 /start-work 后开始连续执行，但你发现计划方向错了，先 /stop-continuation，再检查 diff 和任务状态。'
+      },
+      '/refactor': {
+        what: [
+          '执行插件提供的智能重构流程。',
+          '它会围绕目标做影响面分析、codemap、测试评估和逐步修改。',
+          '重构的边界是保持外部行为不变，而不是顺手加功能或修业务逻辑。'
+        ],
+        precheck: [
+          '明确重构目标：文件、模块、类、API、命名或架构边界。',
+          '确认这是重构，不是 bugfix，也不是新功能。',
+          '评估测试覆盖；覆盖不足时用 safe 策略或先补测试。'
+        ],
+        after: [
+          '检查 diff 是否只改变结构和内部实现，不改变业务行为。',
+          '运行测试、lint、typecheck。',
+          '大重构建议配合 /opsx:verify 或 PR review。'
+        ],
+        pitfalls: [
+          '借重构名义做需求变更，导致 review 难以判断。',
+          '没有测试保护就 aggressive 重构核心模块。',
+          '重构范围过大，单个 diff 无法审查。'
+        ],
+        example: '把 auth 模块里的旧 API 调用迁移到新封装，使用 /refactor src/auth --scope=module --strategy=safe。'
+      },
+      '/start-work': {
+        what: [
+          '调用 Prometheus 规划后的执行编排，让任务从“已计划”进入“开始执行”。',
+          '它属于 Oh My OpenAgent 的多代理工作流，不是 OpenCode 原生命令。'
+        ],
+        precheck: [
+          '确认插件已安装，/help 中能看到该命令。',
+          '确认计划已经足够明确，尤其是范围、风险、验收标准。',
+          '确认在独立分支或可回滚工作区中执行。'
+        ],
+        after: [
+          '持续观察 diff、测试结果和 agent 是否偏离计划。',
+          '发现方向不对，用 /stop-continuation 或 /cancel-ralph 先停，再审查工作区。',
+          '完成后用 /handoff 或 /export 保留执行证据。'
+        ],
+        pitfalls: [
+          '把 start-work 当“自动完成需求”按钮。',
+          '没有计划就直接执行，最后变成 Agent 自己发明需求。',
+          '没有分支隔离和停止机制。'
+        ],
+        example: 'Prometheus 已经把任务拆成计划，确认方案后运行 /start-work 进入执行。'
+      },
+      '/ulw-loop': {
+        what: [
+          '启动 ultrawork / loop 类连续执行，让 Agent 在多轮中推进、验证和修复。',
+          '适合低风险、边界明确、可自动验证的任务。'
+        ],
+        precheck: [
+          '任务目标清楚，最好已有测试或明确验证命令。',
+          '工作区干净，使用独立分支。',
+          '团队知道如何停止连续执行。'
+        ],
+        after: [
+          '检查所有 diff、命令输出和测试结果。',
+          '确认没有改到无关文件。',
+          '必要时把执行结果转成 PR 或 handoff 文档。'
+        ],
+        pitfalls: [
+          '用在需求仍模糊的任务上。',
+          '让它在核心分支持续改代码。',
+          '只看最终回答，不看中间执行和 diff。'
+        ],
+        example: '一个低风险 lint/test 修复任务，目标明确且有自动测试，可用 /ulw-loop 让 Agent 连续修到通过。'
+      },
+      '/ralph-loop': {
+        what: [
+          '启动 Ralph continuation engine，让 Agent 按任务链持续推进。',
+          '这是插件的连续执行机制之一。'
+        ],
+        precheck: [
+          '确认插件版本和当前配置支持 Ralph loop。',
+          '确认有可回滚分支和明确任务边界。',
+          '确认你知道 /cancel-ralph 和 /stop-continuation 的区别。'
+        ],
+        after: [
+          '检查是否还在继续触发后续动作。',
+          '检查工作区状态和测试结果。',
+          '必要时取消或停止 continuation。'
+        ],
+        pitfalls: [
+          '不知道 loop 是否还在运行。',
+          '把 loop 结果直接合入主分支。',
+          '取消后不检查已产生的代码修改。'
+        ],
+        example: 'Agent 需要连续跑多轮修复，但任务边界稳定，可以启动 /ralph-loop；中途方向错了用 /cancel-ralph。'
+      },
+      '/cancel-ralph': {
+        what: [
+          '取消 Ralph loop，让该连续执行机制停止推进。',
+          '它偏向取消特定 loop，不等于撤销代码修改。'
+        ],
+        precheck: [
+          '确认当前问题来自 Ralph loop。',
+          '先记录当前任务状态，避免取消后不知道做到哪里。',
+          '准备检查 git diff。'
+        ],
+        after: [
+          '确认 loop 不再继续。',
+          '检查已修改文件。',
+          '决定保留、回滚还是重新规划。'
+        ],
+        pitfalls: [
+          '以为 cancel 会自动清理所有副作用。',
+          '取消后马上继续下一个命令，不先看 diff。',
+          '把 cancel-ralph 和 stop-continuation 的边界混在一起。'
+        ],
+        example: 'Ralph loop 开始改无关模块，先 /cancel-ralph，再检查 diff 并回滚无关改动。'
+      },
+      '/setup-matt-pocock-skills': {
+        what: [
+          '为 mattpocock/skills 建立 repo 级配置上下文，例如 issue tracker、labels、文档位置、领域说明。',
+          '它决定后续 /to-prd、/to-issues、/triage、/diagnose 等技能能不能读到正确环境。'
+        ],
+        precheck: [
+          '已经知道项目文档、issue 系统、标签规则在哪里。',
+          '团队明确哪些文档是可信上下文。',
+          '先不要让技能凭空猜项目管理方式。'
+        ],
+        after: [
+          '检查生成或更新的配置是否符合团队实际。',
+          '用一个小 issue 测试 /to-prd 或 /triage 是否能正确引用配置。',
+          '把配置纳入版本管理。'
+        ],
+        pitfalls: [
+          '跳过 setup 直接用 skills，导致输出看起来专业但不贴项目。',
+          'issue 标签、文档路径配置错，后续每个技能都会错。',
+          '把 skills 当完整流程引擎，而不是节点增强工具。'
+        ]
+      },
+      '/diagnose': {
+        what: [
+          '按复现、最小化、假设、插桩、修复、回归的纪律化路径处理问题。',
+          '它的价值是防止 Agent 一上来猜修。'
+        ],
+        precheck: [
+          '提供错误日志、复现路径、截图或失败用例。',
+          '明确什么是预期行为，什么是实际行为。',
+          '允许它先读相关代码和测试。'
+        ],
+        after: [
+          '得到根因说明、修复 diff、回归测试或验证步骤。',
+          '无法复现时应输出阻塞信息，而不是强行修复。',
+          '复杂问题修完后再跑 /opsx:verify 或项目测试。'
+        ],
+        pitfalls: [
+          '没有复现证据就要求修复。',
+          '改完没有回归测试，下一轮继续复发。',
+          '把症状修掉，但没有定位根因。'
+        ]
+      },
+      '/handoff': {
+        what: [
+          '把当前会话、决策、改动、未决问题压缩成下一位开发者或下一轮 Agent 能接住的交接材料。'
+        ],
+        precheck: [
+          '阶段性工作已经有结果或卡点。',
+          '知道哪些决策、约束和未完成项必须保留。',
+          '最好先整理测试结果和 diff 摘要。'
+        ],
+        after: [
+          '交接文档应包含已完成、未完成、风险、下一步。',
+          '长任务可配合 /compact 继续会话。',
+          '关键结果要落到 repo 文档或 issue，而不是只留在聊天里。'
+        ],
+        pitfalls: [
+          '只交接结论，不交接为什么这么做。',
+          '没有写未决问题，下一轮 Agent 误以为全部完成。',
+          '把 handoff 当文案总结，而不是执行上下文压缩。',
+          '如果同时安装 Oh My OpenAgent，也可能存在同名 /handoff；以 /help 里实际解析到的命令为准。'
+        ],
+        example: '完成一轮需求澄清后，用 /handoff 把决策、未决问题和下一个 Agent 应该读取的文件压缩成交接材料。'
+      }
+    };
+
+    commands.forEach(item => {
+      if (commandDetails[item.cmd]) Object.assign(item, commandDetails[item.cmd]);
+    });
+
+
+    const scenarios = [
+      { id: 'all', name: '全部指令', desc: '不限定场景，完整浏览词典。', phases: ['all'], layer: 'all' },
+      { id: 'bootstrap-full', name: '项目接入初始化', desc: '安装、绑定 OpenCode、刷新指令、启动 TUI、生成 AGENTS.md。', phases: ['bootstrap'], layer: 'all' },
+      { id: 'extension-setup', name: '插件与流程扩展', desc: 'OpenCode Plugin、OpenSpec profile/schema、自动验证门禁。', phases: ['bootstrap','planning','verification'], layer: 'ext' },
+      { id: 'openagent-plugin', name: 'Oh My OpenAgent 可选增强', desc: 'init-deep、start-work、loop、refactor、stop-continuation、handoff 等插件命令。', phases: ['bootstrap','implementation','debug'], layer: 'ext' },
+      { id: 'new-feature', name: '新需求从想法到开发', desc: '追问、PRD、proposal、tasks、执行。', phases: ['discovery','requirement','planning','implementation'], layer: 'all' },
+      { id: 'old-project', name: '老项目接入与改造', desc: '初始化、探索、架构理解、风险识别。', phases: ['bootstrap','discovery','planning'], layer: 'all' },
+      { id: 'bugfix', name: 'Bug 诊断修复', desc: '复现、定位、测试、回归、审查。', phases: ['debug','verification'], layer: 'all' },
+      { id: 'agent-run', name: '执行与验证管控', desc: 'apply、undo、details、verify、validate。', phases: ['implementation','debug','verification'], layer: 'all' },
+      { id: 'handoff', name: '收尾归档与交接', desc: 'verify、sync、archive、compact、handoff。', phases: ['archive','handoff'], layer: 'all' }
+    ];
+
+    const layerNames = { all: '全部层级', opencode: 'OpenCode', openspec: 'OpenSpec', skill: 'Skills', ext: '扩展插件' };
+    let activeTab = 'work';
+    let activeScenario = 'all';
+    let activePhase = 'all';
+    let activeLayer = 'all';
+    let searchText = '';
+
+    const tabButtons = Array.from(document.querySelectorAll('.tab'));
+    const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+    const scenarioList = document.getElementById('scenarioList');
+    const phaseList = document.getElementById('phaseList');
+    const layerList = document.getElementById('layerList');
+    const search = document.getElementById('search');
+    const resultCount = document.getElementById('resultCount');
+    const commandGrid = document.getElementById('commandGrid');
+    const currentScope = document.getElementById('currentScope');
+    const resetFilters = document.getElementById('resetFilters');
+    const flowTable = document.getElementById('flowTable');
+
+    function getPhaseName(id) {
+      return phases.find(p => p.id === id)?.name || id;
+    }
+
+    function getPhase(id) {
+      return phases.find(p => p.id === id) || phases[0];
+    }
+
+    function layerClass(layer) {
+      if (layer === 'opencode') return 'ctrl';
+      if (layer === 'openspec') return 'official';
+      if (layer === 'skill') return 'skill';
+      if (layer === 'ext') return 'ext';
+      return 'warn';
+    }
+
+    function visiblePhaseIds() {
+      const scenario = scenarios.find(s => s.id === activeScenario) || scenarios[0];
+      if (activePhase !== 'all') return [activePhase];
+      if (!scenario || scenario.phases.includes('all')) return ['all'];
+      return scenario.phases;
+    }
+
+    function renderTabs() {
+      tabButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === activeTab));
+      tabPanels.forEach(panel => panel.classList.toggle('active', panel.id === `tab-${activeTab}`));
+    }
+
+    function renderScenarios() {
+      scenarioList.innerHTML = scenarios.map(item => `
+        <button class="scenario-btn ${item.id === activeScenario ? 'active' : ''}" data-scenario="${item.id}" title="${item.desc}">
+          <b>${item.name}</b>
+        </button>
+      `).join('');
+      scenarioList.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = scenarios.find(s => s.id === btn.dataset.scenario);
+          activeScenario = next.id;
+          activePhase = 'all';
+          if (next.layer && next.layer !== 'all') activeLayer = next.layer;
+          renderAll();
+        });
+      });
+    }
+
+    function renderPhases() {
+      const ids = ['all', ...phases.filter(p => p.id !== 'all').map(p => p.id)];
+      phaseList.innerHTML = ids.map(id => {
+        const p = getPhase(id);
+        const count = id === 'all' ? commands.length : commands.filter(c => c.phases.includes(id)).length;
+        return `<button class="phase-btn ${id === activePhase ? 'active' : ''}" data-phase="${id}"><b>${p.code} · ${p.name}</b><span>${count} 条指令</span></button>`;
+      }).join('');
+      phaseList.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePhase = btn.dataset.phase;
+          if (activePhase !== 'all') activeScenario = 'all';
+          renderAll();
+        });
+      });
+
+    }
+
+    function renderLayers() {
+      layerList.querySelectorAll('.layer-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.layer === activeLayer);
+        btn.onclick = () => {
+          activeLayer = btn.dataset.layer;
+          renderAll();
+        };
+      });
+    }
+
+    const examples = {
+      'npm install -g @fission-ai/openspec@latest': '新电脑或 CI 镜像里还没有 openspec，先全局安装，再进入项目初始化。',
+      'openspec init --tools opencode': '一个老项目第一次接入 AI 开发流程，在 repo 根目录运行后，让 OpenCode 里出现 OPSX 指令。',
+      'openspec update': '调整了 OpenSpec profile 或升级版本后，运行 update 刷新 OpenCode 可见的指令文件。',
+      'opencode': '站在项目根目录启动 OpenCode，然后继续执行 /init 或 /opsx:explore。',
+      '/connect': '新成员第一次打开 OpenCode，模型不可用，先连接 provider，再继续跑指令。',
+      'openspec config profile': '团队决定从 core 升到 expanded，打开 verify、continue、ff 等扩展工作流。',
+      'openspec schema fork spec-driven my-workflow': '默认 proposal/spec/design/tasks 不够用，需要增加评审清单或验收矩阵模板时再 fork。',
+      'openspec schema validate my-workflow': '改完自定义 schema 后，先验证模板结构，再让 Agent 用它生成工件。',
+      'opencode.json plugin[]': '要把执行日志、状态回写、通知接入 OpenCode，优先通过 plugin 配置，不靠提示词硬说。',
+      'opencode.json plugin: superpowers@git+https://github.com/obra/superpowers.git': '在非核心 repo 里试用 Superpowers，对比哪些 skills 比现有流程更有效。',
+      '.opencode/plugins/*.ts': '某个项目需要专属 hook，比如提交前检查 forbidden files，就放项目级插件。',
+      'openspec validate --all --json': 'CI 或主控脚本在合并前跑一次，拿 JSON 结果判断是否允许进入归档。',
+      'openspec status --change add-feature --json': 'Hermes / 外部主控要判断某个 change 是否具备 apply 条件，用状态结果做分支判断。',
+      '/init': '第一次把老项目交给 OpenCode，先让它生成 AGENTS.md，记录项目结构和运行方式。',
+      '/help': '你不确定本机到底有哪些 OPSX 或 skills 指令时，先查当前可用命令。',
+      '/models': '规划阶段用强推理模型，执行阶段换更快模型前，先确认当前模型配置。',
+      '/compact': '长任务跑到一半上下文变长，先导出关键结论，再压缩上下文继续。',
+      '/sessions': '昨天跑过一个分析会话，今天需要找回上下文或对比执行记录。',
+      '/undo': 'Agent 改错了无关文件，看完 diff 后撤销最近一次改动。',
+      '/redo': '刚撤销后发现那次改动有价值，再恢复回来继续验证。',
+      '/export': '一个阶段完成后，把会话导出给团队复盘或沉淀到项目文档。',
+      '/details': '怀疑 token 快满、模型不对或运行异常时，先看会话细节再诊断。',
+      '/share': '要把某次执行过程给同事看，但分享前先确认没有密钥和客户数据。',
+      '/opsx:explore': '老项目里要改结算逻辑，但不知道影响范围，先 explore 让 Agent 读代码和规格，不直接动手。',
+      '/opsx:propose': '需求边界已经清楚，比如新增一个导出按钮，直接生成 proposal/spec/tasks。',
+      '/opsx:new': '要做跨模块能力，先创建 change 骨架，再分步补 proposal、design、tasks。',
+      '/opsx:continue': 'proposal 已确认，现在让 Agent 只生成下一份 design 或 tasks，生成后人工审查。',
+      '/opsx:ff': '一个小功能目标明确，风险低，一次性生成所有规划工件，加快进入 apply。',
+      '/opsx:apply': 'tasks.md 已冻结，开始让 Agent 按任务逐项改代码并勾选完成项。',
+      '/opsx:verify': '代码改完、测试跑过之后，再对照 spec/tasks 检查是否漏做或偏离。',
+      '/opsx:sync': 'verify 通过后，delta spec 还在 change 目录里，归档前先同步到主规格。',
+      '/opsx:archive': '实现、验证、规格同步都完成后，把 change 移入 archive 保留审计记录。',
+      '/opsx:bulk-archive': '一批小变更都完成了，统一归档，但冲突提示必须人工看。',
+      '/opsx:onboard': '新同事学习 OpenSpec 流程，选一个安全小改动跑完整链路。',
+      '/setup-matt-pocock-skills': '项目第一次使用 mattpocock/skills，先配置 issue、docs、labels 等依赖信息。',
+      '/grill-with-docs': '产品需求写得太泛，让 Agent 基于已有文档反问缺失信息，而不是直接写代码。',
+      '/grill-me': '你只有一个想法，还没有文档，让 Agent 连续追问，逼出目标、边界和验收。',
+      '/to-prd': '一段聊天想法已经清楚，需要沉淀成研发能读的 PRD。',
+      '/to-issues': 'PRD 已经确认，拆成 GitHub Issues 或任务卡，让后续执行可追踪。',
+      '/triage': '收到一个 bug 或需求，不确定是产品问题、技术问题还是数据问题，先分类再分配。',
+      '/tdd': '修一个已复现 bug，先写失败测试，再让 Agent 修到测试通过。',
+      '/diagnose': '测试失败或页面异常，但原因不明，先让 Agent 做故障定位，不要马上重写实现。',
+      '/zoom-out': '连续改了几轮还失败，停下来重新看架构、目标和约束是否错了。',
+      '/improve-codebase-architecture': '老项目长期难改，先让 Agent 提出架构改善方向，而不是直接大重构。',
+      '/prototype': '需求还在评审阶段，需要一个低风险原型验证交互或流程。',
+      '/handoff': '今天任务没做完，生成交接说明，让下一个会话或同事能接着做。',
+      '/write-a-skill': '某类任务反复出现，比如 PRD 审查，就把有效做法沉淀成自研 skill。'
+    };
+
+    function exampleFor(item) {
+      return item.example || examples[item.cmd] || '';
+    }
+
+
+    function commandMatches(item) {
+      const scenario = scenarios.find(s => s.id === activeScenario) || scenarios[0];
+      const scenarioPhaseOk = scenario.phases.includes('all') || item.phases.some(p => scenario.phases.includes(p));
+      const phaseOk = activePhase === 'all' || item.phases.includes(activePhase);
+      const layerOk = activeLayer === 'all' || item.layer === activeLayer;
+      const haystack = [
+        item.cmd, item.layer, item.source, item.status, item.scene, item.use, item.avoid, item.input, item.output, exampleFor(item),
+        ...(item.what || []), ...(item.precheck || []), ...(item.after || []), ...(item.pitfalls || []),
+        ...item.tags, ...item.phases.map(getPhaseName)
+      ].join(' ').toLowerCase();
+      const searchOk = !searchText || haystack.includes(searchText);
+      return scenarioPhaseOk && phaseOk && layerOk && searchOk;
+    }
+
+
+    function listItems(items) {
+      return (items || []).map(text => `<li>${text}</li>`).join('');
+    }
+
+    function renderCommandDetail(item) {
+      if (!item.what && !item.precheck && !item.after && !item.pitfalls) return '';
+      return `
+        <div class="cmd-detail">
+          <details>
+            <summary>使用细节</summary>
+            <div class="detail-body">
+              ${exampleFor(item) ? `<div class="detail-row"><b>典型案例</b><ul><li>${exampleFor(item)}</li></ul></div>` : ''}
+              ${item.what ? `<div class="detail-row"><b>它到底做什么</b><ul>${listItems(item.what)}</ul></div>` : ''}
+              ${item.precheck ? `<div class="detail-row"><b>使用前检查</b><ul>${listItems(item.precheck)}</ul></div>` : ''}
+              ${item.after ? `<div class="detail-row"><b>执行后检查</b><ul>${listItems(item.after)}</ul></div>` : ''}
+              ${item.pitfalls ? `<div class="detail-row"><b>常见误用</b><ul>${listItems(item.pitfalls)}</ul></div>` : ''}
+            </div>
+          </details>
+        </div>
+      `;
+    }
+
+    function renderCommands() {
+      searchText = search.value.trim().toLowerCase();
+      const filtered = commands.filter(commandMatches);
+      const scenario = scenarios.find(s => s.id === activeScenario) || scenarios[0];
+      const phaseLabel = activePhase === 'all'
+        ? (scenario.phases.includes('all') ? '全部阶段' : scenario.phases.map(getPhaseName).join(' / '))
+        : getPhaseName(activePhase);
+      currentScope.textContent = [scenario.name, phaseLabel === '全部阶段' ? '' : phaseLabel, layerNames[activeLayer] === '全部层级' ? '' : layerNames[activeLayer]].filter(Boolean).join(' · ') || '全部指令';
+      resultCount.textContent = `${filtered.length} 条`;
+
+      commandGrid.innerHTML = filtered.length ? filtered.map(item => `
+        <article class="cmd-card">
+          <div class="cmd-top">
+            <div class="cmd-name">${item.cmd}</div>
+            <button class="copy" data-copy="${item.cmd.replace(/"/g, '&quot;')}">复制</button>
+          </div>
+          <div class="tags">
+            <span class="tag ${layerClass(item.layer)}">${item.source}</span>
+            <span class="tag">${item.status}</span>
+            ${item.phases.slice(0, 3).map(p => `<span class="tag">${getPhaseName(p)}</span>`).join('')}
+          </div>
+          <p><span class="label">用在：</span>${item.use}</p>
+          ${exampleFor(item) ? `<p class="cmd-example"><span class="label">案例：</span>${exampleFor(item)}</p>` : ''}
+          <p><span class="label">不要用在：</span>${item.avoid}</p>
+          <div class="cmd-meta">
+            <div><b>输入</b><span>${item.input}</span></div>
+            <div><b>产物</b><span>${item.output}</span></div>
+          </div>
+          ${renderCommandDetail(item)}
+        </article>
+      `).join('') : '<div class="empty">没有匹配指令。请减少关键词、清空阶段，或切回“全部指令”。</div>';
+
+      commandGrid.querySelectorAll('.copy').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.copy);
+            const old = btn.textContent;
+            btn.textContent = '已复制';
+            setTimeout(() => btn.textContent = old, 900);
+          } catch (e) {
+            btn.textContent = '复制失败';
+          }
+        });
+      });
+    }
+
+    function renderFlow() {
+      const rows = phases.filter(p => p.id !== 'all').map(p => {
+        const cmds = commands.filter(c => c.phases.includes(p.id)).slice(0, 4).map(c => `<code>${c.cmd}</code>`).join(' ');
+        return `<div class="flow-row"><div><b>${p.code}</b></div><div><b>${p.name}</b></div><div>${cmds}</div><div>${p.gate}</div></div>`;
+      }).join('');
+      flowTable.innerHTML = rows;
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderScenarios();
+      renderPhases();
+      renderLayers();
+      renderCommands();
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        renderTabs();
+      });
+    });
+
+    search.addEventListener('input', renderCommands);
+    resetFilters.addEventListener('click', () => {
+      activeScenario = 'all';
+      activePhase = 'all';
+      activeLayer = 'all';
+      search.value = '';
+      renderAll();
+    });
+
+    renderFlow();
+    renderAll();
+  </script>
+</body>
+</html>
